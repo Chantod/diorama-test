@@ -8,6 +8,8 @@ import { StickmanStoryEp2 } from "./stickman-story/StickmanStoryEp2";
 import { StickmanKopiHitam } from "./stickman-kopi/StickmanKopiHitam";
 import { StickmanPengangguran } from "./stickman-pengangguran/StickmanPengangguran";
 import { StickmanBedulEp1 } from "./stickman-bedul-ep1/StickmanBedulEp1";
+import { StickmanBedulWifi } from "./stickman-bedul-wifi/StickmanBedulWifi";
+import { KikoKubiV01 } from "./kiko-kubi-v01/KikoKubiV01";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -127,6 +129,38 @@ export const RemotionRoot: React.FC = () => (
       id="StickmanBedulEp1Test"
       component={StickmanBedulEp1}
       durationInFrames={168}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="StickmanBedulWifi"
+      component={StickmanBedulWifi}
+      durationInFrames={944}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="StickmanBedulWifiTest"
+      component={StickmanBedulWifi}
+      durationInFrames={176}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="KikoKubiV01"
+      component={KikoKubiV01}
+      durationInFrames={1800}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="KikoKubiV01Test"
+      component={KikoKubiV01}
+      durationInFrames={240}
       fps={30}
       width={1080}
       height={1920}
