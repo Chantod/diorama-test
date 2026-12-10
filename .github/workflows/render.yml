@@ -20,13 +20,12 @@
 #     Di mesin lokal aturan tetap concurrency=1 (CPU kecil + SwiftShader).
 #     Paralel antar video tetap didapat dari matrix (tiap video job-nya
 #     sendiri), BUKAN hanya dari concurrency.
-#   - WebGL di runner tanpa GPU memakai SwiftShader (software GL).
-#     remotion.config.ts set ChromiumOpenGlRenderer("angle"), tapi di
-#     Remotion 4.0 GitHub Actions GAGAL pakai angle karena runner tidak
-#     punya GPU — makanya perintah render di bawah pakai --gl=swiftshader
-#     (terbukti di run 48463876572: angle gagal di frame 0, "WebGL context
-#     could not be created"). Kalau swiftshader masih gagal, coba --gl=swangle
-#     (yang dipakai render lokal, plus --enable-unsafe-swiftshader).
+#   - WebGL di runner tanpa GPU: angle GAGAL di run 48463876572 (frame 0,
+#     "WebGL context could not be created"), swiftshader JUGA GAGAL di run
+#     48465775278 (frame 1, Chrome Headless Shell 158 hanya mengizinkan
+#     egl-angle). Perintah render di bawah sekarang pakai --gl=swangle
+#     + --enable-unsafe-swiftshader — kombinasi yang terbukti jalan di
+#     render lokal (dengan Chromium Playwright 1255).
 #   - Timeout per job 360 menit (batas GitHub Actions 6 jam).
 
 name: Render Remotion
@@ -103,7 +102,8 @@ jobs:
             --codec=h264 \
             --crf=20 \
             --concurrency=4 \
-            --gl=swiftshader \
+            --gl=swangle \
+            --enable-unsafe-swiftshader \
             --log=verbose
 
       - name: Verifikasi hasil (durasi + frame QA)
