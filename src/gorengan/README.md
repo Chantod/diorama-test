@@ -66,6 +66,11 @@ tidak bisa di-render pipeline Remotion/GitHub Actions, jadi gayanya
 - Cek frame v2 lokal: f1440 senyum benar di bawah hidung, f1500 mata
   Pak Darno tertutup senyum + air mata, anak berbinar + bintang,
   f1680 teks penuh di detik 56, f600 hujan kelihatan.
+- Render GitHub v2: run 48473809775 SUCCESS, job render 2 mnt 27 dtk,
+  file out-gh-gorengan/v2/out/GorenganHaru60.mp4 — video 60,000 dtk,
+  1080x1920, 7,9 MB, blackframe scan 0 frame hitam. Frame dari MP4
+  GitHub dicek di 48/54/56/59 dtk: 48 senyum + mata berbinar benar,
+  54 teks mulai fade-in, 56 teks penuh, 59 teks hold penuh.
 
 ## Cacat yang tersisa (jujur)
 
