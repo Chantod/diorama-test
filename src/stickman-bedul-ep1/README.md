@@ -109,5 +109,29 @@ gh workflow run "Render Remotion" --ref main -f composition=StickmanBedulEp1
 
 ## Verifikasi GitHub (hasil final)
 
-- Run: (diisi setelah render GitHub)
-- MP4: `out-gh-stickman-bedul-ep1/out/StickmanBedulEp1.mp4`
+- Run: https://github.com/Chantod/diorama-test/actions/runs/48589535919 —
+  SUCCESS, job render 1 mnt 22 dtk, commit `80b6ee2`.
+- MP4: `out-gh-stickman-bedul-ep1/out/StickmanBedulEp1.mp4` —
+  **31,680 dtk (950 frame @ 30fps), 1080x1920, H.264 + AAC, 4,8 MB**,
+  blackframe scan 0 frame hitam.
+- Frame QA dari MP4 GitHub (awal/tengah/akhir + detik 9/16/28):
+  s1 Bedul mengetik di depan laptop kode + ijazah di dinding, caption
+  "Bedul, sarjana Sistem" sinkron; s2 amplop merah + X di layar, Bedul
+  menunduk lesu, laptop tertutup pelan; s3 Bedul berpikir + menunjuk
+  buku tulis warung, Ibu di belakang etalase; s4 layar kasir warna-warni
+  menyala, Ibu tersenyum; s5 Tetangga berjalan masuk dan menyerahkan
+  uang ke Bedul, Bedul senyum lega, caption "sendiri." di akhir.
+  Nama "Budi" tidak muncul di narasi/caption video sama sekali.
+
+## Cacat yang masih tersisa (jujur)
+
+- s1/s4: tangan Bedul di keyboard hanya tampak sebagai ujung lengan
+  pendek di alas laptop (perbaikan ke-2; percobaan pertama menggambar
+  lengan penuh malah membentuk segitiga besar menutupi layar, sudah
+  dibuang). Aksi mengetik terbaca lewat layar + tangan kecil di keyboard.
+- s2: mulut Bedul saat menunduk sebagian tertutup tepi atas layar laptop.
+- s3: toples kaca etalase sebagian tertutup daster Ibu dari sudut ini;
+  tangan Bedul menunjuk sudut kanan buku, bukan tengah buku.
+- s5: kaki Tetangga saat berjalan masuk kadang tampak melayang sesaat
+  di still frame (langkahnya bergerak, tapi di satu frame kaki depan
+  terangkat dari lantai).
