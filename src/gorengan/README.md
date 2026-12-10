@@ -1,10 +1,19 @@
 # Gorengan Terakhir Pak Darno — 60 detik, 1080x1920, 30fps
 
 Reels cerita haru pedagang gorengan. Naskah sudah disetujui user (10 Des 2026).
-Engine: Remotion (2D SVG, orang biasa proporsi normal) — BUKAN Three.js.
+Engine: Remotion (SVG) — BUKAN Three.js.
 Catatan engine: skill animation-studio itu engine canvas standalone dan
 tidak bisa di-render pipeline Remotion/GitHub Actions, jadi gayanya
-(2D hand-drawn, score timeline, arc tender memory) diterapkan di Remotion.
+diterapkan di Remotion.
+v3 (10 Des 2026, user minta ganti gaya jadi CARTOON DRAWING):
+outline hitam tebal (5px) di semua tokoh/objek, warna flat cerah + cel
+shading satu bidang gelap, mata besar (bola mata putih + pupil + highlight
+ganda), alis tebal, mulut terbuka lebar saat senyum penuh, air mata
+kartun tetes besar ber-outline, uap awan puffy ber-outline, hujan tetes
+besar bentuk air mata, gelembung minyak besar ber-outline, awan kartun
+puffy + matahari bersinar di S2/S5, squash & stretch ringan (anak gepeng
+saat lari, Pak Darno memanjang saat ketawa). Naskah/VO/BGM/durasi tidak
+berubah; teks akhir tetap fade-in detik 54, penuh detik 56.
 
 ## Beat table (narasi -> aksi yang kelihatan)
 
@@ -74,9 +83,21 @@ tidak bisa di-render pipeline Remotion/GitHub Actions, jadi gayanya
 
 ## Cacat yang tersisa (jujur)
 
-- Gerobak di S5 masih terpotong sebagian saat push-in klimaks (fokus ke wajah).
+- Gerobak di S5 masih terpotong sebagian saat push-in klimaks (fokus ke wajah) — di v3 latarnya jadi kotak biru polos di kiri frame detik 48.
 - Cipratan/riak hujan di jalan masih halus di still frame.
 - Uap di S2/S4 masih halus walau sudah diperkuat.
+- Wajan di S2 masih terbaca agak top-view (elips minyak datar) walau badannya sudah dari samping.
+- S1: lengan kanan Pak Darno sempat kepotong tepi frame di test shot v3 — diperbaiki (x 800->760, armR -52->-38) sebelum render full lokal.
+- S3 detik 30: kaleng koin menutupi sebagian kaki kiri Pak Darno (sama seperti v2).
+
+## Revisi v3 (cartoon drawing) — cek frame
+
+- Test shot 15 dtk (GorenganTest10) lokal: gaya kartun jelas (outline tebal,
+  mata besar, warna flat cerah, awan + uap puffy, gelembung besar).
+- Full lokal v3: 60,011 dtk, 1080x1920, blackframe scan 0 frame hitam.
+  Frame dicek: 0/15/30/42/48/54/56/59 — 48 klimaks kartun terbaca
+  (senyum lebar + air mata besar + anak mata besar), 56 teks penuh,
+  59 teks hold penuh.
 
 ## Render
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { Audio, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { Anak, PakDarno, Rain, Steam, Wajan } from "./characters";
+import { Anak, CartoonCloud, PakDarno, Rain, Steam, Wajan } from "./characters";
 
 /*
  * GORENGAN TERAKHIR PAK DARNO — 60,0 detik, 1800 frame @ 30fps, 1080x1920.
@@ -110,7 +110,7 @@ const S1: React.FC<{ lf: number }> = ({ lf }) => {
       />
       <Steam x={540} y={1010} frame={lf} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <PakDarno x={800} y={pakY(1500, 2.0)} scale={2.0} armR={-52} armL={10} smile={0} headTilt={4} frame={lf} />
+        <PakDarno x={760} y={pakY(1500, 2.0)} scale={2.0} armR={-38} armL={10} smile={0} headTilt={4} frame={lf} />
       </svg>
     </div>
   );
@@ -123,8 +123,13 @@ const S2: React.FC<{ lf: number }> = ({ lf }) => {
   const armSwing = phase === 0 ? 18 + Math.sin(lf * 0.35) * 10 : phase === 1 ? -30 : -58;
   const stack = Math.min(6, Math.floor(lf / 60)); // tumpukan gorengan bertambah
   return (
-    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#F7E8C8 0%,#EFD9A8 55%,#D9B98A 100%)" }}>
-      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 240, background: "#7A5A3A" }} />
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#FFE9A8 0%,#FFD76A 55%,#F2B880 100%)" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 240, background: "#7A5A3A", borderBottom: "6px solid #1A1A1A" }} />
+      {/* awan kartun di langit dapur siang */}
+      <svg width={1080} height={400} viewBox="0 0 1080 400" style={{ position: "absolute", left: 0, top: 40 }}>
+        <CartoonCloud x={180} y={120} scale={0.9} />
+        <CartoonCloud x={880} y={90} scale={0.7} />
+      </svg>
       {/* talenan + tempe, kiri atas */}
       <div style={{ position: "absolute", left: 90, top: 420, width: 420, height: 300, background: "#C8A878", borderRadius: 18 }} />
       {[0, 1, 2].map((i) => (
@@ -273,10 +278,20 @@ const S5: React.FC<{ lf: number }> = ({ lf }) => {
   const bite = lf > 180 && lf < 240 ? 1 : 0;
   const hug = ease(clamp01((lf - 240) / 60));
   const smile = ease(clamp01((lf - 120) / 120));
+  // squash & stretch kartun: anak gepeng saat mendarat tiap langkah lari,
+  // Pak Darno memanjang sedikit saat ketawa (smile > 0.8)
+  const runSquash = runP < 1 ? Math.abs(Math.sin(lf * 0.35)) * 0.14 : 0;
+  const laughSquash = smile > 0.8 ? -0.08 * Math.sin(lf * 0.5) : 0;
   return (
-    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#F2B880 0%,#E89A5A 45%,#C97A3A 100%)" }}>
-      {/* matahari sore */}
-      <div style={{ position: "absolute", left: 760, top: 220, width: 200, height: 200, borderRadius: "50%", background: "#FFD76A", boxShadow: "0 0 90px 30px rgba(255,200,100,0.5)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#FFD76A 0%,#FF9A3A 45%,#E86A2A 100%)" }}>
+      {/* matahari kartun sore — outline tebal + sinar */}
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+        <div key={a} style={{ position: "absolute", left: 830, top: 290, width: 14, height: 60, background: "#FFC93C", border: "4px solid #1A1A1A", borderRadius: 8, transform: `rotate(${a}deg)`, transformOrigin: "7px -70px" }} />
+      ))}
+      <div style={{ position: "absolute", left: 760, top: 220, width: 200, height: 200, borderRadius: "50%", background: "#FFD76A", border: "6px solid #1A1A1A", boxShadow: "0 0 90px 30px rgba(255,200,100,0.5)" }} />
+      <svg width={1080} height={400} viewBox="0 0 1080 400" style={{ position: "absolute", left: 0, top: 60 }}>
+        <CartoonCloud x={200} y={110} scale={0.8} />
+      </svg>
       {/* jalan sore */}
       <div style={{ position: "absolute", left: 0, top: 1250, width: 1080, height: 670, background: "#4A3A2E" }} />
       <div style={{ position: "absolute", left: 0, top: 1250, width: 1080, height: 60, background: "#6B5A44" }} />
@@ -284,10 +299,11 @@ const S5: React.FC<{ lf: number }> = ({ lf }) => {
       <div style={{ position: "absolute", left: 80, top: 900, width: 320, height: 44, background: "#2E7D5B", borderRadius: 8 }} />
       <div style={{ position: "absolute", left: 100, top: 944, width: 280, height: 200, background: "#22385E", borderRadius: 8 }} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <PakDarno x={560} y={pakY(1560, 2.0)} scale={2.0} armR={-20 - offer * 55} armL={10} smile={smile} eyes={smile > 0.85 ? "closed" : "sparkle"} headTilt={-4 + hug * 3} frame={lf} />
+        <PakDarno x={560} y={pakY(1560, 2.0)} scale={2.0} armR={-20 - offer * 55} armL={10} smile={smile} eyes={smile > 0.85 ? "closed" : "sparkle"} headTilt={-4 + hug * 3} frame={lf} squash={laughSquash} />
         <Anak
           x={girlX}
           y={anakY(1560, 1.7)}
+          squash={runSquash}
           scale={1.7}
           flip={false}
           armL={-30 + hug * 50}
