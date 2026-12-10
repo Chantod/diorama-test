@@ -7,6 +7,7 @@ import { StickmanStory30 } from "./stickman-story/StickmanStory30";
 import { StickmanStoryEp2 } from "./stickman-story/StickmanStoryEp2";
 import { StickmanKopiHitam } from "./stickman-kopi/StickmanKopiHitam";
 import { StickmanPengangguran } from "./stickman-pengangguran/StickmanPengangguran";
+import { StickmanBedulEp1 } from "./stickman-bedul-ep1/StickmanBedulEp1";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -110,6 +111,22 @@ export const RemotionRoot: React.FC = () => (
       id="StickmanPengangguranTest"
       component={StickmanPengangguran}
       durationInFrames={191}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="StickmanBedulEp1"
+      component={StickmanBedulEp1}
+      durationInFrames={950}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="StickmanBedulEp1Test"
+      component={StickmanBedulEp1}
+      durationInFrames={168}
       fps={30}
       width={1080}
       height={1920}
