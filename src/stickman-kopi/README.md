@@ -95,3 +95,23 @@ npx remotion render StickmanKopiHitam out-kopi/StickmanKopiHitam-local.mp4 \
 # GitHub Actions (hasil final yang diverifikasi)
 gh workflow run "Render Remotion" --ref main -f composition=StickmanKopiHitam
 ```
+
+## Verifikasi GitHub (hasil final)
+
+- Run: https://github.com/Chantod/diorama-test/actions/runs/48553276724 —
+  SUCCESS, job render 1 mnt 22 dtk, commit `a8008fb`.
+- MP4: `out-gh-stickman-kopi/out/StickmanKopiHitam.mp4` — **32,512 dtk,
+  1080x1920, H.264 + AAC, 5,7 MB**, blackframe scan 0 frame hitam.
+- Frame QA dari MP4 GitHub (detik 16 + 29 + frame akhir): teko terpisah
+  jelas dari kepala, aliran air masuk ke saringan, tangan s5 terlihat
+  santai di bangku, caption "di saringan." / "bukan kopinya yang" /
+  "paginya." sinkron — identik dengan render lokal.
+
+## Cacat yang masih tersisa (jujur)
+
+- s3: lengan kiri Budi menjulur ke arah saringan tapi berhenti di udara
+  (gestur menahan, tidak benar-benar menyentuh saringan).
+- s2: kaki Budi berdiri di depan meja — terbaca wajar, tapi ujung kaki
+  tertutup sebagian oleh laci meja dari sudut pandang ini.
+- s1/s4: cangkir menempel di pipi kanan saat menyeruput (sengaja, pose
+  minum) — di still frame bisa terbaca cangkir menutupi sebagian pipi.
