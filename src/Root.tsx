@@ -4,6 +4,7 @@ import { DioramaTest } from "./DioramaTest";
 import { GorenganHaru60 } from "./gorengan/GorenganHaru60";
 import { GorenganBisnis60 } from "./bisnis/GorenganBisnis60";
 import { StickmanStory30 } from "./stickman-story/StickmanStory30";
+import { StickmanStoryEp2 } from "./stickman-story/StickmanStoryEp2";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -59,6 +60,22 @@ export const RemotionRoot: React.FC = () => (
       id="StickmanStoryTest"
       component={StickmanStory30}
       durationInFrames={192}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="StickmanStoryEp2"
+      component={StickmanStoryEp2}
+      durationInFrames={886}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="StickmanStoryEp2Test"
+      component={StickmanStoryEp2}
+      durationInFrames={202}
       fps={30}
       width={1080}
       height={1920}
