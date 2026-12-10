@@ -98,6 +98,11 @@ berubah; teks akhir tetap fade-in detik 54, penuh detik 56.
   Frame dicek: 0/15/30/42/48/54/56/59 — 48 klimaks kartun terbaca
   (senyum lebar + air mata besar + anak mata besar), 56 teks penuh,
   59 teks hold penuh.
+- Render GitHub v3: run 48497378379 SUCCESS, job render 2 mnt 35 dtk,
+  file out-gh-gorengan/v3/out/GorenganHaru60.mp4 — video 60,000 dtk,
+  1080x1920, 11 MB, blackframe scan 0 frame hitam. Frame dari MP4
+  GitHub dicek di 48/54/56/59: identik dengan lokal, 48 klimaks kartun,
+  56 teks penuh, 59 teks hold penuh.
 
 ## Render
 
