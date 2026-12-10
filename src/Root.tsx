@@ -5,6 +5,7 @@ import { GorenganHaru60 } from "./gorengan/GorenganHaru60";
 import { GorenganBisnis60 } from "./bisnis/GorenganBisnis60";
 import { StickmanStory30 } from "./stickman-story/StickmanStory30";
 import { StickmanStoryEp2 } from "./stickman-story/StickmanStoryEp2";
+import { StickmanKopiHitam } from "./stickman-kopi/StickmanKopiHitam";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -76,6 +77,22 @@ export const RemotionRoot: React.FC = () => (
       id="StickmanStoryEp2Test"
       component={StickmanStoryEp2}
       durationInFrames={202}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="StickmanKopiHitam"
+      component={StickmanKopiHitam}
+      durationInFrames={975}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="StickmanKopiTest"
+      component={StickmanKopiHitam}
+      durationInFrames={182}
       fps={30}
       width={1080}
       height={1920}
