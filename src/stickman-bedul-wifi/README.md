@@ -103,4 +103,30 @@ gh workflow run "Render Remotion" --ref main -f composition=StickmanBedulWifi
 
 ## Verifikasi GitHub (hasil final)
 
-- (diisi setelah run GitHub selesai)
+- Run: https://github.com/Chantod/diorama-test/actions/runs/48633440371 —
+  SUCCESS, job render 1 mnt 46 dtk, commit `b8f566e`.
+- MP4: `out-gh-stickman-bedul-wifi/out/StickmanBedulWifi.mp4` —
+  **31,467 dtk (944 frame @ 30fps), 1080x1920, H.264 + AAC, 5,0 MB**,
+  blackframe scan 0 frame hitam.
+- Frame QA dari MP4 GitHub (detik 9/16/22/29): s2 Bedul panik + X merah
+  + "Password salah" utuh di layar HP, caption "Bedul langsung panik,"
+  sinkron; s3 tebakan "12-05-1990" di layar + kucing oren di teras,
+  caption "nama kucing," sinkron; s4 daftar WiFi terbaca — "Tetangga"
+  terkunci, "Warung Kopi Bu Siti" terpilih hijau + centang + "Nyambung!",
+  caption "WiFi warung sebelah." sinkron; s5 Bedul santai kaki selonjor
+  nonton video, caption "sinyal." di akhir.
+- Catatan: run pertama (48632804832) GAGAL di bundling — bukan salah
+  kode episode ini: Root.tsx di main sempat berisi import KikoKubiV01
+  dari sesi paralel (Kiko & Kubi) yang file sumbernya belum ter-push
+  saat run dimulai. Re-trigger setelah commit 27fe963 masuk langsung
+  SUCCESS. Tidak ada perubahan kode episode untuk perbaikan ini.
+
+## Cacat yang masih tersisa (jujur)
+
+- s4: atap warung kopi di kanan atas hanya segitiga teal tanpa tiang —
+  terbaca seperti atap mengambang, bukan bangunan warung utuh.
+- s5: kaki selonjor Bedul menembus kaki bangku di still frame (garis
+  kaki melewati kaki bangku kanan).
+- s2: tanda seru panik di atas kepala agak jauh dari kepala (di antara
+  kepala dan jendela).
+- s1: HP menutupi sebagian syal Bedul dari sudut ini.
