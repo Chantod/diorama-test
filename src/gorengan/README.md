@@ -145,6 +145,13 @@ Cacat tersisa (jujur):
   satu per satu di kertas sebagai penanda aksi).
 - Frame 0 gelap (awal fade-in) — normal, bukan frame hitam di tengah.
 
+Render GitHub v4: run 48499565926 SUCCESS (total 2 mnt 41 dtk),
+file `out-gh-gorengan/v4-reset/out/GorenganHaru60.mp4` — video 60,000 dtk
+(1800 frame @ 30fps), 1080x1920, 10,7 MB (10.704.116 byte), blackframe
+scan 0 frame hitam. Frame dari MP4 GitHub dicek di 48/54/56/59:
+48 klimaks gerobak utuh + senyum benar, 54 teks belum muncul (awal
+fade), 56 teks penuh, 59 teks hold penuh. Commit b428c23.
+
 ## Render
 
 - GitHub Actions: `gh workflow run "Render Remotion" --ref main -f composition=GorenganHaru60`
