@@ -39,14 +39,39 @@ tidak bisa di-render pipeline Remotion/GitHub Actions, jadi gayanya
 - Full lokal v2 (60 dtk): 60,011 dtk, semua frame 0/15/30/36/42/47/52/59
   dicek, tidak ada frame hitam, tokoh utuh, aksi sesuai narasi.
 
+## Revisi v2 (10 Des 2026, feedback user: teks telat + animasi ga terinci)
+
+- TEKS AKHIR: fade-in mulai detik 54 (lf=60), penuh detik 56 (lf=120),
+  hold sampai detik 60. Sebelumnya mulai detik 58, penuh ~59.
+- BUG MULUT (temuan utama saat cek frame v2): mulut Pak Darno (y~34) dan
+  anak (y~24) digambar TEPAT DI LEVEL MATA, jadi terbaca seperti alis
+  galak/cemberut. Dipindah ke bawah hidung: Pak Darno y~66, anak y~50.
+  Alis juga dilembutkan: naik + melandai saat senyum.
+- Ekspresi: mata berbinar lebih besar (highlight ganda), pipi anak naik +
+  merona lebih kuat, alis anak baru (lembut, naik saat senyum), air mata
+  Pak Darno 2 tetes mulai smile 0.6 (sebelumnya 1 tetes dari 0.75).
+- Mikro: kedip berkala (~6 frame tiap 100-110 frame), napas bahu
+  naik-turun pelan, jari tangan (3 ruas) di tangan Pak Darno + anak.
+- Wajan: badan dari samping (dinding + gagang), bukan piring top-view;
+  gelembung 6 -> 9, gorengan berbintik adonan.
+- Uap: 3 -> 5 gumpalan, opacity 0.28 -> 0.45. Hujan: 26 -> 48 tetes +
+  cipratan + riak genangan. BUG HUJAN: Rain ditaruh langsung di <div>,
+  jadi <g>/<line> tidak ter-render — hujan TIDAK kelihatan di v1.
+  Diperbaiki: dibungkus <svg> di S3.
+- Gorengan berbintik di tumpukan S2, nampan S3, bungkusan S4. Gerobak S3
+  bergoyang pelan. Kaleng koin: isi kelihatan dari atas. Lampu S6:
+  2 lapis halo.
+- Kamera: S1 dolly zoom 1.08, S5 push-in klimaks 1.09 (awalnya 1.14 —
+  terlalu nge-zoom, gerobak terpotong jadi kotak biru).
+- Cek frame v2 lokal: f1440 senyum benar di bawah hidung, f1500 mata
+  Pak Darno tertutup senyum + air mata, anak berbinar + bintang,
+  f1680 teks penuh di detik 56, f600 hujan kelihatan.
+
 ## Cacat yang tersisa (jujur)
 
-- Wajan S2 masih terbaca seperti piring datar top-view di depan karakter
-  front-view (perspektif tidak konsisten), tapi aksi menggoreng kebaca.
-- Ekspresi anak di klimaks (47-52 dtk) datar/serius, bukan berbinar penuh;
-  senyum Pak Darno di 42 dtk masih tipis (naik penuh baru ~48 dtk).
-- Hujan di S3 tipis di still frame (kelihatan saat bergerak).
-- Uap di S2/S4 halus.
+- Gerobak di S5 masih terpotong sebagian saat push-in klimaks (fokus ke wajah).
+- Cipratan/riak hujan di jalan masih halus di still frame.
+- Uap di S2/S4 masih halus walau sudah diperkuat.
 
 ## Render
 

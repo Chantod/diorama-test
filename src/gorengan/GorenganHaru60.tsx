@@ -24,9 +24,11 @@ const Scene: React.FC<{
   lf: number;
   dur: number;
   children: React.ReactNode;
-}> = ({ lf, dur, children }) => {
+  zoomEnd?: number;
+  origin?: string;
+}> = ({ lf, dur, children, zoomEnd = 1.05, origin = "50% 55%" }) => {
   const fadeIn = clamp01(lf / 12);
-  const zoom = interpolate(lf, [0, dur], [1, 1.05]);
+  const zoom = interpolate(lf, [0, dur], [1, zoomEnd]);
   return (
     <div
       style={{
@@ -34,7 +36,7 @@ const Scene: React.FC<{
         inset: 0,
         opacity: fadeIn,
         transform: `scale(${zoom})`,
-        transformOrigin: "50% 55%",
+        transformOrigin: origin,
       }}
     >
       {children}
@@ -108,7 +110,7 @@ const S1: React.FC<{ lf: number }> = ({ lf }) => {
       />
       <Steam x={540} y={1010} frame={lf} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <PakDarno x={800} y={pakY(1500, 2.0)} scale={2.0} armR={-52} armL={10} smile={0} headTilt={4} />
+        <PakDarno x={800} y={pakY(1500, 2.0)} scale={2.0} armR={-52} armL={10} smile={0} headTilt={4} frame={lf} />
       </svg>
     </div>
   );
@@ -141,14 +143,18 @@ const S2: React.FC<{ lf: number }> = ({ lf }) => {
       <div style={{ position: "absolute", left: 760, top: 700, width: 100, height: 90, borderRadius: 10, background: "#E8B95A" }} />
       {/* Pak Darno kiri, wajan kanan — tidak tumpang tindih */}
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <PakDarno x={480} y={pakY(1520, 1.6)} scale={1.6} armR={armSwing} armL={26} smile={0.15} headTilt={-3} />
+        <PakDarno x={480} y={pakY(1520, 1.6)} scale={1.6} armR={armSwing} armL={26} smile={0.15} headTilt={-3} frame={lf} />
         <Wajan x={780} y={1480} scale={1.25} frame={lf} />
         <Steam x={780} y={1410} frame={lf} phase={30} />
       </svg>
-      {/* tumpukan gorengan jadi, di bawah wajan */}
+      {/* tumpukan gorengan jadi, di bawah wajan — bintik adonan keemasan */}
       <div style={{ position: "absolute", left: 700, top: 1620, width: 260, height: 200 }}>
         {Array.from({ length: stack }).map((_, i) => (
-          <div key={i} style={{ position: "absolute", left: (i % 3) * 70, bottom: Math.floor(i / 3) * 70, width: 90, height: 60, borderRadius: "45%", background: i % 2 ? "#D98A2B" : "#E8A82B", border: "3px solid #B86A1B" }} />
+          <div key={i} style={{ position: "absolute", left: (i % 3) * 70, bottom: Math.floor(i / 3) * 70, width: 90, height: 60, borderRadius: "45%", background: i % 2 ? "#D98A2B" : "#E8A82B", border: "3px solid #B86A1B", overflow: "hidden" }}>
+            <div style={{ position: "absolute", left: 18, top: 12, width: 10, height: 10, borderRadius: "50%", background: "#B86A1B" }} />
+            <div style={{ position: "absolute", left: 48, top: 28, width: 8, height: 8, borderRadius: "50%", background: "#F0C060" }} />
+            <div style={{ position: "absolute", left: 62, top: 10, width: 7, height: 7, borderRadius: "50%", background: "#8A4A10" }} />
+          </div>
         ))}
       </div>
     </div>
@@ -162,29 +168,39 @@ const S3: React.FC<{ lf: number }> = ({ lf }) => {
   const handDrop = (lf % 90) < 45 ? interpolate(lf % 90, [0, 45], [-20, 38]) : 38;
   return (
     <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#6E7F92 0%,#8A99A8 45%,#5B6B7A 100%)" }}>
-      <Rain frame={lf} />
+      {/* Rain HARUS di dalam <svg> — sebelumnya ditaruh langsung di <div>,
+          jadi <g>/<line>-nya tidak ter-render dan hujan tidak kelihatan. */}
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <Rain frame={lf} />
+      </svg>
       {/* jalan + genangan */}
       <div style={{ position: "absolute", left: 0, top: 1250, width: 1080, height: 670, background: "#3A3F45" }} />
       <div style={{ position: "absolute", left: 140, top: 1420, width: 800, height: 60, borderRadius: "50%", background: "#5A6B7A", opacity: 0.7 }} />
       <div style={{ position: "absolute", left: 200, top: 1620, width: 680, height: 46, borderRadius: "50%", background: "#5A6B7A", opacity: 0.55 }} />
-      {/* gerobak, kiri */}
-      <div style={{ position: "absolute", left: 90, top: 820, width: 560, height: 60, background: "#2E7D5B", borderRadius: 10 }} />
-      <div style={{ position: "absolute", left: 120, top: 880, width: 500, height: 300, background: "#22385E", borderRadius: 8 }} />
-      <div style={{ position: "absolute", left: 150, top: 920, width: 440, height: 70, background: "#F3E6C8", borderRadius: 6, color: "#22385E", fontSize: 30, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Arial, sans-serif" }}>GORENGAN Rp1.000</div>
-      {/* nampan sisa gorengan — masih banyak */}
-      <div style={{ position: "absolute", left: 150, top: 1020, width: 440, height: 130, background: "#C8A878", borderRadius: 12 }} />
-      {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} style={{ position: "absolute", left: 175 + i * 82, top: 1040, width: 70, height: 50, borderRadius: "45%", background: "#D98A2B", border: "3px solid #B86A1B" }} />
-      ))}
-      {/* roda gerobak */}
-      <div style={{ position: "absolute", left: 180, top: 1180, width: 110, height: 110, borderRadius: "50%", background: "#222", border: "14px solid #8A8A8A" }} />
-      <div style={{ position: "absolute", left: 510, top: 1180, width: 110, height: 110, borderRadius: "50%", background: "#222", border: "14px solid #8A8A8A" }} />
+      {/* gerobak, kiri — bergoyang pelan tertiup angin hujan */}
+      <div style={{ position: "absolute", left: 90, top: 820, width: 560, height: 470, transform: `rotate(${Math.sin(lf * 0.05) * 0.5}deg)`, transformOrigin: "50% 100%" }}>
+        <div style={{ position: "absolute", left: 0, top: 0, width: 560, height: 60, background: "#2E7D5B", borderRadius: 10 }} />
+        <div style={{ position: "absolute", left: 30, top: 60, width: 500, height: 300, background: "#22385E", borderRadius: 8 }} />
+        <div style={{ position: "absolute", left: 60, top: 100, width: 440, height: 70, background: "#F3E6C8", borderRadius: 6, color: "#22385E", fontSize: 30, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Arial, sans-serif" }}>GORENGAN Rp1.000</div>
+        {/* nampan sisa gorengan — masih banyak, berbintik */}
+        <div style={{ position: "absolute", left: 60, top: 200, width: 440, height: 130, background: "#C8A878", borderRadius: 12 }} />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div key={i} style={{ position: "absolute", left: 85 + i * 82, top: 220, width: 70, height: 50, borderRadius: "45%", background: "#D98A2B", border: "3px solid #B86A1B", overflow: "hidden" }}>
+            <div style={{ position: "absolute", left: 12, top: 10, width: 8, height: 8, borderRadius: "50%", background: "#B86A1B" }} />
+            <div style={{ position: "absolute", left: 40, top: 22, width: 7, height: 7, borderRadius: "50%", background: "#F0C060" }} />
+          </div>
+        ))}
+        {/* roda gerobak */}
+        <div style={{ position: "absolute", left: 90, top: 360, width: 110, height: 110, borderRadius: "50%", background: "#222", border: "14px solid #8A8A8A" }} />
+        <div style={{ position: "absolute", left: 420, top: 360, width: 110, height: 110, borderRadius: "50%", background: "#222", border: "14px solid #8A8A8A" }} />
+      </div>
       {/* Pak Darno berdiri di kanan gerobak, menghadap kiri, ngitung receh */}
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <PakDarno x={830} y={pakY(1520, 1.9)} scale={1.9} flip armR={-40 + handDrop * 0.4} armL={30} smile={0} headTilt={6} />
+        <PakDarno x={830} y={pakY(1520, 1.9)} scale={1.9} flip armR={-40 + handDrop * 0.4} armL={30} smile={0} headTilt={6} frame={lf} />
       </svg>
-      {/* kaleng receh + koin */}
+      {/* kaleng receh — isinya kelihatan dari atas */}
       <div style={{ position: "absolute", left: 700, top: 1420, width: 130, height: 150, borderRadius: "12px 12px 60px 60px", background: "#8A8A8A", border: "4px solid #5A5A5A" }} />
+      <div style={{ position: "absolute", left: 706, top: 1412, width: 118, height: 30, borderRadius: "50%", background: "#3A3A3A" }} />
       {Array.from({ length: coins }).map((_, i) => (
         <div key={i} style={{ position: "absolute", left: 720 + i * 22, top: 1400 - i * 4, width: 44, height: 44, borderRadius: "50%", background: "#E8B95A", border: "3px solid #B8860B", color: "#7A5A00", fontSize: 22, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Arial, sans-serif" }}>R</div>
       ))}
@@ -202,7 +218,7 @@ const S4: React.FC<{ lf: number }> = ({ lf }) => {
     <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#F7E8C8 0%,#EFD9A8 60%,#E8C890 100%)" }}>
       <Clock label="16.30" x={780} y={220} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <PakDarno x={540} y={pakY(1500, 1.8)} scale={1.8} armR={-34} armL={34} smile={smile} headTilt={-4} />
+        <PakDarno x={540} y={pakY(1500, 1.8)} scale={1.8} armR={-34} armL={34} smile={smile} headTilt={-4} frame={lf} />
       </svg>
       {/* meja — atasnya setinggi kaki (1500) supaya badan + tangan kelihatan */}
       <div style={{ position: "absolute", left: 0, top: 1500, width: 1080, height: 420, background: "#8A5A33" }} />
@@ -233,8 +249,12 @@ const S4: React.FC<{ lf: number }> = ({ lf }) => {
             background: "#D98A2B",
             border: "3px solid #B86A1B",
             transform: `rotate(${(i - 1) * 10}deg)`,
+            overflow: "hidden",
           }}
-        />
+        >
+          <div style={{ position: "absolute", left: 22, top: 14, width: 10, height: 10, borderRadius: "50%", background: "#B86A1B" }} />
+          <div style={{ position: "absolute", left: 60, top: 34, width: 8, height: 8, borderRadius: "50%", background: "#F0C060" }} />
+        </div>
       ))}
       {/* tas kecil */}
       <div style={{ position: "absolute", left: 760, top: 1560, width: 220, height: 240, background: "#2E7D5B", borderRadius: 16 }} />
@@ -264,7 +284,7 @@ const S5: React.FC<{ lf: number }> = ({ lf }) => {
       <div style={{ position: "absolute", left: 80, top: 900, width: 320, height: 44, background: "#2E7D5B", borderRadius: 8 }} />
       <div style={{ position: "absolute", left: 100, top: 944, width: 280, height: 200, background: "#22385E", borderRadius: 8 }} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <PakDarno x={560} y={pakY(1560, 2.0)} scale={2.0} armR={-20 - offer * 55} armL={10} smile={smile} eyes={smile > 0.85 ? "closed" : "sparkle"} headTilt={-4 + hug * 3} />
+        <PakDarno x={560} y={pakY(1560, 2.0)} scale={2.0} armR={-20 - offer * 55} armL={10} smile={smile} eyes={smile > 0.85 ? "closed" : "sparkle"} headTilt={-4 + hug * 3} frame={lf} />
         <Anak
           x={girlX}
           y={anakY(1560, 1.7)}
@@ -272,19 +292,23 @@ const S5: React.FC<{ lf: number }> = ({ lf }) => {
           flip={false}
           armL={-30 + hug * 50}
           armR={30 - hug * 55}
-          smile={0.4 + smile * 0.6}
+          smile={0.5 + smile * 0.5}
           eyes={bite ? "closed" : "sparkle"}
           walkPhase={runP < 1 ? lf * 0.35 : undefined}
           holding={lf > 180}
+          frame={lf}
         />
       </svg>
       {/* bungkusan di tangan Pak Darno saat disodorin */}
       {offer > 0.3 && lf < 180 && (
         <div style={{ position: "absolute", left: 480 + offer * 60, top: 1180, width: 120, height: 90, background: "#F5EFE3", borderRadius: 8, transform: "rotate(8deg)", opacity: 1 - hug }} />
       )}
-      {/* bintang mata berbinar */}
+      {/* bintang mata berbinar — dua, makin besar saat peluk */}
       {lf > 180 && (
-        <div style={{ position: "absolute", left: girlX - 60, top: 1150, color: "#FFD76A", fontSize: 64, fontFamily: "Arial, sans-serif" }}>✦</div>
+        <>
+          <div style={{ position: "absolute", left: girlX - 60, top: 1150, color: "#FFD76A", fontSize: 64 + hug * 20, fontFamily: "Arial, sans-serif" }}>✦</div>
+          <div style={{ position: "absolute", left: girlX + 40, top: 1120, color: "#FFE9A8", fontSize: 40 + hug * 16, fontFamily: "Arial, sans-serif" }}>✦</div>
+        </>
       )}
     </div>
   );
@@ -292,15 +316,18 @@ const S5: React.FC<{ lf: number }> = ({ lf }) => {
 
 /* ---- SCENE 6: 52-60 dtk, penutup ---- */
 const S6: React.FC<{ lf: number }> = ({ lf }) => {
-  const textIn = ease(clamp01((lf - 120) / 60));
+  // TEKS AKHIR DIPERCEPAT: mulai fade-in detik 54 (lf=60), penuh detik 56 (lf=120),
+  // hold jelas sampai detik 60. Sebelumnya mulai detik 58, penuh ~59.
+  const textIn = ease(clamp01((lf - 60) / 60));
   const glow = 0.8 + 0.15 * Math.sin(lf * 0.15);
   return (
     <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,#3A2A1E 0%,#5B3A29 50%,#7A4A26 100%)" }}>
-      {/* lampu gerobak hangat */}
-      <div style={{ position: "absolute", left: 240, top: 500, width: 600, height: 600, borderRadius: "50%", background: `radial-gradient(circle, rgba(255,200,110,${0.5 * glow}) 0%, rgba(255,200,110,0) 70%)` }} />
+      {/* lampu gerobak hangat — berpendar, 2 lapis halo */}
+      <div style={{ position: "absolute", left: 240, top: 500, width: 600, height: 600, borderRadius: "50%", background: `radial-gradient(circle, rgba(255,200,110,${0.55 * glow}) 0%, rgba(255,200,110,0) 70%)` }} />
+      <div style={{ position: "absolute", left: 360, top: 620, width: 360, height: 360, borderRadius: "50%", background: `radial-gradient(circle, rgba(255,220,140,${0.35 * glow}) 0%, rgba(255,220,140,0) 70%)` }} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <PakDarno x={430} y={pakY(1500, 2.3)} scale={2.3} armR={-12} armL={8} smile={0.85 + 0.15 * Math.sin(lf * 0.08)} eyes="closed" headTilt={-3} />
-        <Anak x={720} y={anakY(1500, 1.4)} scale={1.4} armL={10} armR={-30} smile={1} eyes="sparkle" holding />
+        <PakDarno x={430} y={pakY(1500, 2.3)} scale={2.3} armR={-12} armL={8} smile={0.9 + 0.1 * Math.sin(lf * 0.08)} eyes="sparkle" headTilt={-3} frame={lf} />
+        <Anak x={720} y={anakY(1500, 1.4)} scale={1.4} armL={10} armR={-30} smile={1} eyes="sparkle" holding frame={lf} />
       </svg>
       {/* teks akhir — hanya di sini */}
       <div
@@ -331,7 +358,7 @@ export const GorenganHaru60: React.FC = () => {
       <Audio src={staticFile("audio/gorengan/vo.mp3")} />
       <Audio src={staticFile("audio/gorengan/bgm.mp3")} volume={0.4} />
       {frame < 102 && (
-        <Scene lf={frame} dur={90}>
+        <Scene lf={frame} dur={90} zoomEnd={1.08} origin="50% 40%">
           <S1 lf={frame} />
         </Scene>
       )}
@@ -351,7 +378,7 @@ export const GorenganHaru60: React.FC = () => {
         </Scene>
       )}
       {frame >= 1248 && frame < 1572 && (
-        <Scene lf={frame - 1260} dur={300}>
+        <Scene lf={frame - 1260} dur={300} zoomEnd={1.09} origin="50% 60%">
           <S5 lf={frame - 1260} />
         </Scene>
       )}
