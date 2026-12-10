@@ -104,6 +104,47 @@ berubah; teks akhir tetap fade-in detik 54, penuh detik 56.
   GitHub dicek di 48/54/56/59: identik dengan lokal, 48 klimaks kartun,
   56 teks penuh, 59 teks hold penuh.
 
+## Revisi v4 — RESET TOTAL (10 Des 2026, 14.48 WIB)
+
+Kode v3 diarsipkan di `src/gorengan/archive-v3/` (GorenganHaru60.tsx +
+characters.tsx + README). `characters.tsx` + `GorenganHaru60.tsx` ditulis
+ulang DARI NOL — bukan patch. Naskah/VO/BGM/durasi/teks-akhir (fade 54,
+penuh 56) tidak berubah.
+
+Sistem baru v4:
+- `<Face>` — SATU definisi wajah untuk Pak Darno + Anak. Geometri
+  terkunci: mata cy=-0.20r, hidung +0.12r, mulut +0.48r — mulut TIDAK
+  MUNGKIN naik ke level mata lagi (bug v2).
+- `<GerobakCart>` — satu komponen SVG gerobak untuk S3 + S5.
+- `<WajanSide>` — side-view murni: dinding dalam setinggi 64 unit,
+  minyak elips sempit, gorengan menonjol di atas garis minyak.
+- `<SteamPuff>` — 6 gumpalan, opacity puncak 0.8 (v3: 5, 0.55).
+- `<RainDrops>` — cipratan/riak lebih besar; tetap di dalam `<svg>`.
+- `<Stage>` — fade-in saja + zoom max 1.03 (klimaks), 1.02 lainnya.
+- Safe zone x 70..1010 untuk semua tokoh/objek penting; kaki di tanah
+  pakai satu rumus y = feetY - HEIGHT*scale (PAK_H=300, ANAK_H=228).
+
+Perbaikan konkret vs v3 (dicek di still lokal):
+- S5 klimaks (f1440, 48 dtk): gerobak UTUH di kiri (x 70..410),
+  Pak Darno + anak utuh bersebelahan, zoom cuma 1.03 — tidak ada lagi
+  kotak biru terpotong.
+- S3 (f600/f900): kaleng di x=900, kaki Pak Darno berakhir ~831 —
+  kaleng TIDAK menutupi kaki. 4 koin R masuk satu per satu.
+- S2 (f450): wajan terbaca sebagai panci dalam dari samping,
+  uap puffy putih jelas di atas wajan, tumpukan 6 gorengan.
+- S6 (f1680/f1770): teks penuh detik 56, hold sampai 59; Pak Darno
+  senyum lebar + air mata, anak senyum + pegang gorengan.
+- S1 (f90): Pak Darno utuh, api + jam 03.00 + bulan kelihatan.
+
+Cacat tersisa (jujur):
+- Hujan membentuk baris diagonal yang agak berpola di still frame.
+- S3: tangan Pak Darno tidak sampai menyentuh kaleng saat "ngitung
+  receh" — aksinya terbaca lewat koin yang muncul satu per satu.
+- S1: api lebih mirip kubah oranye daripada lidah api.
+- S4: lengan Pak Darno menggantung saat bungkus (gorengan muncul
+  satu per satu di kertas sebagai penanda aksi).
+- Frame 0 gelap (awal fade-in) — normal, bukan frame hitam di tengah.
+
 ## Render
 
 - GitHub Actions: `gh workflow run "Render Remotion" --ref main -f composition=GorenganHaru60`
