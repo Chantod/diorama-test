@@ -418,19 +418,19 @@ const Scene2: React.FC<{ f: number }> = ({ f }) => {
     bRot = 540;
   } else if (f < 340) {
     const t = easeOut((f - 260) / 80);
-    bx = 496 - t * 166;
+    bx = 496 - t * 296; // mental jauh ke kiri, melompat melewati kepala Kiko
     bRot = 540 + t * 620;
   } else {
-    bx = 330;
+    bx = 200; // berhenti di kiri Kiko, wajah Kiko tetap kelihatan
     bRot = 1160;
   }
-  const by = 1230 - (f >= 260 && f < 340 ? Math.abs(Math.sin(((f - 260) / 80) * Math.PI)) * 60 : 0);
+  const by = 1230 - (f >= 260 && f < 340 ? Math.sin(((f - 260) / 80) * Math.PI) * 220 : 0);
   const kikoLean = f >= 60 && f < 260 ? 6 : 0;
   return (
     <Stage>
       <PlayroomBg frame={f} />
       <Kiko x={300} y={1150} expr={f >= 340 ? "puzzled" : f >= 180 ? "happy" : "happy"}
-        blink={blinkAt(f)} lookX={10} tilt={kikoLean}
+        blink={blinkAt(f)} lookX={f >= 340 ? -10 : 10} tilt={kikoLean}
         arm={f >= 340 ? "scratch" : f >= 60 && f < 260 ? "push" : "down"} />
       {/* kotak merah kubus yang dipegang Kubi — lubang KOTAK di depannya */}
       <g transform={`translate(600 1150)`}>
