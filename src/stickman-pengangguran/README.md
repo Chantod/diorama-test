@@ -101,6 +101,26 @@ npx remotion render StickmanPengangguran out-pengangguran/StickmanPengangguran-l
 gh workflow run "Render Remotion" --ref main -f composition=StickmanPengangguran
 ```
 
-## Verifikasi
+## Verifikasi GitHub (hasil final)
 
-(Tulis hasil render GitHub di sini setelah run selesai.)
+- Run: https://github.com/Chantod/diorama-test/actions/runs/48573275771 —
+  SUCCESS, job render 1 mnt 52 dtk, commit `9025c14`.
+- MP4: `out-gh-stickman-pengangguran/out/StickmanPengangguran.mp4` —
+  **37,013 dtk, 1080x1920, H.264 + AAC, 6,3 MB**, blackframe scan
+  0 frame hitam.
+- Frame QA dari MP4 GitHub (detik 10 / 16,7 / 23,3 / 31,7 / 36 + frame
+  tengah workflow): s2 Budi senyum kaku + tetangga melambai, s3 Budi
+  nunduk sedih + Ibu menyajikan piring (tangan menyentuh mangkok),
+  s4 Budi + Ibu mengaduk panci lapak (sendok panjang di tangan Budi),
+  s5 Budi serahkan uang ke Ibu + Ibu tersenyum lebar di akhir.
+  Caption word-by-word sinkron di semua frame QA.
+
+## Cacat yang masih tersisa (jujur)
+
+- s1: Bapak hampir tidak bergerak — hanya bergeser ~37px selama shot,
+  jadi lebih terbaca berdiri di pintu daripada berjalan keluar.
+- s3: kaki Budi (paha) tergambar di depan laci meja — terbaca seperti
+  duduk di sisi dekat meja; kursinya hampir tertutup meja.
+- s4: langit subuh masih cukup gelap di awal shot; matahari terbit
+  terlihat besar dan tinggi di akhir shot.
+- s2: lengan kiri Budi menggantung lurus di samping badan, agak kaku.
