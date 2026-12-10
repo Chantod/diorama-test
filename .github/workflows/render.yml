@@ -15,9 +15,11 @@
 #   aset yang tidak boleh publik. Repo ini PUBLIK = semua isinya bisa
 #   dilihat orang. Upload YouTube tetap dari repo privat / PC sendiri.
 #
-# Catatan render 3D (dari pengalaman lokal):
-#   - concurrency=1 per job (Three.js + SwiftShader). Paralelnya didapat
-#     dari matrix (tiap video job-nya sendiri), BUKAN dari concurrency.
+# Catatan render 3:
+#   - concurrency=4 per job di GitHub (runner publik 4 vCPU / 16 GB).
+#     Di mesin lokal aturan tetap concurrency=1 (CPU kecil + SwiftShader).
+#     Paralel antar video tetap didapat dari matrix (tiap video job-nya
+#     sendiri), BUKAN hanya dari concurrency.
 #   - WebGL di runner tanpa GPU memakai SwiftShader (software GL).
 #     remotion.config.ts sudah set ChromiumOpenGlRenderer("angle").
 #     Kalau render gagal dengan error WebGL, ganti flag --gl di bawah
@@ -97,7 +99,7 @@ jobs:
           npx remotion render "${{ matrix.composition }}" "out/${{ matrix.composition }}.mp4" \
             --codec=h264 \
             --crf=20 \
-            --concurrency=1 \
+            --concurrency=4 \
             --log=verbose
 
       - name: Verifikasi hasil (durasi + frame QA)
