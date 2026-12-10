@@ -1,0 +1,135 @@
+# Render Remotion di GitHub Actions — 1 video = 1 job, jalan paralel.
+#
+# Cara pakai:
+#   1. Push repo ini ke GitHub sebagai repo PUBLIK (standard runner gratis
+#      unlimited di repo publik; repo privat kena jatah ~$12/bln).
+#   2. Render 1 video: tab Actions > "Render Remotion" > Run workflow,
+#      isi composition (default: DioramaTest).
+#   3. Render banyak video sekaligus: edit render-queue.json (daftar nama
+#      composition), commit + push — tiap nama jadi 1 job paralel.
+#   4. Hasilnya di tab Actions > run itu > Artifacts, unduh
+#      rendered-<nama-composition>.zip (MP4 + 3 frame QA).
+#
+# PENTING — JANGAN taruh di repo ini:
+#   kredensial, API key, token, password, file suara berlisensi, atau
+#   aset yang tidak boleh publik. Repo ini PUBLIK = semua isinya bisa
+#   dilihat orang. Upload YouTube tetap dari repo privat / PC sendiri.
+#
+# Catatan render 3D (dari pengalaman lokal):
+#   - concurrency=1 per job (Three.js + SwiftShader). Paralelnya didapat
+#     dari matrix (tiap video job-nya sendiri), BUKAN dari concurrency.
+#   - WebGL di runner tanpa GPU memakai SwiftShader (software GL).
+#     remotion.config.ts sudah set ChromiumOpenGlRenderer("angle").
+#     Kalau render gagal dengan error WebGL, ganti flag --gl di bawah
+#     menjadi --gl=swiftshader.
+#   - Timeout per job 360 menit (batas GitHub Actions 6 jam).
+
+name: Render Remotion
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Nama composition di src/Root.tsx (contoh: DioramaTest)"
+        required: true
+        default: "DioramaTest"
+        type: string
+  push:
+    paths:
+      - "render-queue.json"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: Siapkan daftar video
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tentukan matrix dari trigger
+        id: set-matrix
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "matrix=[\"${{ inputs.composition }}\"]" >> "$GITHUB_OUTPUT"
+          else
+            # render-queue.json berisi array JSON, contoh: ["DioramaTest", "VideoKedua"]
+            MATRIX=$(python3 -c "import json; print(json.dumps(json.load(open('render-queue.json'))))")
+            echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Matrix: $(cat $GITHUB_OUTPUT)"
+
+  render:
+    name: Render ${{ matrix.composition }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        composition: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install ffmpeg (verifikasi durasi + frame QA)
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          node --version
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Render ${{ matrix.composition }}
+        run: |
+          mkdir -p out qa
+          npx remotion render "${{ matrix.composition }}" "out/${{ matrix.composition }}.mp4" \
+            --codec=h264 \
+            --crf=20 \
+            --concurrency=1 \
+            --log=verbose
+
+      - name: Verifikasi hasil (durasi + frame QA)
+        run: |
+          ls -lh "out/${{ matrix.composition }}.mp4"
+          echo "--- durasi (ffprobe) ---"
+          ffprobe -v error -show_entries format=duration \
+            -of default=noprint_wrappers=1:nokey=1 \
+            "out/${{ matrix.composition }}.mp4"
+          echo "--- frame QA: awal / tengah / akhir ---"
+          DURATION=$(ffprobe -v error -show_entries format=duration \
+            -of default=noprint_wrappers=1:nokey=1 \
+            "out/${{ matrix.composition }}.mp4")
+          ffmpeg -y -v error -ss 0 \
+            -i "out/${{ matrix.composition }}.mp4" \
+            -frames:v 1 "qa/${{ matrix.composition }}-awal.jpg"
+          ffmpeg -y -v error -ss "$(python3 -c "print(float('$DURATION')/2)")" \
+            -i "out/${{ matrix.composition }}.mp4" \
+            -frames:v 1 "qa/${{ matrix.composition }}-tengah.jpg"
+          ffmpeg -y -v error -sseof -0.2 \
+            -i "out/${{ matrix.composition }}.mp4" \
+            -frames:v 1 "qa/${{ matrix.composition }}-akhir.jpg"
+          ls -lh out/ qa/
+
+      - name: Upload hasil render
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-${{ matrix.composition }}
+          path: |
+            out/${{ matrix.composition }}.mp4
+            qa/${{ matrix.composition }}-awal.jpg
+            qa/${{ matrix.composition }}-tengah.jpg
+            qa/${{ matrix.composition }}-akhir.jpg
+          retention-days: 7
+          if-no-files-found: error
