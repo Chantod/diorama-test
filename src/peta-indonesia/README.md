@@ -101,11 +101,11 @@ gh workflow run "Render Remotion" --ref main -f composition=PetaIndonesia
 
 ## Verifikasi
 
-- **GitHub Actions run:** (diisi setelah run selesai)
-- **File final:** `out-gh-peta-indonesia/rendered-PetaIndonesia/out/PetaIndonesia.mp4`
-- **Durasi terverifikasi:** (ffprobe)
-- **Blackframe scan:** (jumlah frame hitam)
-- Frame QA dari MP4 GitHub (kompas, Monas, Borobudur, Prambanan, Bromo,
-  Tanah Lot, Raja Ampat, kartu judul).
-- **Cacat yang masih tersisa:** (diisi jujur setelah QA)
-- **Status:** (diisi setelah verifikasi)
+- **GitHub Actions run:** https://github.com/Chantod/diorama-test/actions/runs/48837018435 — sukses, commit 2450a24, ~35 menit (12 Des 2026, 01.04 WIB)
+- **File final:** `out-gh-peta-indonesia/rendered-PetaIndonesia/out/PetaIndonesia.mp4` (37,7 MB)
+- **Durasi terverifikasi:** 96,000 dtk, 1920×1080, 30fps, h264 (ffprobe)
+- **Blackframe scan:** 0 frame hitam (blackframe=98:32)
+- **Test shot lokal (PetaIndonesiaTest, 10 dtk):** 10,000 dtk, 1920×1080, 0 black frame; frame QA t5,5 (Monas naik) + t9,3 (Monas tegak, label MONAS) — pop-up engsel bekerja.
+- Frame QA dari MP4 GitHub (diekstrak ke `out-gh-peta-indonesia/gh-*.png`): kompas t5 (astrolabe emas, U/S/B/T, bintang 8 arah, jarum), Monas t20, Borobudur t33 (stupa + lonceng + sawah), Prambanan t46, Bromo t58 (kerucut terpotong + kawah gelap + asap), Tanah Lot t69 (atap meru cokelat di karang), Raja Ampat t79 (pulau karst + kapal), kartu judul t92 (PETA INDONESIA serif emas di pita cokelat + ◆ NUSANTARA ◆). Semua nama lokasi terbaca, semua lokasi pop-up dari alas, tidak ada lokasi terpotong.
+- **Cacat yang masih tersisa:** (1) Lokasi tetangga yang masih terlipat muncul di tepi frame sebagai lempengan/baji miring — look pop-up book yang diterima: kerucut Bromo terlipat = baji cokelat besar di kanan shot Prambanan; papan lautan pasir terlipat di kanan shot Bromo; kerucut Bromo memenuhi sepertiga kiri shot Tanah Lot; Monas terpotong di kiri shot Borobudur; baji gelap kecil di pojok kiri atas shot Raja Ampat. (2) Pohon cross-plane kadang terlihat edge-on sebagai bilah hijau gelap tipis (mis. pohon depan Borobudur, pohon puncak karst). (3) Asap Bromo masih terbaca agak seperti gelembung tembus pandang; ombak Tanah Lot seperti garis putih samar. (4) Jarum/ring kompas terlihat di tepi atas shot Bromo. (5) Pitch kamera close-up ~35–41°, bukan 40–55° (penyimpangan disengaja seperti BedulPapercraft, demi keterbacaan). (6) Di tengah gerakan pop-up, api Monas sempat terlihat melayang terpisah sesaat (stagger engsel) sebelum duduk di puncak tugu — hanya di frame tengah gerakan.
+- **Status:** SELESAI + TERVERIFIKASI 12 Des 2026 01.04 WIB. Menunggu verdict user, belum upload.
