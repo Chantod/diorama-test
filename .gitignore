@@ -4,3 +4,5 @@ out/
 qa/
 *.mp4
 .DS_Store
+src/bedul-cartoon3d/audio_stems/
+out-bedul-cartoon3d/

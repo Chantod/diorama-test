@@ -1,0 +1,83 @@
+{
+  "title": "Bedul dan Bapak Pemulung — V3 BedulCartoon3D (skill cartoon-3d-short VUXXE)",
+  "duration_s": 60.0,
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "vo": "public/audio/bedul-pemulung/vo.mp3 (suara D, dipakai ulang, 57.962 dtk)",
+  "audio": "public/audio/bedul-cartoon3d/mix.mp3",
+  "shots": [
+    {
+      "characters": [
+        "bedul",
+        "bapak"
+      ],
+      "id": "s1",
+      "line": "Aku malu bapakku pemulung. Tiap pulang, bapak bau dan kotor. Aku pura-pura nggak kenal, kalau ada teman yang lihat.",
+      "motion": "Bapak walks pushing the cart, friends point and laugh, Bedul turns away ashamed. Camera reframes every ~2 s.",
+      "expressions": {
+        "Bedul": "ashamed",
+        "Bapak": "neutral",
+        "Teman1": "laugh",
+        "Teman2": "laugh"
+      },
+      "sfx": "burung pagi 0-9s; langkah Bapak 0.5-8.5s; gerobak berderit 0.5-8.5s; tawa ejekan hurrah ~5.0s; musik hangat C mayor (musicbox+pad)"
+    },
+    {
+      "characters": [
+        "bedul"
+      ],
+      "id": "s2",
+      "line": "Teman-teman ngejek, bapak lo pemulung ya? Aku cuma diam. Di rumah, aku makan sendiri, nggak mau duduk bareng bapak. Bapak makan di teras, sendirian, sambil senyum ke aku. Senyum yang bikin aku makin nggak enak.",
+      "motion": "Friends laugh and point, Bedul walks away slowly, then sits alone eating, head bowed.",
+      "expressions": {
+        "Bedul": "sad",
+        "Bapak": "smile",
+        "Teman1": "laugh",
+        "Teman2": "laugh"
+      },
+      "sfx": "tawa hurrah + babble ~10.0s; langkah Bedul pergi 9.6-12s; desah sedih (sigh) ~16.5s; musik minor Am pelan"
+    },
+    {
+      "characters": [
+        "bedul"
+      ],
+      "id": "s3",
+      "line": "Suatu sore, aku buka laci bapak. Ada buku tabungan. Aku buka pelan-pelan. Isinya, buat kuliah aku. Tanganku gemetar. Di halaman pertama, ada tulisan tangan bapak: buat kuliah Bedul.",
+      "motion": "Drawer slides out, Bedul lifts the passbook, opens it slowly, camera pushes in on the page.",
+      "expressions": {
+        "Bedul": "neutral -> worried (f>865) -> shock (f>945, buku terbuka) -> sad (air mata)"
+      },
+      "sfx": "whoosh 24.5s; laci berderit (creak) ~26.0s; kertas (paper flutter) ~30.5s; gasp + sting timpani ~32.3s; musik tegang menipis lalu hening 31.5-33.5s; harapan mulai 33.5s"
+    },
+    {
+      "characters": [
+        "bapak"
+      ],
+      "id": "s4",
+      "line": "Ternyata tiap botol yang bapak pungut, tiap gerobak yang bapak dorong di bawah matahari, itu semua buat aku kuliah.",
+      "motion": "Bapak bends to pick bottles, pushes the cart in the heat, hands money over the bank counter.",
+      "expressions": {
+        "Bapak": "determined (memungut botol) -> smile",
+        "Teller": "smile"
+      },
+      "sfx": "whoosh 39.3s; gerobak berderit + botol berdenting (rattle) 40-47s; koin clink x3 + toll_coin ~46.0s; musik harapan"
+    },
+    {
+      "characters": [
+        "bedul",
+        "bapak"
+      ],
+      "id": "s5",
+      "line": "Besoknya, aku ikut bapak narik gerobak. Pulang bareng, di bawah matahari sore. Hari itu, untuk pertama kalinya, aku nggak malu jalan di samping bapak.",
+      "motion": "Father and son walk together pushing the cart, slow and steady, sun low behind them.",
+      "expressions": {
+        "Bedul": "happy",
+        "Bapak": "smile"
+      },
+      "sfx": "angin sore + langkah berdua + gerobak 47-60s; musik swell hangat, fade 1.5s terakhir"
+    }
+  ]
+}
