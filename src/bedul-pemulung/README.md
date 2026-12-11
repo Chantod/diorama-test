@@ -114,9 +114,26 @@ gh workflow run "Render Remotion" --ref main -f composition=BedulBapakPemulung
 
 ## Verifikasi GitHub (hasil final)
 
-- BELUM DIJALANKAN saat README ini ditulis — isi setelah run GitHub
-  sukses: link run, durasi render, durasi/ukuran MP4, blackframe scan,
-  dan frame QA dari MP4 GitHub (detik 0/10/25/35/45/55/59).
+- **Run pertama 48695944800** (11 Des 2026 02.09 WIB): sukses, render
+  6 mnt 37 dtk, MP4 60,000 dtk, 1080x1920, 13,7 MB, 0 frame hitam.
+  CACAT: detik 35 halaman buku tabungan tertutup merah + moiré —
+  z-fighting (plane halaman z=0 koplanar dengan muka depan kotak
+  merah z=0).
+- **Perbaikan:** plane halaman dimajukan ke z=0.03; dicek still lokal
+  f=1050 — teks "BUKU TABUNGAN / BUAT KULIAH BEDUL / — BAPAK —"
+  terbaca penuh dan tajam.
+- **Run final 48697354481** (11 Des 2026 02.20 WIB):
+  https://github.com/Chantod/diorama-test/actions/runs/48697354481 —
+  sukses, render 4 mnt 39 dtk, MP4 **60,000 dtk, 1080x1920, H.264+AAC,
+  9,1 MB, 0 frame hitam** (ukuran turun dari 13,7 MB karena moiré
+  z-fighting yang berkedip sudah hilang). File:
+  `out-gh-bedul-pemulung/out/BedulBapakPemulung.mp4`.
+- Frame QA dari MP4 GitHub (detik 0/10/25/35/45/55/59): dtk 0 hook
+  "AKU MALU" + Bapak dorong gerobak; dtk 10 teman ngejek, Bedul
+  menunduk; dtk 25 buku tabungan mulai terangkat; dtk 35 halaman
+  "BUAT KULIAH BEDUL" terbaca penuh; dtk 45 Bapak setor ke bank,
+  teller senyum; dtk 55–59 Bedul + Bapak dorong gerobak pulang di
+  bawah matahari sore, caption sudah habis di frame akhir.
 - Frame QA lokal (still, sebelum GitHub): k120/k350/k550/k950/k1220/
   k1300/k1380/k1650 di `out-bedul-pemulung/` — semua scene dicek:
   s1 Bapak dorong gerobak + Bedul menunduk malu + teman menunjuk;
