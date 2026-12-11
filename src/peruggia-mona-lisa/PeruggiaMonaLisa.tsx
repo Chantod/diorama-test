@@ -1057,7 +1057,7 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
             <div
               style={{
                 position: "absolute",
-                left: 540,
+                left: 560,
                 top: 800,
                 width: 360,
                 height: 60,
@@ -1075,13 +1075,13 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
             >
               KORAN PAGI
             </div>
-            <div style={{ position: "absolute", left: 540, top: 870, width: 330, height: 330, overflow: "hidden", pointerEvents: "none" }}>
+            <div style={{ position: "absolute", left: 560, top: 870, width: 330, height: 330, overflow: "hidden", pointerEvents: "none" }}>
               <Img
                 src={staticFile("peruggia/kit/koran-mona-lisa-hilang.svg")}
-                style={{ width: 541, height: 541, marginLeft: -64, marginTop: -53 }}
+                style={{ width: 480, height: 480, marginLeft: -75, marginTop: -75 }}
               />
             </div>
-            <Stickman x={180} y={780} size={440} hat="beretBrown" outfit="redSweater" armPose="hold" expr="smile" bob={bob} />
+            <Stickman x={240} y={900} size={440} hat="beretBrown" outfit="redSweater" armPose="hold" expr="smile" bob={bob} />
           </>
         );
       }
