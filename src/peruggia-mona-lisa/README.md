@@ -125,3 +125,19 @@ menemukan cacat staging — diperbaiki sebelum run ulang:
   di-crop ke area koran (overflow hidden).
 - Janggut penjaga nyaris tak terlihat (crescent tipis) → diganti blob
   coklat menutupi dagu + mulut kecil di atasnya.
+
+## Revisi v3 (11 Des 2026, dari QA frame run GitHub 48749203209)
+
+- Crop koran v2 masih memotong kanan/bawah → hitung ulang (480px,
+  offset -75): seluruh koran "MONA LISA HILANG" kini tampil utuh.
+- Anak koran masih berdiri di atas bangku → y 780→900, kaki menapak
+  karpet di depan bangku, digeser mendekat ke koran.
+
+## Final (11 Des 2026)
+
+- Run GitHub **48751073161** (commit 94095ff) — success.
+- MP4 final: `out-gh-peruggia-v3/PeruggiaMonaLisa-FINAL.mp4`
+  (63,104 dtk, 1080x1920, 30fps, h264+aac, 0 black frame).
+- QA frame: detik 0, 5, 6.5, 8.5, 10, 13, 15, 17, 20, 23, 25, 28.5,
+  30, 35, 38, 40, 44, 46, 50, 58, 62 — semua terbaca, caption sinkron
+  VO, koran "MONA LISA HILANG" utuh, bingkai kosong + 4 kait terbaca.
