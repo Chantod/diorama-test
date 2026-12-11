@@ -109,4 +109,25 @@ gh workflow run "Render Remotion" --ref main -f composition=BedulPapercraft
 
 ## Verifikasi
 
-(diisi setelah render GitHub)
+- **GitHub Actions run 48824202115** (commit 37d490e) — SUCCESS,
+  https://github.com/Chantod/diorama-test/actions/runs/48824202115
+  (render ~19 menit, lebih lama dari biasa karena shadow map 2048 +
+  1800 frame).
+- **File final:** `out-gh-bedul-papercraft/rendered-BedulPapercraft/out/BedulPapercraft.mp4`
+  — **60,000 dtk, 1080x1920, 30fps, h264 + aac, 16,95 MB**.
+- **Blackframe scan: 0 frame hitam.**
+- Frame QA dari MP4 GitHub (detik 0/10/25/35/45/55/59): semua terbaca
+  kertas (matte, cut edge, bayangan amber, tanah printed penuh frame,
+  tanpa langit); buku tabungan "BUKU TABUNGAN / BUAT KULIAH BEDUL /
+  — BAPAK —" terbaca penuh di detik ~35; caption sinkron VO di semua
+  frame yang dicek; test shot lokal hook (270f, 2,7 MB, 0 black frame)
+  menunjukkan buku pop-up terbuka di detik 0,5 lalu settle di 1,5 dtk.
+- **Cacat yang masih tersisa:** (1) ~1 detik pertama gerobak masih
+  setengah terpotong tepi kiri saat Bapak masuk frame; (2) di s2b kaki
+  meja makan hanya 1 kaki yang jelas terlihat (kaki belakang tertutup
+  meja) — meja terkesan 1 kaki; (3) pitch kamera ~30 deg, bukan 40-55
+  deg seperti hukum skill (sengaja, demi keterbacaan pintu/loket/buku
+  tabungan); (4) tilt-shift DOF penuh tidak diimplementasikan — diganti
+  vignette hangat + rumput kertas tepi bawah; (5) ekspresi "happy"
+  Bedul di penutup terbaca agak datar dari sudut kamera atas.
+- **Status: SELESAI + TERVERIFIKASI, menunggu verdict user, belum upload.**
