@@ -92,6 +92,39 @@ vignette lembut. Tanpa em dash / en dash di teks layar mana pun.
   ("selalu menghadap kamera"). s1/s4b tetap 1,05 karena di frame lebar
   3/4 terbaca baik.
 
+## Verifikasi GitHub
+
+- **Run v1 48849361291** (12 Des 2026 01.37 WIB): SUCCESS, MP4
+  **60,000 dtk, 1080x1920, H.264+AAC, 16,0 MB, 0 frame hitam**,
+  audio mean -20,4 dB. File:
+  `out-gh-bedul-stikman3d/out/BedulStikman3D.mp4` (v1 tidak ditimpa).
+  Frame QA dtk 0/10/25/35/45/55/59: hook "AKU MALU" + Bapak 3/4,
+  teman ngejek, buku "BUAT KULIAH BEDUL" terbaca penuh dtk 35,
+  caption putih sinkron VO, wajah di atas caption. Cacat v1: topi
+  bowler teller menutupi muka + kepala s5 terlalu pipih.
+- **Run v2 48851440384** (12 Des 2026 01.59 WIB): SUCCESS, MP4
+  **60,000 dtk, 1080x1920, H.264+AAC, 16,0 MB, 0 frame hitam**. File:
+  `out-gh-bedul-stikman3d/v2/out/BedulStikman3D.mp4`. Frame QA dtk 45
+  dan 59: muka teller kini terlihat penuh (senyum, topi bowler kecil
+  di atas), wajah Bedul + Bapak di penutup bulat dan terbaca.
+- Test shot lokal hook (270f, 9,0 dtk, 2,8 MB, 0 black frame):
+  frame 0,5/2,0/3,7/5,3/7,3/8,7 dtk dicek — gaya stickman-advanced
+  terbaca (orang flat di set 3D penuh, caption putih).
+
+## Cacat yang masih tersisa (jujur)
+
+- Dinding interior (s2b/s3/s4c) tingginya 3,4 unit — di atasnya
+  terlihat langit gradasi, jadi interior terbaca seperti set panggung
+  tanpa plafon.
+- Sepertiga atas frame luar ruangan kadang kosong (langit polos +
+  2-3 awan) — kit melarang langit kosong; awan + matahari belum cukup
+  padat di shot wide.
+- Prop dekat lensa (crate) di pojok kanan bawah terbaca sebagai balok
+  coklat besar — tidak menutupi wajah/caption, tapi kasar.
+- Dissolve 8 frame diwujudkan sebagai dip hangat (bukan
+  double-exposure sungguhan) — keterbatasan render satu pass.
+- Teman ke-2 masih sebagian tertutup teman ke-1 di shot MCU s1.
+
 ## Render
 
 ```bash
