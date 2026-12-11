@@ -10,6 +10,7 @@ import { StickmanPengangguran } from "./stickman-pengangguran/StickmanPenganggur
 import { StickmanBedulEp1 } from "./stickman-bedul-ep1/StickmanBedulEp1";
 import { StickmanBedulWifi } from "./stickman-bedul-wifi/StickmanBedulWifi";
 import { KikoKubiV01 } from "./kiko-kubi-v01/KikoKubiV01";
+import { BedulBapakPemulung } from "./bedul-pemulung/BedulBapakPemulung";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -164,6 +165,23 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       width={1080}
       height={1920}
+    />
+    <Composition
+      id="BedulBapakPemulung"
+      component={BedulBapakPemulung}
+      durationInFrames={1800}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulBapakPemulungTest"
+      component={BedulBapakPemulung}
+      durationInFrames={270}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{ testShot: true }}
     />
   </>
 );
