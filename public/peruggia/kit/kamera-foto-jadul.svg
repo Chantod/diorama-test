@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+
+  <rect width="1024" height="1024" fill="#EFE6D0"/>
+  <!-- old box camera on tripod -->
+  <rect x="280" y="320" width="464" height="300" rx="16" fill="#5C4033" stroke="#111111" stroke-width="12"/>
+  <rect x="310" y="350" width="404" height="240" fill="#3A2E1E" stroke="#111111" stroke-width="8"/>
+  <circle cx="512" cy="470" r="90" fill="#111111" stroke="#FACC15" stroke-width="10"/>
+  <circle cx="512" cy="470" r="48" fill="#60A5FA" stroke="#111111" stroke-width="8"/>
+  <circle cx="512" cy="470" r="18" fill="#FFFFFF"/>
+  <rect x="620" y="350" width="70" height="50" fill="#FACC15" stroke="#111111" stroke-width="8"/>
+  <line x1="400" y1="620" x2="340" y2="880" stroke="#111111" stroke-width="14" stroke-linecap="round"/>
+  <line x1="512" y1="620" x2="512" y2="880" stroke="#111111" stroke-width="14" stroke-linecap="round"/>
+  <line x1="624" y1="620" x2="684" y2="880" stroke="#111111" stroke-width="14" stroke-linecap="round"/>
+
+</svg>

@@ -11,6 +11,7 @@ import { StickmanBedulEp1 } from "./stickman-bedul-ep1/StickmanBedulEp1";
 import { StickmanBedulWifi } from "./stickman-bedul-wifi/StickmanBedulWifi";
 import { KikoKubiV01 } from "./kiko-kubi-v01/KikoKubiV01";
 import { BedulBapakPemulung } from "./bedul-pemulung/BedulBapakPemulung";
+import { PeruggiaMonaLisa } from "./peruggia-mona-lisa/PeruggiaMonaLisa";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -165,6 +166,23 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       width={1080}
       height={1920}
+    />
+    <Composition
+      id="PeruggiaMonaLisa"
+      component={PeruggiaMonaLisa}
+      durationInFrames={1893}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="PeruggiaMonaLisaTest"
+      component={PeruggiaMonaLisa}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{ testShot: true }}
     />
     <Composition
       id="BedulBapakPemulung"

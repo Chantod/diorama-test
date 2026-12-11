@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+
+  <rect width="1024" height="1024" fill="#E8DCC8"/>
+  <rect x="0" y="0" width="1024" height="620" fill="#D9C9A8"/>
+  <!-- wall panels -->
+  <rect x="60" y="80" width="260" height="460" fill="#C9B48A" stroke="#8B7355" stroke-width="8"/>
+  <rect x="704" y="80" width="260" height="460" fill="#C9B48A" stroke="#8B7355" stroke-width="8"/>
+  <!-- painting frame centre -->
+  <rect x="380" y="120" width="264" height="340" fill="#7C5A2E" stroke="#111111" stroke-width="10"/>
+  <rect x="400" y="140" width="224" height="300" fill="#EFE6D0" stroke="#111111" stroke-width="6"/>
+  <circle cx="512" cy="260" r="55" fill="#F2C9A0" stroke="#111111" stroke-width="6"/>
+  <path d="M 512 315 L 440 440 L 584 440 Z" fill="#2F4A3A"/>
+  <!-- chandelier -->
+  <line x1="512" y1="0" x2="512" y2="60" stroke="#111111" stroke-width="8"/>
+  <ellipse cx="512" cy="90" rx="120" ry="26" fill="#FACC15" stroke="#111111" stroke-width="8"/>
+  <circle cx="440" cy="85" r="14" fill="#FFF7CC" stroke="#111111" stroke-width="6"/>
+  <circle cx="512" cy="95" r="14" fill="#FFF7CC" stroke="#111111" stroke-width="6"/>
+  <circle cx="584" cy="85" r="14" fill="#FFF7CC" stroke="#111111" stroke-width="6"/>
+  <!-- red carpet -->
+  <rect x="312" y="620" width="400" height="404" fill="#9B2226" stroke="#111111" stroke-width="8"/>
+  <rect x="332" y="620" width="360" height="404" fill="none" stroke="#FACC15" stroke-width="6"/>
+  <rect x="0" y="620" width="1024" height="404" fill="#B99B6B" opacity="0.35"/>
+
+</svg>

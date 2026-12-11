@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+
+  <rect width="1024" height="1024" fill="#EFE6D0"/>
+  <!-- empty frame -->
+  <rect x="140" y="180" width="340" height="440" fill="#7C5A2E" stroke="#111111" stroke-width="10"/>
+  <rect x="170" y="210" width="280" height="380" fill="#FFFFFF" stroke="#111111" stroke-width="6"/>
+  <text x="310" y="420" font-family="sans-serif" font-size="32" text-anchor="middle" fill="#999999">BINGKAI KOSONG</text>
+  <!-- Mona Lisa simple -->
+  <rect x="560" y="180" width="340" height="440" fill="#7C5A2E" stroke="#111111" stroke-width="10"/>
+  <rect x="590" y="210" width="280" height="380" fill="#3F5A44" stroke="#111111" stroke-width="6"/>
+  <circle cx="730" cy="330" r="62" fill="#F2C9A0" stroke="#111111" stroke-width="6"/>
+  <path d="M 668 300 Q 730 260 792 300 L 792 330 Q 730 300 668 330 Z" fill="#3A2E1E"/>
+  <path d="M 730 392 L 640 590 L 820 590 Z" fill="#1F2A24" stroke="#111111" stroke-width="6"/>
+  <path d="M 700 410 Q 730 425 760 410" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+
+</svg>

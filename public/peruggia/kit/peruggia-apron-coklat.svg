@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+
+  <!-- body: thin black line limbs -->
+  <line x1="512" y1="430" x2="512" y2="620" stroke="#111111" stroke-width="14" stroke-linecap="round"/>
+  <line x1="512" y1="480" x2="402" y2="560" stroke="#111111" stroke-width="14" stroke-linecap="round"/>
+  <line x1="512" y1="480" x2="622" y2="560" stroke="#111111" stroke-width="14" stroke-linecap="round"/>
+  <line x1="512" y1="620" x2="422" y2="830" stroke="#111111" stroke-width="14" stroke-linecap="round"/>
+  <line x1="512" y1="620" x2="602" y2="830" stroke="#111111" stroke-width="14" stroke-linecap="round"/>
+  <!-- head -->
+  <circle cx="512" cy="300" r="130" fill="#FFFFFF" stroke="#111111" stroke-width="14"/>
+  <circle cx="464" cy="290" r="12" fill="#111111"/>
+  <circle cx="560" cy="290" r="12" fill="#111111"/>
+  <rect x="430" y="238" width="68" height="14" rx="7" fill="#111111"/>
+  <rect x="526" y="238" width="68" height="14" rx="7" fill="#111111"/>
+  <path d="M 472 355 Q 512 375 552 355" fill="none" stroke="#111111" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- brown apron -->
+  <path d="M 427 440 L 597 440 L 582 680 L 442 680 Z" fill="#8B5A2B" stroke="#111111" stroke-width="10"/>
+  <line x1="452" y1="440" x2="452" y2="400" stroke="#8B5A2B" stroke-width="16"/>
+  <line x1="572" y1="440" x2="572" y2="400" stroke="#8B5A2B" stroke-width="16"/>
+  <rect x="467" y="520" width="90" height="70" rx="8" fill="#A06B35" stroke="#111111" stroke-width="8"/>
+
+  <text x="512" y="960" font-family="sans-serif" font-size="42" font-weight="bold" text-anchor="middle" fill="#111111">PERUGGIA - APRON COKLAT</text>
+  <!-- flat cap -->
+  <path d="M 392 190 Q 512 110 632 190 L 632 205 L 392 205 Z" fill="#5C4033" stroke="#111111" stroke-width="10"/>
+  <rect x="380" y="200" width="264" height="16" rx="8" fill="#5C4033" stroke="#111111" stroke-width="8"/>
+
+</svg>
