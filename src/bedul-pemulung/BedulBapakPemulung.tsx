@@ -25,7 +25,31 @@ import * as THREE from "three";
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const easeInOut = (p: number) => -(Math.cos(Math.PI * p) - 1) / 2;
+/* v2-smooth: easing khusus — linear DILARANG untuk gerakan tubuh/kamera.
+   easeInOutCubic: semua gerakan posisi/rotasi utama (mulai & berhenti halus).
+   easeOutCubic: gerakan yang melambat ke posisi akhir (duduk, menunduk).
+   easeOutBack: overshoot ringan lalu settle (buku terangkat, kepala menoleh).
+   smoothstep: transisi pose bertahap (menunduk kepala->bahu->badan). */
+const easeInOutCubic = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const easeOutCubic = (p: number) => 1 - Math.pow(1 - p, 3);
+const easeOutBack = (p: number) => {
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
+};
+const smoothstep = (p: number) => p * p * (3 - 2 * p);
+/* Fase jalan dari JARAK yang benar-benar ditempuh (bukan dari frame):
+   stride = jarak per langkah (unit). Kalau posisi di-ease, fase ikut
+   melambat — kaki menapak, tidak selip / melayang. */
+const STRIDE = 0.55;
+const walkPhaseFromDistance = (dist: number) => (dist / STRIDE) * Math.PI;
+/* Kedip mata: periode ~110 frame, durasi 7 frame, skala Y mata 1 -> 0.12 -> 1. */
+const blinkScale = (frame: number, offset = 0) => {
+  const t = (frame + offset) % 110;
+  if (t < 3 || t > 103) return 1;
+  const k = t <= 6 ? (t - 3) / 3 : t >= 100 ? (103 - t) / 3 : 0;
+  return 1 - 0.88 * k;
+};
 
 const SKIN = "#F0C08A";
 const SKIN_BAPAK = "#D9A06B";
@@ -147,7 +171,8 @@ const Cart: React.FC<{ position: [number, number, number]; rotationY?: number; w
   rotationY = 0,
   wheelAngle = 0,
 }) => (
-  <group position={position} rotation={[0, rotationY, 0]}>
+  <group position={position} rotation={[0, rotationY, 0.015 * Math.sin(wheelAngle * 1.5)]}>
+    {/* v2: goyangan kecil gerobak saat didorong (secondary motion) */}
     <Blob position={[0, 0.06, 0]} scale={1.9} opacity={0.2} />
     {[-0.45, 0.45].map((z, i) => (
       <group key={i} position={[-0.55, 0.3, z]} rotation={[0, 0, wheelAngle]}>
@@ -212,17 +237,19 @@ const Cart: React.FC<{ position: [number, number, number]; rotationY?: number; w
 type Expr = "neutral" | "ashamed" | "sad" | "shock" | "happy" | "smile";
 type ArmPose = "down" | "forward" | "push" | "point" | "hold" | "wave";
 
-/* Muka minimal: mata titik, alis tipis, mulut (senyum / datar / O). */
-const Face: React.FC<{ expr: Expr; skin: string }> = ({ expr, skin }) => {
+/* Muka minimal: mata titik, alis tipis, mulut (senyum / datar / O).
+   v2: mata bisa berkedip (skala Y mengikuti blinkScale). */
+const Face: React.FC<{ expr: Expr; skin: string; frame: number }> = ({ expr, skin, frame }) => {
   const browTilt = expr === "sad" || expr === "ashamed" ? 0.35 : expr === "shock" ? -0.25 : 0.1;
+  const blink = blinkScale(frame);
   return (
     <group>
-      {/* mata */}
-      <mesh position={[-0.15, 0.06, 0.36]}>
+      {/* mata (berkedip) */}
+      <mesh position={[-0.15, 0.06, 0.36]} scale={[1, blink, 1]}>
         <sphereGeometry args={[0.045, 12, 10]} />
         <meshBasicMaterial color="#1A1A1A" />
       </mesh>
-      <mesh position={[0.15, 0.06, 0.36]}>
+      <mesh position={[0.15, 0.06, 0.36]} scale={[1, blink, 1]}>
         <sphereGeometry args={[0.045, 12, 10]} />
         <meshBasicMaterial color="#1A1A1A" />
       </mesh>
@@ -306,12 +333,26 @@ const Doll: React.FC<{
   headTilt = 0,
   bodyTilt = 0,
 }) => {
-  const swing = walkPhase !== undefined ? Math.sin(walkPhase) * 0.4 : 0;
-  const bob =
-    walkPhase !== undefined
-      ? Math.abs(Math.sin(walkPhase)) * 0.04
-      : 0.012 * Math.sin(frame * 0.07 + position[0] * 2);
-  const armSwing = walkPhase !== undefined ? Math.sin(walkPhase) * 0.22 : 0.04 * Math.sin(frame * 0.06);
+  /* v2-smooth: siklus langkah dari FASE (bukan frame mentah).
+     - Kaki kiri/kanan bergantian: rotasi = sin(fase) * 0.48, berlawanan.
+     - Kaki yang mengayun ke depan terangkat (foot lift) — menapak saat
+       kembali ke tanah, tidak selip.
+     - Badan naik-turun 2x per siklus (bob = -cos(2*fase)) + squash
+       halus, lengan ayun berlawanan dengan kaki.
+     - Saat diam (walkPhase undefined): napas dada 0.012*sin + goyangan
+       kecil — tokoh "hidup", bukan patung. */
+  const phase = walkPhase ?? 0;
+  const walking = walkPhase !== undefined;
+  const legL = walking ? Math.sin(phase) * 0.48 : 0;
+  const legR = walking ? Math.sin(phase + Math.PI) * 0.48 : 0;
+  const liftL = walking ? Math.max(0, Math.sin(phase + 0.6)) * 0.14 : 0;
+  const liftR = walking ? Math.max(0, Math.sin(phase + Math.PI + 0.6)) * 0.14 : 0;
+  const bob = walking
+    ? -Math.cos(phase * 2) * 0.03 + 0.03
+    : 0.012 * Math.sin(frame * 0.07 + position[0] * 2);
+  const breath = walking ? 0 : 0.015 * Math.sin(frame * 0.05 + position[0]);
+  const squash = walking ? 1 + 0.02 * Math.cos(phase * 2) : 1 + breath;
+  const armSwing = walking ? Math.sin(phase) * 0.25 : 0.04 * Math.sin(frame * 0.06);
   const armRot = (side: 1 | -1): [number, number, number] => {
     switch (armPose) {
       case "forward":
@@ -331,29 +372,29 @@ const Doll: React.FC<{
   const yOff = seated ? -0.42 : 0;
   return (
     <group position={[position[0], position[1] + bob + yOff, position[2]]} rotation={[0, rotationY, 0]} scale={scale}>
-      {/* kaki */}
-      <group position={[-0.16, 0.78, 0]} rotation={[seated ? -1.35 : swing, 0, 0]}>
+      {/* kaki — rotasi + foot lift per kaki (v2) */}
+      <group position={[-0.16, 0.78, 0]} rotation={[seated ? -1.35 : legL, 0, 0]}>
         <mesh position={[0, -0.36, 0]}>
           <cylinderGeometry args={[0.09, 0.1, 0.72, 10]} />
           <meshStandardMaterial color={pants} roughness={0.85} />
         </mesh>
-        <mesh position={[0, -0.72, seated ? 0.06 : 0.04]}>
+        <mesh position={[0, -0.72 + liftL, seated ? 0.06 : 0.04]}>
           <boxGeometry args={[0.16, 0.08, 0.3]} />
           <meshStandardMaterial color="#2A2320" roughness={0.9} />
         </mesh>
       </group>
-      <group position={[0.16, 0.78, 0]} rotation={[seated ? -1.35 : -swing, 0, 0]}>
+      <group position={[0.16, 0.78, 0]} rotation={[seated ? -1.35 : legR, 0, 0]}>
         <mesh position={[0, -0.36, 0]}>
           <cylinderGeometry args={[0.09, 0.1, 0.72, 10]} />
           <meshStandardMaterial color={pants} roughness={0.85} />
         </mesh>
-        <mesh position={[0, -0.72, seated ? 0.06 : 0.04]}>
+        <mesh position={[0, -0.72 + liftR, seated ? 0.06 : 0.04]}>
           <boxGeometry args={[0.16, 0.08, 0.3]} />
           <meshStandardMaterial color="#2A2320" roughness={0.9} />
         </mesh>
       </group>
-      {/* badan chunky, sedikit membungkuk kalau hunched */}
-      <group rotation={[hunched ? 0.14 : bodyTilt, 0, 0]}>
+      {/* badan chunky, sedikit membungkuk kalau hunched — squash halus saat jalan */}
+      <group rotation={[hunched ? 0.14 : bodyTilt, 0, 0]} scale={[1, squash, 1]}>
         <mesh position={[0, 1.12, 0]}>
           <cylinderGeometry args={[0.34, 0.4, 0.72, 18]} />
           <meshStandardMaterial color={shirt} roughness={0.8} />
@@ -412,7 +453,7 @@ const Doll: React.FC<{
               <meshStandardMaterial color="#4A3A28" roughness={0.8} />
             </mesh>
           )}
-          <Face expr={expr} skin={skin} />
+          <Face expr={expr} skin={skin} frame={frame} />
         </group>
       </group>
     </group>
@@ -455,16 +496,19 @@ const usePassbookTexture = () =>
 /* Jalan depan rumah pagi. Bapak dorong gerobak pulang, Bedul menjauh
    sambil pura-pura main HP, 2 teman menunjuk + tertawa. */
 const Scene1: React.FC<{ f: number }> = ({ f }) => {
-  const p = easeInOut(clamp01(f / 269));
+  /* v2: posisi di-easeInOutCubic; fase jalan & roda dihitung dari JARAK
+     yang ditempuh — roda menggelinding (jarak/jari-jari 0.26), kaki menapak. */
+  const p = easeInOutCubic(clamp01(f / 269));
   const bapakX = lerp(-1.7, -0.6, p);
   const bedulX = lerp(1.55, 1.25, p);
-  const walk = f * 0.22;
+  const dist = bapakX - -1.7;
+  const walk = walkPhaseFromDistance(dist);
   return (
     <group>
       <House position={[-1.9, 0, -2.6]} scale={0.9} />
       <MiniTree position={[2.5, 0, -2.4]} scale={0.8} />
       <Sun position={[2.4, 3.6, -3.5]} scale={0.9} />
-      <Cart position={[bapakX - 0.9, 0, 0.4]} rotationY={Math.PI / 2} wheelAngle={-walk * 0.5} />
+      <Cart position={[bapakX - 0.9, 0, 0.4]} rotationY={Math.PI / 2} wheelAngle={-dist / 0.26} />
       <Doll
         position={[bapakX, 0, 0.4]}
         rotationY={Math.PI / 2}
@@ -504,7 +548,7 @@ const Scene1: React.FC<{ f: number }> = ({ f }) => {
         scale={0.95}
       />
       <Doll
-        position={[2.6, 0, -1.5]}
+        position={[2.75, 0, -1.9]}
         rotationY={-0.7}
         shirt="#E8B95A"
         pants={PANTS_DARK}
@@ -525,8 +569,11 @@ const Scene1: React.FC<{ f: number }> = ({ f }) => {
 const Scene2: React.FC<{ f: number }> = ({ f }) => {
   const sub = f < 150 ? "a" : "b";
   if (sub === "a") {
-    const p = easeInOut(clamp01(f / 150));
+    /* v2: Bedul jalan pergi menghadap kamera lebih jelas (rotationY -0.55,
+       bukan -1.1 yang 3/4 membelakangi); fase jalan dari jarak tempuh. */
+    const p = easeInOutCubic(clamp01(f / 150));
     const bedulX = lerp(0.6, -1.2, p);
+    const dist = 0.6 - bedulX;
     return (
       <group>
         <House position={[-2.4, 0, -2.6]} />
@@ -542,7 +589,7 @@ const Scene2: React.FC<{ f: number }> = ({ f }) => {
           scale={0.95}
         />
         <Doll
-          position={[2.35, 0, -1.5]}
+          position={[2.5, 0, -1.9]}
           rotationY={-0.7}
           shirt="#E8B95A"
           pants={PANTS_DARK}
@@ -553,12 +600,12 @@ const Scene2: React.FC<{ f: number }> = ({ f }) => {
         />
         <Doll
           position={[bedulX, 0, 0.6]}
-          rotationY={-1.1}
+          rotationY={-0.55}
           shirt={TEAL}
           pants={PANTS_DARK}
           expr="sad"
           frame={f}
-          walkPhase={f * 0.2}
+          walkPhase={walkPhaseFromDistance(dist)}
         />
         <Blob position={[bedulX, 0.06, 0.6]} scale={1} />
       </group>
@@ -664,8 +711,10 @@ const Scene2: React.FC<{ f: number }> = ({ f }) => {
 /* Kamar sore. Bedul membuka laci, mengambil buku tabungan, membukanya —
    halaman "BUAT KULIAH BEDUL" menghadap kamera. */
 const Scene3: React.FC<{ f: number; passbook: THREE.Texture }> = ({ f, passbook }) => {
-  const drawerOut = easeInOut(clamp01((f - 20) / 60)) * 0.55;
-  const bookUp = easeInOut(clamp01((f - 130) / 80));
+  const drawerOut = easeInOutCubic(clamp01((f - 20) / 60)) * 0.55;
+  /* v2: buku terangkat dengan easeOutBack — overshoot ringan lalu settle,
+     bukan naik linear lalu berhenti mendadak. */
+  const bookUp = easeOutBack(clamp01((f - 130) / 80));
   const tremble = Math.sin(f * 0.9) * 0.012 * clamp01((f - 200) / 60);
   return (
     <group>
@@ -740,19 +789,25 @@ const Scene4: React.FC<{ f: number }> = ({ f }) => {
   const vig = f < 82 ? 0 : f < 164 ? 1 : 2;
   const vf = vig === 0 ? f : vig === 1 ? f - 82 : f - 164;
   if (vig === 0) {
-    const bend = 0.22;
+    /* v2: membungkuk BERTAHAP (smoothstep: kepala->bahu->badan) lalu bangun
+       pelan; tangan MENYENTUH botol — botol terangkat dari tanah ke gerobak. */
+    const bendPhase = smoothstep(clamp01(vf / 30));
+    const risePhase = easeOutCubic(clamp01((vf - 55) / 27));
+    const bend = 0.32 * bendPhase * (1 - risePhase);
+    const bottleLift = risePhase;
+    const bottlePos: [number, number] = [lerp(-0.7, 0.35, bottleLift), lerp(0.7, 0.2, bottleLift)];
     return (
       <group>
         <Sun position={[2.4, 3.8, -3.5]} scale={1.1} />
         <MiniTree position={[-2.1, 0, -2.0]} />
-        {/* botol-botol di tanah */}
+        {/* botol-botol di tanah — satu diangkat Bapak */}
         {[
           [-1.2, 0.3],
-          [-0.7, 0.7],
+          [bottlePos[0], bottlePos[1]],
           [0.2, 0.2],
           [0.9, 0.6],
         ].map(([x, z], i) => (
-          <group key={i} position={[x, 0.12, z]} rotation={[0, 0, Math.PI / 2]}>
+          <group key={i} position={[x, i === 1 ? 0.12 + bottleLift * 0.55 : 0.12, z]} rotation={[0, 0, Math.PI / 2]}>
             <mesh>
               <cylinderGeometry args={[0.08, 0.08, 0.35, 10]} />
               <meshStandardMaterial color={i % 2 ? "#7FB3D5" : "#A8D8A8"} roughness={0.3} transparent opacity={0.85} />
@@ -772,7 +827,7 @@ const Scene4: React.FC<{ f: number }> = ({ f }) => {
           frame={f}
           armPose="forward"
           bodyTilt={bend}
-          headTilt={-0.2}
+          headTilt={-0.2 * bendPhase}
         />
         <Blob position={[-0.4, 0.06, 0.5]} scale={1} />
         <Cart position={[0.7, 0, -0.6]} rotationY={-0.5} />
@@ -780,13 +835,16 @@ const Scene4: React.FC<{ f: number }> = ({ f }) => {
     );
   }
   if (vig === 1) {
-    const p = easeInOut(clamp01(vf / 82));
+    /* v2: gerobak terasa BERAT — mulai pelan (easeInOutCubic), roda
+       menggelinding dari jarak tempuh, langkah Bapak sinkron dengan gerobak. */
+    const p = easeInOutCubic(clamp01(vf / 82));
     const cartX = lerp(-1.6, 1.2, p);
+    const dist = cartX - -1.6;
     return (
       <group>
         <Sun position={[0, 4.2, -3.5]} scale={1.5} color="#FFC24D" />
         <MiniTree position={[2.6, 0, -2.2]} scale={0.9} />
-        <Cart position={[cartX - 0.9, 0, 0.3]} rotationY={Math.PI / 2} wheelAngle={-vf * 0.12} />
+        <Cart position={[cartX - 0.9, 0, 0.3]} rotationY={Math.PI / 2} wheelAngle={-dist / 0.26} />
         <Doll
           position={[cartX, 0, 0.3]}
           rotationY={Math.PI / 2}
@@ -798,7 +856,7 @@ const Scene4: React.FC<{ f: number }> = ({ f }) => {
           hunched
           expr="neutral"
           frame={f}
-          walkPhase={vf * 0.22}
+          walkPhase={walkPhaseFromDistance(dist)}
           armPose="push"
         />
         <Blob position={[cartX, 0.06, 0.3]} scale={1} />
@@ -864,16 +922,20 @@ const Scene4: React.FC<{ f: number }> = ({ f }) => {
 
 /* Matahari sore. Bedul + Bapak dorong gerobak bersama, jalan pulang. */
 const Scene5: React.FC<{ f: number }> = ({ f }) => {
-  const p = easeInOut(clamp01(f / 374));
+  /* v2: gerobak berat — mulai pelan lalu stabil (easeInOutCubic); roda
+     menggelinding dari jarak; Bedul digeser lebih ke kanan/depan supaya
+     Bapak tidak tertutup (v1: badan kanan Bapak tertutup Bedul). */
+  const p = easeInOutCubic(clamp01(f / 374));
   const x = lerp(-2.6, 0.2, p);
-  const walk = f * 0.2;
+  const dist = x - -2.6;
+  const walk = walkPhaseFromDistance(dist);
   return (
     <group>
       <Sun position={[-1.6, 2.2, -3.8]} scale={1.6} color={SUNSET} />
       <MiniTree position={[2.7, 0, -2.2]} scale={0.9} />
       <MiniTree position={[-2.9, 0, -2.4]} scale={0.8} />
       <House position={[2.3, 0, -3.0]} scale={0.85} />
-      <Cart position={[x - 0.9, 0, 0.3]} rotationY={Math.PI / 2} wheelAngle={-walk * 0.5} />
+      <Cart position={[x - 0.9, 0, 0.3]} rotationY={Math.PI / 2} wheelAngle={-dist / 0.26} />
       <Doll
         position={[x, 0, 0.3]}
         rotationY={Math.PI / 2}
@@ -889,25 +951,26 @@ const Scene5: React.FC<{ f: number }> = ({ f }) => {
         armPose="push"
       />
       <Doll
-        position={[x + 0.85, 0, 0.75]}
+        position={[x + 1.0, 0, 0.95]}
         rotationY={Math.PI / 2}
         shirt={TEAL}
         pants={PANTS_DARK}
         expr="happy"
         frame={f}
-        walkPhase={walk + 0.6}
+        walkPhase={walk + Math.PI}
         armPose="push"
       />
       <Blob position={[x, 0.06, 0.3]} scale={1.2} />
-      <Blob position={[x + 0.85, 0.06, 0.75]} scale={1} />
+      <Blob position={[x + 1.0, 0.06, 0.95]} scale={1} />
     </group>
   );
 };
 
 /* ------------------------------ kamera ------------------------------ */
 
-/* Posisi kamera per scene (push-in pelan). Pakai state.camera dari
-   useFrame — pola DioramaTest yang terbukti jalan di GitHub. */
+/* v2-smooth: kamera TIDAK loncat antar scene. 24 frame pertama tiap scene,
+   kamera di-blend (easeInOutCubic) dari posisi akhir scene sebelumnya ke
+   posisi awal scene ini — transisi halus, bukan teleport. */
 const CameraRig: React.FC<{ frame: number }> = ({ frame }) => {
   useFrame((state) => {
     const { camera } = state;
@@ -915,56 +978,88 @@ const CameraRig: React.FC<{ frame: number }> = ({ frame }) => {
     let to: [number, number, number];
     let look: [number, number, number];
     let q: number;
+    let prevEnd: [number, number, number] | null = null;
+    let prevLook: [number, number, number] | null = null;
+    let lf = 0;
     if (frame < 270) {
-      q = easeInOut(clamp01(frame / 269));
+      q = easeInOutCubic(clamp01(frame / 269));
       from = [0.4, 2.6, 12.0];
       to = [0.2, 2.4, 11.0];
       look = [0.2, 1.2, 0];
     } else if (frame < 420) {
-      const lf = frame - 270;
-      q = easeInOut(clamp01(lf / 150));
+      lf = frame - 270;
+      q = easeInOutCubic(clamp01(lf / 150));
       from = [0.4, 2.3, 8.8];
       to = [0.2, 2.1, 8.0];
       look = [0.6, 1.2, 0];
+      prevEnd = [0.2, 2.4, 11.0];
+      prevLook = [0.2, 1.2, 0];
     } else if (frame < 734) {
-      const lf = frame - 420;
-      q = easeInOut(clamp01(lf / 314));
+      lf = frame - 420;
+      q = easeInOutCubic(clamp01(lf / 314));
       from = [-0.4, 2.3, 10.5];
       to = [-0.2, 2.1, 9.4];
       look = [0, 1.1, 0];
+      prevEnd = [0.2, 2.1, 8.0];
+      prevLook = [0.6, 1.2, 0];
     } else if (frame < 1178) {
-      const lf = frame - 734;
-      q = easeInOut(clamp01(lf / 444));
+      lf = frame - 734;
+      q = easeInOutCubic(clamp01(lf / 444));
       from = [0.3, 2.1, 7.8];
       to = [0, 1.9, 6.9];
       look = [0, 1.2, 0];
+      prevEnd = [-0.2, 2.1, 9.4];
+      prevLook = [0, 1.1, 0];
     } else if (frame < 1260) {
-      const lf = frame - 1178;
-      q = easeInOut(clamp01(lf / 82));
+      lf = frame - 1178;
+      q = easeInOutCubic(clamp01(lf / 82));
       from = [0.2, 2.2, 9.2];
       to = [0, 2.0, 8.5];
       look = [0, 1.1, 0];
+      prevEnd = [0, 1.9, 6.9];
+      prevLook = [0, 1.2, 0];
     } else if (frame < 1342) {
-      const lf = frame - 1260;
-      q = easeInOut(clamp01(lf / 82));
+      lf = frame - 1260;
+      q = easeInOutCubic(clamp01(lf / 82));
       from = [0.4, 2.5, 11.5];
       to = [0.2, 2.3, 10.4];
       look = [0, 1.2, 0];
+      prevEnd = [0, 2.0, 8.5];
+      prevLook = [0, 1.1, 0];
     } else if (frame < 1425) {
-      const lf = frame - 1342;
-      q = easeInOut(clamp01(lf / 83));
+      lf = frame - 1342;
+      q = easeInOutCubic(clamp01(lf / 83));
       from = [0.3, 2.2, 8.8];
       to = [0.1, 2.0, 8.2];
       look = [0, 1.2, 0];
+      prevEnd = [0.2, 2.3, 10.4];
+      prevLook = [0, 1.2, 0];
     } else {
-      const lf = frame - 1425;
-      q = easeInOut(clamp01(lf / 374));
+      lf = frame - 1425;
+      q = easeInOutCubic(clamp01(lf / 374));
       from = [0.5, 2.9, 13.5];
       to = [0.2, 2.5, 11.8];
       look = [0, 1.3, 0];
+      prevEnd = [0.1, 2.0, 8.2];
+      prevLook = [0, 1.2, 0];
     }
-    camera.position.set(lerp(from[0], to[0], q), lerp(from[1], to[1], q), lerp(from[2], to[2], q));
-    camera.lookAt(look[0], look[1], look[2]);
+    let px = lerp(from[0], to[0], q);
+    let py = lerp(from[1], to[1], q);
+    let pz = lerp(from[2], to[2], q);
+    let lx = look[0];
+    let ly = look[1];
+    let lz = look[2];
+    if (prevEnd && prevLook && lf < 24) {
+      const b = easeInOutCubic(clamp01(lf / 24));
+      px = lerp(prevEnd[0], px, b);
+      py = lerp(prevEnd[1], py, b);
+      pz = lerp(prevEnd[2], pz, b);
+      lx = lerp(prevLook[0], lx, b);
+      ly = lerp(prevLook[1], ly, b);
+      lz = lerp(prevLook[2], lz, b);
+    }
+    camera.position.set(px, py, pz);
+    camera.lookAt(lx, ly, lz);
   });
   return null;
 };
@@ -1143,6 +1238,14 @@ export const BedulBapakPemulung: React.FC<{ testShot?: boolean }> = ({ testShot 
   const groundColor = GROUND[sceneIdx];
   const sunIntensity = sceneIdx === 4 ? 1.5 : sceneIdx === 1 ? 1.4 : 2.0;
   const ambient = sceneIdx === 4 ? 0.45 : 0.55;
+  /* v2: dip-to-warm di setiap batas scene/vignette — potongan 3D yang
+     tadinya kasar disembunyikan di balik fade hangat 12 frame. */
+  const BOUNDARIES = [270, 734, 1178, 1260, 1342, 1425];
+  let dip = 0;
+  for (const b of BOUNDARIES) {
+    const d = Math.abs(frame - b);
+    if (d < 12) dip = Math.max(dip, 0.5 * (1 - d / 12));
+  }
 
   return (
     <div style={{ position: "relative", width: 1080, height: 1920, overflow: "hidden", backgroundColor: "#1A0E04" }}>
@@ -1180,6 +1283,14 @@ export const BedulBapakPemulung: React.FC<{ testShot?: boolean }> = ({ testShot 
           pointerEvents: "none",
           background:
             "linear-gradient(to bottom, rgba(46,26,8,0.18) 0%, rgba(46,26,8,0) 14%, rgba(46,26,8,0) 82%, rgba(46,26,8,0.24) 100%)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          background: `rgba(46,26,8,${dip})`,
         }}
       />
       <Caption frame={frame} />

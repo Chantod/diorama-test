@@ -142,6 +142,55 @@ gh workflow run "Render Remotion" --ref main -f composition=BedulBapakPemulung
   pungut botol + dorong gerobak di panas + setor ke bank, teller
   senyum; s5 Bedul + Bapak dorong gerobak bersama di matahari sore.
 
+## v2-smooth — perbaikan gerakan (user: "udah cakep tapi masih agak
+patah-patah, animasi perbaiki lagi lebih nyata")
+
+Gaya 3D boneka, karakter, cerita, naskah, VO, caption TIDAK berubah.
+Yang berubah hanya kehalusan + realisme gerakan. Akar masalah v1
+(dicatat setelah membaca kode):
+1. Fase jalan konstan (`walk = f * 0.22`) sementara posisi di-ease —
+   kaki melangkah dengan kecepatan tetap padahal badan melambat/
+   mempercepat → kaki selip / melayang.
+2. Roda gerobak diputar dari fase jalan (`-walk * 0.5`), bukan dari
+   jarak — roda selip terhadap tanah.
+3. Kamera loncat posisi tiap ganti scene (branch CameraRig tanpa
+   transisi) + scene 3D berganti mendadak — potongan terasa patah.
+4. Tidak ada kedip mata, napas, atau squash — tokoh diam seperti
+   patung di antara gerakan.
+5. Lengan Bapak di s4a hanya "forward" statis — tangan tidak pernah
+   menyentuh botol.
+
+Perbaikan v2 (di `BedulBapakPemulung.tsx`):
+- Easing baru: `easeInOutCubic` (semua gerakan posisi/kamera),
+  `easeOutCubic` (melambat ke posisi akhir), `easeOutBack`
+  (overshoot ringan buku terangkat), `smoothstep` (membungkuk
+  bertahap). Gerakan linear untuk tubuh/kamera dihapus.
+- Siklus jalan dari JARAK: `walkPhaseFromDistance(dist)` (stride
+  0,55 unit/langkah) — kaki kiri/kanan bergantian (rotasi ±0,48),
+  kaki yang mengayun terangkat (foot lift 0,14), badan naik-turun
+  2x per siklus + squash 2%, lengan ayun berlawanan dengan kaki.
+- Roda menggelinding benar: `wheelAngle = -jarak / 0,26` (jari-jari
+  roda 0,26) di s1, s4b, s5. Gerobak terasa berat: mulai pelan
+  (easeInOutCubic) lalu stabil + goyangan kecil 0,015 rad.
+- Kamera: 24 frame pertama tiap scene di-blend (easeInOutCubic)
+  dari posisi akhir scene sebelumnya — tidak ada lagi teleport.
+- Transisi: dip-to-warm 12 frame di batas scene/vignette
+  (270, 734, 1178, 1260, 1342, 1425), opasitas maks 0,5.
+- Secondary motion: kedip mata (periode ~110 frame, 7 frame),
+  napas dada saat diam, goyangan kecil saat diam, botol di gerobak
+  ikut goyang.
+- s4a pungut botol: membungkuk bertahap (smoothstep 30 frame),
+  tangan menyentuh botol, botol terangkat dari tanah ke gerobak
+  (naik 0,55 + geser ke bak).
+- Cacat lama: teman ke-2 digeser ke [2,75, -1,9] (s1) / [2,5, -1,9]
+  (s2a); Bedul di s2a diputar ke rotationY -0,55 (wajah lebih
+  menghadap kamera, bukan 3/4 membelakangi); Bedul di s5 digeser
+  ke [x+1,0, 0,95] supaya Bapak tidak tertutup.
+- Test lokal v2: test-s1 (270f, 9,0 dtk) + test-s5 (frame
+  1425–1799, 12,5 dtk) — frame per 0,5 dtk dicek: kaki Bapak
+  bergantian, gerobak ikut bergerak, roda berputar, Bedul+Bapak
+  terpisah di s5.
+
 ## Cacat yang masih tersisa (jujur)
 
 - s1/s2a: teman ke-2 masih sebagian tertutup teman ke-1 (kepala dan
