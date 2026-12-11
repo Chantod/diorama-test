@@ -511,12 +511,14 @@ const FlatHat: React.FC<{ kind: HatKind; color?: string; hairColor?: string }> =
   if (kind === "bowler") {
     return (
       <group>
-        <mesh position={[0, 0.14, 0.04]}>
-          <circleGeometry args={[0.3, 20]} />
+        {/* brim DI BELAKANG kepala supaya tidak menutupi muka (cacat v1:
+            cakram hitam menutupi seluruh kepala teller) */}
+        <mesh position={[0, 0.12, -0.02]}>
+          <circleGeometry args={[0.44, 20]} />
           <meshBasicMaterial color={color ?? INK} />
         </mesh>
-        <mesh position={[0, 0.12, 0.04]}>
-          <circleGeometry args={[0.44, 20]} />
+        <mesh position={[0, 0.16, 0.03]}>
+          <circleGeometry args={[0.3, 20, 0, Math.PI]} />
           <meshBasicMaterial color={color ?? INK} />
         </mesh>
       </group>
@@ -1224,7 +1226,7 @@ const Scene5: React.FC<{ f: number }> = ({ f }) => {
       <Cart position={[x - 0.9, 0, 0.3]} rotationY={Math.PI / 2} wheelAngle={-dist / 0.26} />
       <FlatPerson
         position={[x, 0, 0.3]}
-        rotationY={1.05}
+        rotationY={0.6}
         shirt={GREY_SHIRT}
         pants={PANTS_BAPAK}
         skin={SKIN_BAPAK}
@@ -1238,7 +1240,7 @@ const Scene5: React.FC<{ f: number }> = ({ f }) => {
       />
       <FlatPerson
         position={[x + 1.0, 0, 0.95]}
-        rotationY={1.05}
+        rotationY={0.6}
         shirt={TEAL}
         pants={PANTS_DARK}
         hat="capBack"

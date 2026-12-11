@@ -80,6 +80,18 @@ vignette lembut. Tanpa em dash / en dash di teks layar mana pun.
 | 30 | 1660-1739 | 55,3-58,0 | Wide pulang bareng | "aku nggak malu jalan di samping bapak" |
 | 31 | 1740-1799 | 58,0-60,0 | CU wajah bahagia | Penutup, caption habis |
 
+## Perbaikan setelah QA GitHub v1 (run 48849361291)
+
+- **Topi bowler teller menutupi seluruh muka** (cakram hitam di depan
+  kepala, hanya mata yang mengintip di tepi bawah): brim dipindah ke
+  belakang kepala (z negatif), kubah jadi setengah lingkaran di atas.
+  Cacat yang sama pada topi jerami sudah diperbaiki sebelum render v1.
+- **Kepala Bedul + Bapak di s5 terlalu pipih** (rotationY 1,05 = 60
+  derajat dari kamera, lebar tampak 50%): diubah ke 0,6 rad (34
+  derajat, lebar tampak 83%) supaya wajah tetap terbaca — sesuai kit
+  ("selalu menghadap kamera"). s1/s4b tetap 1,05 karena di frame lebar
+  3/4 terbaca baik.
+
 ## Render
 
 ```bash
