@@ -99,3 +99,29 @@ Jangan ubah file workflow. Commit + push, lalu:
 Pantau run sampai selesai, download artifact, verifikasi ffprobe
 (durasi 63,1 dtk + 1080x1920) + frame QA di detik kunci
 (0, 5, 10, 15, 20, 25, 30, 35, 40, 58, 62).
+
+## Revisi v2 (11 Des 2026, dari QA frame run GitHub 48746618981)
+
+Run pertama sukses (63,104 dtk, 1080x1920, 0 black frame) tapi QA frame
+menemukan cacat staging — diperbaiki sebelum run ulang:
+- Karakter berdiri "di atas" meja/bangku (kaki mendarat tepat di garis
+  permukaan furnitur 3D): penjaga s5, interogasi s6, jalan-keluar s6,
+  penangkapan s7 — semua digeser ke bawah supaya kaki menapak lantai
+  di depan furnitur.
+- s2 ngintip: pilar terlalu lebar + datar, Peruggia berdiri jauh di
+  kanan pilar (tidak terbaca mengintip) → pilar dipersempit + gradasi
+  sisi, Peruggia digeser ke tepi pilar.
+- s4 halaman: polisi tertutup pohon, piramida kaca terbaca segitiga
+  datar → polisi digeser kiri, pohon ke kanan, piramida + alas +
+  flatShading.
+- s7 stasiun: Peruggia menumpuk lokomotif (berdiri "di atas" kereta)
+  → lokomotif digeser kanan, Peruggia ke kiri peron.
+- s6 koper: hantu double-exposure tertutup bola lampu gantung →
+  digeser kiri-bawah. s9 twist: hantu tersembunyi di balik bingkai →
+  digambar DI ATAS bingkai (transparan).
+- s8 pengakuan: jeruji 2D + jeruji 3D dobel tidak sejajar → jeruji 2D
+  dihapus, pakai jeruji 3D saja; Peruggia digeser ke celah jeruji.
+- s5 anak koran: koran SVG berlatar beige penuh jadi seperti poster →
+  di-crop ke area koran (overflow hidden).
+- Janggut penjaga nyaris tak terlihat (crescent tipis) → diganti blob
+  coklat menutupi dagu + mulut kecil di atasnya.

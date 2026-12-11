@@ -248,9 +248,12 @@ const Stickman: React.FC<{
         )}
         {/* kumis kecil */}
         {moustache && <path d="M 468 330 Q 512 348 556 330" fill="none" stroke={INK} strokeWidth="12" strokeLinecap="round" />}
-        {/* janggut */}
+        {/* janggut: blob coklat menutupi dagu, mulut kecil di atasnya */}
         {beard && (
-          <path d="M 440 350 Q 512 500 584 350 Q 560 420 512 420 Q 464 420 440 350 Z" fill="#5A4632" stroke={INK} strokeWidth="8" />
+          <>
+            <ellipse cx="512" cy="415" rx="88" ry="58" fill="#5A4632" stroke={INK} strokeWidth="8" />
+            <path d="M 478 408 Q 512 424 546 408" fill="none" stroke="#F2E3C2" strokeWidth="8" strokeLinecap="round" />
+          </>
         )}
         {/* topi */}
         {hat === "flat" && (
@@ -519,7 +522,7 @@ const GallerySet: React.FC<{ bench?: boolean; barrel?: boolean; wallColor?: stri
     )}
     {/* tong kayu */}
     {barrel && (
-      <group position={[2.3, 0, -1.2]}>
+      <group position={[1.6, 0, -1.6]}>
         <mesh position={[0, 0.55, 0]}>
           <cylinderGeometry args={[0.42, 0.38, 1.1, 16]} />
           <meshStandardMaterial color="#8B5A2B" roughness={0.85} />
@@ -566,10 +569,14 @@ const CourtyardSet: React.FC<{ frame: number }> = ({ frame }) => (
         <meshStandardMaterial color="#7FB3D5" roughness={0.4} />
       </mesh>
     ))}
-    {/* piramida kaca */}
+    {/* piramida kaca + alas */}
+    <mesh position={[0, 0.08, -2.6]}>
+      <boxGeometry args={[2.4, 0.16, 2.4]} />
+      <meshStandardMaterial color="#C8B890" roughness={0.8} />
+    </mesh>
     <mesh position={[0, 0.9, -2.6]} rotation={[0, Math.PI / 4, 0]}>
       <coneGeometry args={[1.5, 1.8, 4]} />
-      <meshStandardMaterial color="#9CC8E8" roughness={0.15} metalness={0.2} transparent opacity={0.75} />
+      <meshStandardMaterial color="#9CC8E8" roughness={0.15} metalness={0.2} transparent opacity={0.85} flatShading />
     </mesh>
     {/* merpati */}
     {[
@@ -602,7 +609,7 @@ const CourtyardSet: React.FC<{ frame: number }> = ({ frame }) => (
       </mesh>
     </group>
     {/* pohon kecil */}
-    <group position={[2.9, 0, -2.0]}>
+    <group position={[3.4, 0, -2.4]}>
       <mesh position={[0, 0.4, 0]}>
         <cylinderGeometry args={[0.08, 0.11, 0.8, 10]} />
         <meshStandardMaterial color="#6B4423" roughness={0.9} />
@@ -681,7 +688,7 @@ const StationSet: React.FC<{ frame: number; sign: THREE.Texture }> = ({ frame, s
         <meshStandardMaterial color="#5B2D8E" roughness={0.7} />
       </mesh>
       {/* lokomotif uap */}
-      <group position={[-0.4, 0, -1.9]}>
+      <group position={[1.2, 0, -2.0]}>
         <mesh position={[0, 0.75, 0]} rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.55, 0.55, 2.2, 18]} />
           <meshStandardMaterial color="#2A2A30" roughness={0.5} metalness={0.4} />
@@ -971,21 +978,21 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
     case 2: /* ngintip dari balik pilar, tong kayu di depan */
       return (
         <>
-          <Stickman x={330} y={690} size={530} hat="flat" moustache outfit="apron" armPose="down" expr="worried" sweat bob={bob} />
+          <Stickman x={170} y={690} size={530} hat="flat" moustache outfit="apron" armPose="down" expr="worried" sweat bob={bob} />
           {/* pilar krem di depan sisi kiri Peruggia -> efek mengintip */}
           <div
             style={{
               position: "absolute",
               left: 130,
               top: 180,
-              width: 270,
+              width: 230,
               height: 1150,
-              background: "#EFE3C8",
+              background: "linear-gradient(90deg,#EFE3C8 0%,#EFE3C8 82%,#C8B890 100%)",
               border: `5px solid #D8C8A0`,
               pointerEvents: "none",
             }}
           />
-          <div style={{ position: "absolute", left: 130, top: 180, width: 270, height: 60, background: "#D8C8A0", pointerEvents: "none" }} />
+          <div style={{ position: "absolute", left: 110, top: 160, width: 270, height: 50, background: "#D8C8A0", border: `5px solid #C8B890`, pointerEvents: "none" }} />
         </>
       );
     case 3: {
@@ -1013,7 +1020,7 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
       return (
         <>
           <Stickman x={px} y={820} size={440} hat="flat" moustache outfit="apron" armPose="walk" walkPhase={f * 0.32} expr="smug" bob={0} />
-          <Stickman x={880} y={800} size={420} hat="police" outfit="police" armPose="shrug" expr="neutral" bob={bob} />
+          <Stickman x={780} y={800} size={420} hat="police" outfit="police" armPose="shrug" expr="neutral" bob={bob} />
         </>
       );
     }
@@ -1024,7 +1031,7 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
         return (
           <>
             <Notice x={700} y={360} w={230} h={290} />
-            <Stickman x={220} y={640} size={560} beard outfit="greenVest" armPose="point" expr="sad" bob={bob} />
+            <Stickman x={220} y={800} size={560} beard outfit="greenVest" armPose="point" expr="sad" bob={bob} />
           </>
         );
       }
@@ -1043,15 +1050,16 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
         );
       }
       if (f < 171) {
-        /* anak koran: sweater merah + beret coklat + koran MONA LISA HILANG */
+        /* anak koran: sweater merah + beret coklat + koran MONA LISA HILANG
+           (SVG kit di-crop ke area korannya supaya latar beige tidak jadi poster) */
         return (
           <>
             <div
               style={{
                 position: "absolute",
-                left: 560,
+                left: 540,
                 top: 800,
-                width: 340,
+                width: 360,
                 height: 60,
                 display: "flex",
                 alignItems: "center",
@@ -1067,7 +1075,12 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
             >
               KORAN PAGI
             </div>
-            <Img src={staticFile("peruggia/kit/koran-mona-lisa-hilang.svg")} style={{ position: "absolute", left: 560, top: 870, width: 340, height: 340 }} />
+            <div style={{ position: "absolute", left: 540, top: 870, width: 330, height: 330, overflow: "hidden", pointerEvents: "none" }}>
+              <Img
+                src={staticFile("peruggia/kit/koran-mona-lisa-hilang.svg")}
+                style={{ width: 541, height: 541, marginLeft: -64, marginTop: -53 }}
+              />
+            </div>
             <Stickman x={180} y={780} size={440} hat="beretBrown" outfit="redSweater" armPose="hold" expr="smile" bob={bob} />
           </>
         );
@@ -1077,7 +1090,7 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
         <>
           <Notice x={430} y={300} w={220} h={280} />
           {[90, 320, 640, 860].map((x, i) => (
-            <Stickman key={i} x={x} y={980} size={270} outfit="plain" armPose="down" expr="shock" bob={bob + i * 2} />
+            <Stickman key={i} x={x} y={1010} size={270} outfit="plain" armPose="down" expr="shock" bob={bob + i * 2} />
           ))}
         </>
       );
@@ -1087,9 +1100,9 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
       if (f < 88) {
         return (
           <>
-            <Stickman x={120} y={760} size={440} hat="police" outfit="police" armPose="point" expr="angry" bob={bob} />
-            <Stickman x={540} y={790} size={420} hat="beretBlue" moustache outfit="suit" armPose="down" expr="worried" bob={bob} />
-            <Stickman x={790} y={790} size={420} hat="bowler" moustache outfit="plain" armPose="down" expr="worried" bob={bob} />
+            <Stickman x={120} y={900} size={440} hat="police" outfit="police" armPose="point" expr="angry" bob={bob} />
+            <Stickman x={540} y={920} size={420} hat="beretBlue" moustache outfit="suit" armPose="down" expr="worried" bob={bob} />
+            <Stickman x={790} y={920} size={420} hat="bowler" moustache outfit="plain" armPose="down" expr="worried" bob={bob} />
           </>
         );
       }
@@ -1098,8 +1111,8 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
         const x1 = lerp(150, 620, p);
         return (
           <>
-            <Stickman x={x1} y={800} size={420} hat="beretBlue" moustache outfit="suit" armPose="walk" walkPhase={f * 0.3} expr="smile" bob={0} />
-            <Stickman x={x1 + 220} y={800} size={420} hat="bowler" moustache outfit="plain" armPose="walk" walkPhase={f * 0.3 + 2} expr="smile" bob={0} />
+            <Stickman x={x1} y={950} size={420} hat="beretBlue" moustache outfit="suit" armPose="walk" walkPhase={f * 0.3} expr="smile" bob={0} />
+            <Stickman x={x1 + 220} y={950} size={420} hat="bowler" moustache outfit="plain" armPose="walk" walkPhase={f * 0.3 + 2} expr="smile" bob={0} />
             <Bars />
           </>
         );
@@ -1109,10 +1122,11 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
           <Stickman x={230} y={560} size={620} hat="flat" moustache outfit="apron" armPose="shrug" expr="neutral" bob={bob} />
         );
       }
-      /* close-up koper kayu + double-exposure Peruggia */
+      /* close-up koper kayu + double-exposure Peruggia (hantu di kiri,
+         jauh dari lampu gantung tengah supaya wajah tidak tertutup bola lampu) */
       return (
         <>
-          <Stickman x={190} y={260} size={700} hat="flat" moustache outfit="apron" armPose="down" expr="neutral" opacity={0.22} />
+          <Stickman x={120} y={420} size={560} hat="flat" moustache outfit="apron" armPose="down" expr="neutral" opacity={0.25} />
           <Suitcase x={260} y={920} w={560} h={380} />
         </>
       );
@@ -1122,8 +1136,8 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
       if (f < 67) {
         return (
           <>
-            <Stickman x={250} y={800} size={440} hat="flat" moustache outfit="apron" armPose="hold" expr="neutral" bob={bob} />
-            <Suitcase x={640} y={1060} w={320} h={220} />
+            <Stickman x={40} y={900} size={420} hat="flat" moustache outfit="apron" armPose="hold" expr="neutral" bob={bob} />
+            <Suitcase x={480} y={1090} w={300} h={200} />
           </>
         );
       }
@@ -1138,20 +1152,19 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
       }
       return (
         <>
-          <Stickman x={120} y={780} size={430} hat="police" outfit="police" armPose="point" expr="angry" bob={bob} />
-          <Stickman x={330} y={780} size={460} hat="flat" moustache outfit="apron" armPose="down" expr="shockMixed" bob={bob} />
-          <Stickman x={760} y={780} size={430} hat="police" outfit="police" armPose="pointLeft" expr="angry" bob={bob} />
+          <Stickman x={120} y={940} size={430} hat="police" outfit="police" armPose="point" expr="angry" bob={bob} />
+          <Stickman x={330} y={940} size={460} hat="flat" moustache outfit="apron" armPose="down" expr="shockMixed" bob={bob} />
+          <Stickman x={760} y={940} size={430} hat="police" outfit="police" armPose="pointLeft" expr="angry" bob={bob} />
         </>
       );
     }
     case 8: {
       /* pengakuan di balik jeruji -> 3 potret glitch -> lukisan kembali */
       if (f < 61) {
+        /* pengakuan di balik jeruji — jeruji 3D saja (tanpa overlay 2D
+           supaya tidak dobel), Peruggia di antara jeruji */
         return (
-          <>
-            <Stickman x={330} y={700} size={500} hat="flat" moustache outfit="apron" armPose="shrug" expr="angry" bob={bob} />
-            <Bars />
-          </>
+          <Stickman x={160} y={680} size={560} hat="flat" moustache outfit="apron" armPose="shrug" expr="angry" bob={bob} />
         );
       }
       if (f < 111) {
@@ -1200,10 +1213,12 @@ const Overlay: React.FC<{ idx: number; f: number; frame: number }> = ({ idx, f, 
     case 9: {
       /* twist: close-up lukisan double-exposure, lalu pull-back bangku */
       if (f < 71) {
+        /* twist: close-up lukisan, wajah raksasa Peruggia double-exposure
+           DI ATAS bingkai (transparan) supaya terbaca */
         return (
           <>
-            <Stickman x={90} y={80} size={900} hat="flat" moustache outfit="apron" armPose="down" expr="neutral" opacity={0.25} />
             <GoldFrame x={240} y={220} w={600} h={800} kind="mona" monaSize={380} />
+            <Stickman x={150} y={120} size={850} hat="flat" moustache outfit="apron" armPose="down" expr="neutral" opacity={0.28} />
           </>
         );
       }
