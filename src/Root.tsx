@@ -13,6 +13,7 @@ import { KikoKubiV01 } from "./kiko-kubi-v01/KikoKubiV01";
 import { BedulBapakPemulung } from "./bedul-pemulung/BedulBapakPemulung";
 import { BedulPapercraft } from "./bedul-papercraft/BedulPapercraft";
 import { PeruggiaMonaLisa } from "./peruggia-mona-lisa/PeruggiaMonaLisa";
+import { PetaIndonesia } from "./peta-indonesia/PetaIndonesia";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -200,6 +201,23 @@ export const RemotionRoot: React.FC = () => (
       fps={30}
       width={1080}
       height={1920}
+      defaultProps={{ testShot: true }}
+    />
+    <Composition
+      id="PetaIndonesia"
+      component={PetaIndonesia}
+      durationInFrames={2880}
+      fps={30}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="PetaIndonesiaTest"
+      component={PetaIndonesia}
+      durationInFrames={300}
+      fps={30}
+      width={1920}
+      height={1080}
       defaultProps={{ testShot: true }}
     />
     <Composition
