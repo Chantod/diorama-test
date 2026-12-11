@@ -712,7 +712,7 @@ const Scene3: React.FC<{ f: number; passbook: THREE.Texture }> = ({ f, passbook 
         rotation={[0, -0.25, 0]}
         scale={lerp(0.55, 1.05, bookUp)}
       >
-        <mesh>
+        <mesh position={[0, 0, 0.03]}>
           <planeGeometry args={[1.15, 0.72]} />
           <meshBasicMaterial map={passbook} />
         </mesh>
