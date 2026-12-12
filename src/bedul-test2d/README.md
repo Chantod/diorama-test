@@ -48,3 +48,17 @@ adalah **SVG 2D murni yang digambar dengan tangan di kode**:
 ## Komposisi
 - `BedulTest2D` — 300 frame, 1080x1920, 30fps. HANYA test shot 10 detik,
   jangan lanjutkan ke full 60 detik tanpa verdict user.
+
+## V2 — SFX asli CC0 + gerakan halus (12 Des 2026)
+- **SFX:** semua SFX prosedural v1 (formant hurrah/babble, musik petik) DIBUANG.
+  V2 pakai rekaman asli CC0 dari Openverse + piano loop CC0, satu cue satu
+  momen: gerobak kayu + langkah tanah 0,6-9,6 dtk (pelan), desah sekali di
+  5,0 dtk, tawa anak asli HANYA 7,4-8,9 dtk, burung + angin bed sangat pelan,
+  piano loop di-duck di bawah VO. Mix baru `public/audio/bedul-test2d/mix_v2.mp3`
+  (-16,1 LUFS, TP -1,61). Script: `audio_build_v2.py`.
+- **Gerakan:** walk cycle lutut menekuk + langkah kecil (tanpa kaki X),
+  anticipation sebelum Bedul mempercepat langkah (7,9-8,3 dtk), secondary
+  motion (topi lag, gerobak bob), ekspresi di-blend 15 frame, semua easing
+  smootherstep, napas + kedip selalu. Cacat v1 diperbaiki: lengan teman
+  kuning tidak menyilang, kumis Bapak lebih datar, rambut spiky lebih pendek.
+- Komposisi: `BedulTest2DV2` (300 frame). V1 tidak ditimpa.
