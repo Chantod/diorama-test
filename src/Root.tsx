@@ -16,6 +16,7 @@ import { PeruggiaMonaLisa } from "./peruggia-mona-lisa/PeruggiaMonaLisa";
 import { PetaIndonesia } from "./peta-indonesia/PetaIndonesia";
 import { BedulStikman3D } from "./bedul-stikman3d/BedulStikman3D";
 import { BedulCartoon3D } from "./bedul-cartoon3d/BedulCartoon3D";
+import { BedulTest2D } from "./bedul-test2d/BedulTest2D";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -255,6 +256,14 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={{ testShot: true }}
+    />
+    <Composition
+      id="BedulTest2D"
+      component={BedulTest2D}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
     />
     <Composition
       id="BedulBapakPemulung"
