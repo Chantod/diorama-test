@@ -20,6 +20,7 @@ import { BedulTest2D } from "./bedul-test2d/BedulTest2D";
 import { BedulTest2DV2 } from "./bedul-test2d/BedulTest2DV2";
 import { KainKafanBasah } from "./misteri-dalam-cerita/kain-kafan-basah/KainKafanBasah";
 import { KainKafanBasahV2 } from "./misteri-dalam-cerita/kain-kafan-basah/KainKafanBasahV2";
+import { KainKafanBasahWayang } from "./misteri-dalam-cerita/kain-kafan-basah/KainKafanBasahWayang";
 import { PocongTrial } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrial";
 import { PocongTrialV2 } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrialV2";
 import { PocongTrialV3 } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrialV3";
@@ -30,6 +31,9 @@ import { BedulStickmanV5 } from "./bedul-stickman/BedulStickmanV5";
 import { BedulStickmanV6 } from "./bedul-stickman/BedulStickmanV6";
 import { BedulStickmanV7 } from "./bedul-stickman/BedulStickmanV7";
 import { BedulStickmanV8Smile } from "./bedul-stickman/BedulStickmanV8Smile";
+import { BedulStickmanV9 } from "./bedul-stickman/BedulStickmanV9";
+import { BedulArtline } from "./bedul-artline/BedulArtline";
+import { BedulKetemuPerempuan } from "./bedul-stickman/BedulKetemuPerempuan";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -303,6 +307,14 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition
+      id="KainKafanBasahWayang"
+      component={KainKafanBasahWayang}
+      durationInFrames={2076}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
       id="PocongTrial"
       component={PocongTrial}
       durationInFrames={150}
@@ -378,6 +390,30 @@ export const RemotionRoot: React.FC = () => (
       id="BedulStickmanV8Smile"
       component={BedulStickmanV8Smile}
       durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulStickmanV9"
+      component={BedulStickmanV9}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulArtline"
+      component={BedulArtline}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulKetemuPerempuan"
+      component={BedulKetemuPerempuan}
+      durationInFrames={300}
       fps={30}
       width={1080}
       height={1920}
