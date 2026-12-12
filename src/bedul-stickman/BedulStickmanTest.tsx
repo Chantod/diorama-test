@@ -1,14 +1,14 @@
 /**
- * StickmanKDMTest — showcase 5 detik model StickmanKDM (replikasi referensi).
+ * BedulStickmanTest — showcase 5 detik model BedulStickman (gaya referensi, identitas BEDUL gondrong).
  * 150 frames @ 30fps, 1080x1920. Latar malam seperti referensi: langit biru
  * gelap, bulan/awan putih, gunung segitiga, pohon hijau kanan, jalan tanah krem.
  * 0-2 dtk diam marah + kedip sekali, 2-3,5 dtk mata makin menyipit (marah naik),
  * 3,5-5 dtk aura/garis gerak + subtitle "kemudian mengeluarkan jurus pamungkas".
- * Pill atas: "10 KDM vs 100 ZEUS". Tanpa audio, tanpa watermark.
+ * Tanpa audio, tanpa watermark.
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { StickmanKDM } from "./StickmanKDM";
+import { BedulStickman } from "./BedulStickman";
 
 const W = 1080;
 const H = 1920;
@@ -20,7 +20,7 @@ const smootherstep = (t: number) => {
 };
 const seg = (frame: number, a: number, b: number) => smootherstep((frame - a) / (b - a));
 
-export const StickmanKDMTest: React.FC = () => {
+export const BedulStickmanTest: React.FC = () => {
   const frame = useCurrentFrame();
 
   // Kamera slow push-in 1.00 -> 1.05, pusat (540, 960)
@@ -89,18 +89,10 @@ export const StickmanKDMTest: React.FC = () => {
 
           {/* karakter di tengah */}
           <g transform={`translate(${540 + shake} 1010) scale(${1.12 * breathe})`}>
-            <StickmanKDM expr="angry" anger={anger} blink={blink} headTilt={2} armSwing={0.06} />
+            <BedulStickman expr="angry" anger={anger} blink={blink} headTilt={2} armSwing={0.06} />
           </g>
 
-          {/* pill atas: 10 KDM vs 100 ZEUS */}
-          <g transform="translate(48 210)">
-            <rect x={0} y={0} width={430} height={72} rx={16} fill="#0F172A" opacity={0.88} stroke="#334155" strokeWidth={2} />
-            <text x={22} y={49} fontFamily="Arial, sans-serif" fontSize={38} fontWeight={800}>
-              <tspan fill="#FFD93B">10 KDM</tspan>
-              <tspan fill="#FFFFFF"> vs </tspan>
-              <tspan fill="#7AC8F0">100 ZEUS</tspan>
-            </text>
-          </g>
+          {/* tanpa pill — karakter ini BEDUL */}
 
           {/* subtitle bawah (3,5-5 dtk): kata "jurus" kuning, sisanya putih */}
           <g opacity={subOp}>

@@ -20,8 +20,9 @@ import { BedulTest2D } from "./bedul-test2d/BedulTest2D";
 import { BedulTest2DV2 } from "./bedul-test2d/BedulTest2DV2";
 import { KainKafanBasah } from "./misteri-dalam-cerita/kain-kafan-basah/KainKafanBasah";
 import { PocongTrial } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrial";
+import { PocongTrialV2 } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrialV2";
 import { AnimeTest5s } from "./anime-test5s/AnimeTest5s";
-import { StickmanKDMTest } from "./stickman-kdm/StickmanKDMTest";
+import { BedulStickmanV3 } from "./bedul-stickman/BedulStickmanV3";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -295,6 +296,14 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition
+      id="PocongTrialV2"
+      component={PocongTrialV2}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
       id="AnimeTest5s"
       component={AnimeTest5s}
       durationInFrames={150}
@@ -303,8 +312,8 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition
-      id="StickmanKDMTest"
-      component={StickmanKDMTest}
+      id="BedulStickmanV3"
+      component={BedulStickmanV3}
       durationInFrames={150}
       fps={30}
       width={1080}

@@ -1,11 +1,12 @@
 /**
- * StickmanKDM — model stickman reusable, direplikasi dari referensi user
+ * BedulStickman — model stickman reusable, direplikasi dari referensi user
  * (workspace/user/media_library/image/958132278_18166354891567123_2261768777639653674_n.jpg).
  *
  * Ciri kunci (bukan proporsi manusia normal):
  * - Kepala BESAR krem #FFF6E6, lingkaran r~200, outline hitam TEBAL.
- * - Rambut hitam menutupi setengah atas kepala, tepi bawah BERGERIGI / zigzag,
- *   tidak simetris sempurna.
+ * - Rambut BEDUL GONDRONG: hitam, panjang sampai leher/bahu, agak berantakan
+ *   gaul — kubah di atas kepala, poni depan tidak beraturan, helai panjang
+ *   menjuntai di samping kepala dan belakang.
  * - Badan kapsul/oval putih vertikal, outline hitam tebal, 4 kancing kecil
  *   di tengah vertikal.
  * - Lengan garis tipis abu-abu, tangan titik hitam bulat. Kaki 2 garis hitam tipis.
@@ -16,10 +17,10 @@
  */
 import React from "react";
 
-export type KDMExpr = "angry" | "neutral" | "surprised" | "smile";
+export type BedulExpr = "angry" | "neutral" | "surprised" | "smile";
 
-export type StickmanKDMProps = {
-  expr?: KDMExpr;
+export type BedulStickmanProps = {
+  expr?: BedulExpr;
   /** 0..1 — makin marah: alis makin miring ke dalam, mata makin menyipit */
   anger?: number;
   /** 1 = mata terbuka, 0.12 = berkedip */
@@ -28,23 +29,28 @@ export type StickmanKDMProps = {
   headTilt?: number;
   /** goyang lengan kecil (radian) */
   armSwing?: number;
+  /** goyang rambut tipis (px, mengikuti kepala) */
+  hairSway?: number;
 };
 
 const HEAD_C = "#FFF6E6";
 const OUTLINE = "#0A0A0A";
 const HAIR = "#050505";
 
-export const StickmanKDM: React.FC<StickmanKDMProps> = ({
+export const BedulStickman: React.FC<BedulStickmanProps> = ({
   expr = "angry",
   anger = 0.6,
   blink = 1,
   headTilt = 0,
   armSwing = 0,
+  hairSway = 0,
 }) => {
   const a = Math.max(0, Math.min(1, anger));
-  // Mata: marah = setengah tertutup (ry kecil), netral = penuh, kaget = besar
-  const eyeRyBase = expr === "angry" ? 20 : expr === "neutral" ? 28 : expr === "surprised" ? 34 : 10;
-  const eyeRy = eyeRyBase * (expr === "angry" ? 1 - a * 0.35 : 1) * blink;
+  // Mata marah DITEBELIN (v3): tinggi dasar 28 (dari 20), menyipit hanya
+  // 22% saat anger=1 (dari 35%) — di referensi mata setengah tertutupnya
+  // tebal/terbuka, bukan sabit tipis. Ujung membulat via stroke round.
+  const eyeRyBase = expr === "angry" ? 26 : expr === "neutral" ? 28 : expr === "surprised" ? 34 : 10;
+  const eyeRy = eyeRyBase * (expr === "angry" ? 1 - a * 0.25 : 1) * blink;
   const eyeCx = [-88, 88];
 
   // Alis: marah = miring ke dalam (ujung dalam turun), netral = datar, kaget = naik
@@ -80,8 +86,8 @@ export const StickmanKDM: React.FC<StickmanKDMProps> = ({
         <circle cx={196} cy={222} r={19} fill={OUTLINE} />
       </g>
 
-      {/* ===== badan: kapsul putih vertikal, outline tebal ===== */}
-      <rect x={-148} y={-165} width={296} height={430} rx={148} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={11} />
+      {/* ===== badan: kapsul putih vertikal, outline tebal, sudut membulat ===== */}
+      <rect x={-148} y={-165} width={296} height={430} rx={148} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={11} strokeLinejoin="round" />
       {/* 4 kancing lingkaran kecil vertikal di tengah */}
       {[-72, 8, 88, 168].map((cy) => (
         <circle key={cy} cx={0} cy={cy} r={11} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={3.5} />
@@ -89,17 +95,66 @@ export const StickmanKDM: React.FC<StickmanKDMProps> = ({
 
       {/* ===== kepala ===== */}
       <g transform={`rotate(${headTilt} 0 -350)`}>
-        <circle cx={0} cy={-350} r={202} fill={HEAD_C} stroke={OUTLINE} strokeWidth={13} />
-        {/* rambut hitam: topi di atas kepala, tepi bawah zigzag di DAHI
-            (y -445..-395) — mata & alis di BAWAH rambut, di area krem, seperti
-            referensi. Jangan turunkan zigzag ke -300: itu menutupi mata. */}
+        {/* rambut GONDRONG — massa belakang (digambar SEBELUM lingkaran kepala):
+            kubah di atas kepala + dua jambul panjang turun sampai leher/bahu
+            (y ~-110) di samping badan. Bentuk seperti tudung: sisi luar
+            membulat, sisi dalam melengkung ke atas — tengahnya diisi kepala. */}
         <path
-          d="M -202 -350 A 202 202 0 0 1 202 -350
-             L 160 -410 L 120 -440 L 75 -405 L 25 -445 L -25 -405 L -75 -445 L -120 -408 L -165 -440 L -202 -400 Z"
+          d="M -232 -280
+             C -240 -420 -160 -555 0 -555
+             C 160 -555 240 -420 232 -280
+             C 228 -200 222 -150 210 -115
+             Q 196 -95 182 -112
+             C 172 -180 168 -260 172 -340
+             C 120 -420 60 -450 0 -450
+             C -60 -450 -120 -420 -172 -340
+             C -168 -260 -172 -180 -182 -112
+             Q -196 -95 -210 -115
+             C -222 -150 -228 -200 -232 -280 Z"
           fill={HAIR}
+          stroke={HAIR}
+          strokeWidth={6}
+          strokeLinejoin="round"
+          strokeLinecap="round"
         />
-        {/* kilau tipis rambut (biar tidak hitam datar total) */}
-        <path d="M -120 -500 Q -40 -535 60 -520 Q -20 -500 -120 -500 Z" fill="#2A2A2A" opacity={0.9} />
+        {/* garis helai di jambul belakang (tekstur berantakan gaul) */}
+        <path d="M -215 -300 Q -205 -200 -198 -130" stroke="#2A2A2A" strokeWidth={5} fill="none" strokeLinecap="round" />
+        <path d="M 215 -300 Q 205 -200 198 -130" stroke="#2A2A2A" strokeWidth={5} fill="none" strokeLinecap="round" />
+        <circle cx={0} cy={-350} r={202} fill={HEAD_C} stroke={OUTLINE} strokeWidth={13} />
+        {/* poni depan TIDAK BERATURAN — satu V dalam di kiri-tengah,
+            lebih dangkal di kanan, gigi tidak sama besar. Semua tepi pakai
+            kurva Q halus, bukan segitiga kaku. hairSway menggeser rambut
+            tipis mengikuti kepala. */}
+        <g transform={`translate(${hairSway} 0)`}>
+          <path
+            d="M -202 -350 A 202 202 0 0 1 202 -350
+               L 188 -402 Q 158 -428 128 -404 Q 104 -442 72 -412 Q 44 -456 8 -420 Q -22 -468 -58 -424 Q -88 -452 -118 -414 Q -148 -446 -172 -412 Q -192 -432 -202 -400 Z"
+            fill={HAIR}
+            stroke={HAIR}
+            strokeWidth={6}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          {/* kilau tipis rambut (biar tidak hitam datar total) */}
+          <path d="M -120 -500 Q -40 -535 60 -520 Q -20 -500 -120 -500 Z" fill="#2A2A2A" opacity={0.9} strokeLinejoin="round" />
+          {/* helai gondrong depan: menjuntai di samping pipi sampai rahang */}
+          <path
+            d="M -176 -392 Q -202 -300 -192 -208 Q -186 -172 -170 -196 Q -166 -282 -156 -372 Z"
+            fill={HAIR}
+            stroke={HAIR}
+            strokeWidth={5}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 176 -392 Q 202 -300 192 -208 Q 186 -172 170 -196 Q 166 -282 156 -372 Z"
+            fill={HAIR}
+            stroke={HAIR}
+            strokeWidth={5}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+        </g>
 
         {/* alis tebal */}
         {([-1, 1] as const).map((s) => {
@@ -134,13 +189,18 @@ export const StickmanKDM: React.FC<StickmanKDMProps> = ({
             );
           }
           if (expr === "angry") {
-            // mata marah referensi: gumpalan hitam setengah lingkaran menggantung
-            // di bawah alis — atas datar, bawah membulat.
+            // mata marah referensi (v3, ditebelin ~30-40%): gumpalan hitam
+            // setengah lingkaran menggantung di bawah alis — atas datar,
+            // bawah membulat, ujung membulat (stroke round).
             return (
               <path
                 key={cx}
-                d={`M ${cx - 36} -352 Q ${cx} ${-352 + eyeRy * 2.2} ${cx + 36} -352 Z`}
+                d={`M ${cx - 38} -352 Q ${cx} ${-352 + eyeRy * 2.0} ${cx + 38} -352 Z`}
                 fill={OUTLINE}
+                stroke={OUTLINE}
+                strokeWidth={4}
+                strokeLinejoin="round"
+                strokeLinecap="round"
               />
             );
           }
