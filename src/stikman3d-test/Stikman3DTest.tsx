@@ -161,6 +161,23 @@ const House: React.FC<{
             <boxGeometry args={[3.9, 0.08, 1.75]} />
             <meshStandardMaterial color={roofColor} roughness={0.85} />
           </mesh>
+          {/* v3 ronde 2: lajur genteng di panel pelana */}
+          <mesh position={[0, 2.49, 1.11]} rotation={[0.62, 0, 0]}>
+            <boxGeometry args={[3.95, 0.06, 0.12]} />
+            <meshStandardMaterial color="#6E2A1E" roughness={0.85} />
+          </mesh>
+          <mesh position={[0, 3.01, 0.37]} rotation={[0.62, 0, 0]}>
+            <boxGeometry args={[3.95, 0.06, 0.12]} />
+            <meshStandardMaterial color="#6E2A1E" roughness={0.85} />
+          </mesh>
+          <mesh position={[0, 2.49, -1.11]} rotation={[-0.62, 0, 0]}>
+            <boxGeometry args={[3.95, 0.06, 0.12]} />
+            <meshStandardMaterial color="#6E2A1E" roughness={0.85} />
+          </mesh>
+          <mesh position={[0, 3.01, -0.37]} rotation={[-0.62, 0, 0]}>
+            <boxGeometry args={[3.95, 0.06, 0.12]} />
+            <meshStandardMaterial color="#6E2A1E" roughness={0.85} />
+          </mesh>
           <mesh position={[0, 3.24, 0]}>
             <boxGeometry args={[3.95, 0.12, 0.2]} />
             <meshStandardMaterial color="#5A3226" roughness={0.9} />
@@ -479,8 +496,8 @@ const GrassTufts: React.FC<{ seed?: number }> = ({ seed = 3 }) => {
       s = (s * 16807) % 2147483647;
       return s / 2147483647;
     };
-    for (let i = 0; i < 26; i++) {
-      out.push({ x: -7 + rnd() * 14, z: 2.4 + rnd() * 5.8, s: 0.7 + rnd() * 0.7, r: rnd() * Math.PI });
+    for (let i = 0; i < 42; i++) {
+      out.push({ x: -7 + rnd() * 14, z: 2.4 + rnd() * 6.1, s: 0.7 + rnd() * 0.7, r: rnd() * Math.PI });
     }
     return out;
   }, [seed]);
@@ -509,8 +526,8 @@ const Pebbles: React.FC<{ seed?: number }> = ({ seed = 5 }) => {
       return s / 2147483647;
     };
     const cols = ["#9A8A76", "#7A6A58", "#B0A080"];
-    for (let i = 0; i < 12; i++) {
-      out.push({ x: -6.5 + rnd() * 13, z: 3 + rnd() * 5, s: 0.08 + rnd() * 0.12, c: cols[i % cols.length] });
+    for (let i = 0; i < 20; i++) {
+      out.push({ x: -6.5 + rnd() * 13, z: 3 + rnd() * 5.5, s: 0.08 + rnd() * 0.12, c: cols[i % cols.length] });
     }
     return out;
   }, [seed]);
@@ -520,6 +537,35 @@ const Pebbles: React.FC<{ seed?: number }> = ({ seed = 5 }) => {
         <mesh key={i} position={[it.x, 0.04, it.z]} scale={[it.s, it.s * 0.5, it.s]}>
           <sphereGeometry args={[1, 10, 8]} />
           <meshStandardMaterial color={it.c} roughness={0.95} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/* v3 ronde 2: bercak tanah datar — memecah bidang tanah polos di
+   pita bawah caption (z 5,2-8,3, dekat kamera di shot wide). Datar,
+   tidak bisa menutupi wajah atau caption. */
+const GroundPatches: React.FC<{ seed?: number }> = ({ seed = 9 }) => {
+  const items = useMemo(() => {
+    const out: { x: number; z: number; s: number; c: string; o: number }[] = [];
+    let s = seed * 31337 + 5;
+    const rnd = () => {
+      s = (s * 16807) % 2147483647;
+      return s / 2147483647;
+    };
+    const cols = ["#B8935A", "#D8B078", "#A8824E"];
+    for (let i = 0; i < 7; i++) {
+      out.push({ x: -6 + rnd() * 12, z: 5.2 + rnd() * 3.1, s: 0.8 + rnd() * 0.7, c: cols[i % cols.length], o: 0.4 + rnd() * 0.15 });
+    }
+    return out;
+  }, [seed]);
+  return (
+    <group>
+      {items.map((it, i) => (
+        <mesh key={i} position={[it.x, 0.015, it.z]} rotation={[-Math.PI / 2, 0, 0]} scale={[it.s, it.s * 0.7, 1]}>
+          <circleGeometry args={[1, 20]} />
+          <meshBasicMaterial color={it.c} transparent opacity={it.o} />
         </mesh>
       ))}
     </group>
@@ -872,6 +918,7 @@ const Street: React.FC<{ f: number }> = ({ f }) => {
       <Litter seed={7} />
       <GrassTufts />
       <Pebbles />
+      <GroundPatches />
       <FlatPerson
         position={[bedulX, 0, 0.9]}
         rotationY={bedulRotY}
