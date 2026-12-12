@@ -2,17 +2,19 @@
   "dependencies": {
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.0.4",
     "@remotion/cli": "4.0.547",
     "@remotion/three": "4.0.547",
-    "@types/three": "0.187.0",
+    "postprocessing": "6.36.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.547",
-    "three": "0.187.0"
+    "three": "0.170.0"
   },
-  "description": "Test animasi diorama 10 detik \u2014 warung kopi keliling miniatur (Remotion + Three.js)",
+  "description": "Test animasi diorama 10 detik — warung kopi keliling miniatur (Remotion + Three.js)",
   "devDependencies": {
     "@types/react": "19.3.0",
+    "@types/three": "0.170.0",
     "typescript": "5.9.3"
   },
   "engines": {
