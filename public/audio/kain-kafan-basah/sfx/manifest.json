@@ -1,0 +1,15 @@
+{
+  "source": "Openverse API https://api.openverse.org/v1/audio/",
+  "searched": "2026-12-12",
+  "note": "Semua CC0 1.0. Tidak ada kredit di mana pun, per perintah user.",
+  "assets": [
+    {"file": "drop_single_174718.mp3", "title": "Single Water Drop", "creator": "paespedro", "license": "cc0 1.0", "source_page": "https://freesound.org/people/paespedro/sounds/174718"},
+    {"file": "drops_long_181890.mp3", "title": "Water drops", "creator": "yurkobb", "license": "cc0 1.0", "source_page": "https://freesound.org/people/yurkobb/sounds/181890"},
+    {"file": "steps_dirt_352870.mp3", "title": "Footsteps Dirt Gravel", "creator": "PotatokingXII", "license": "cc0 1.0", "source_page": "https://freesound.org/people/PotatokingXII/sounds/352870"},
+    {"file": "wind_night_22331.mp3", "title": "wind.ogg", "creator": "sleepCircle", "license": "cc0 1.0", "source_page": "https://freesound.org/people/sleepCircle/sounds/22331"},
+    {"file": "birds_chirps3_182796.mp3", "title": "bird chirps3.wav", "creator": "keweldog", "license": "cc0 1.0", "source_page": "https://freesound.org/people/keweldog/sounds/182796"},
+    {"file": "laundry_handwash_810878.mp3", "title": "Laundry - Handwash", "creator": "Vrymaa", "license": "cc0 1.0", "source_page": "https://freesound.org/people/Vrymaa/sounds/810878"},
+    {"file": "bucket_splash_415668.mp3", "title": "Water splash, emptying a bucket 1", "creator": "wormer2", "license": "cc0 1.0", "source_page": "https://freesound.org/people/wormer2/sounds/415668"},
+    {"file": "frogs_night_523906.mp3", "title": "Frogs Croaking / Night Atmosphere / Rain", "creator": "Beetlemuse", "license": "cc0 1.0", "source_page": "https://freesound.org/people/Beetlemuse/sounds/523906"}
+  ]
+}

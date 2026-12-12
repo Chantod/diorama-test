@@ -18,6 +18,7 @@ import { BedulStikman3D } from "./bedul-stikman3d/BedulStikman3D";
 import { BedulCartoon3D } from "./bedul-cartoon3d/BedulCartoon3D";
 import { BedulTest2D } from "./bedul-test2d/BedulTest2D";
 import { BedulTest2DV2 } from "./bedul-test2d/BedulTest2DV2";
+import { KainKafanBasah } from "./misteri-dalam-cerita/kain-kafan-basah/KainKafanBasah";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -270,6 +271,14 @@ export const RemotionRoot: React.FC = () => (
       id="BedulTest2DV2"
       component={BedulTest2DV2}
       durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="KainKafanBasah"
+      component={KainKafanBasah}
+      durationInFrames={2084}
       fps={30}
       width={1080}
       height={1920}
