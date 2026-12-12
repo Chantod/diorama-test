@@ -65,8 +65,58 @@ gh workflow run "Render Remotion" --ref main -f composition=Stikman3DTest10s
 
 ## Verifikasi
 
-(Tulis setelah run GitHub selesai: nomor run, durasi ffprobe, black
-frame, penilaian tiap frame QA + cacat jujur.)
+### v1 — run GitHub Actions 48979843368 (SUCCESS, 2 mnt 37 dtk)
+
+- MP4: `out-gh-stikman3d-test/rendered-Stikman3DTest10s/out/Stikman3DTest10s.mp4`
+  (2,4 MB, 10,000 dtk, 1080x1920, 30 fps, H.264), **0 black frame**.
+- Frame QA (dilihat sendiri):
+  - dtk 0 "BEDUL PULANG": wide jalan, Bedul di trotoar, rumah + tong +
+    semak + tiang lampu. Wajah di atas caption.
+  - dtk 2,5 "JALAN SANTAI": Bedul mid-stride, crate dekat lensa pojok
+    kanan bawah. Wajah terbaca, topi dibalik jelas.
+  - dtk 5 "KETEMU BAPAK": Bedul besar di tengah, tapi **Bapak terpotong
+    setengah badan oleh tepi kanan frame**; gerobak tidak kelihatan.
+  - dtk 7,5 "SENYUM DULU": Bedul senyum + melambai, tapi framing
+    **kebaca wide, bukan MCU** (kamera sudah creep ke wide shot 5).
+  - dtk 9,5 "GEROBAK BOTOL": berdua jalan bareng senyum, gerobak botol
+    kelihatan penuh. Wajah di atas caption.
+- Cacat v1: Bapak terpotong (shot 3), MCU tidak tertahan (shot 4),
+  crate ganda pojok kanan bawah (shot 2), pita tanah kosong ~30-35%
+  di bawah caption pada shot wide, sepertiga atas langit kosong.
+
+### v2 — run GitHub Actions 48980258784 (SUCCESS)
+
+- MP4: `out-gh-stikman3d-test/v2/rendered-Stikman3DTest10s/out/Stikman3DTest10s.mp4`
+  (2,1 MB, 10,000 dtk, 1080x1920, 30 fps, H.264), **0 black frame**.
+- Perbaikan: Bapak berhenti lebih dekat (x 1,7) + kamera shot 3
+  digeser; MCU ditahan sampai f 240 lalu pull-out 12 frame; look y
+  wide naik ke 1,5 + litter diperluas ke jalan; crate statis dihapus.
+- Frame QA v2 (dilihat sendiri):
+  - dtk 0: sama seperti v1, litter kini kelihatan di jalan.
+  - dtk 2,5: tinggal SATU crate pojok kanan bawah (dekat lensa).
+  - dtk 5 "KETEMU BAPAK": **PERBAIKAN JALAN — Bapak utuh di frame**
+    (kepala, badan, kaki, kumis), roda gerobak kelihatan di tepi kanan.
+  - dtk 7,5 "SENYUM DULU": **PERBAIKAN JALAN — MCU beneran.** Bedul
+    besar di tengah, senyum + pipi merona + tangan melambai terangkat;
+    Bapak besar di kanan. Wajah jauh di atas caption.
+  - dtk 9,5: berdua senyum jalan bareng, gerobak botol penuh kelihatan.
+- Cacat yang TERSISA (jujur): pita tanah/jalan kosong di bawah caption
+  pada shot wide hanya berkurang sedikit (look y naik tidak cukup);
+  sepertiga atas langit masih kosong (matahari + 1-2 awan); lengan
+  "push" Bapak terbaca seperti tongkat abu-abu menunjuk ke Bedul,
+  bukan tangan di gerobak (gerobak justru di belakangnya) — staging
+  bawaan pose push dari kit aslinya; atap rumah piramida merah datar
+  (gaya kartun, masih konsisten).
+
+## Kesimpulan
+
+**Gaya Stikman-3D TERBACA dan jalan end-to-end.** Orang flat 2D
+kepala krem + outline tinta di set kampung 3D penuh, Bedul kaos teal
++ topi dibalik, Bapak kumis + topi coklat + gerobak botol, caption
+putih 1-2 kata, grade hangat, reframing tiap ~2 detik, ekspresi
+netral ke senyum + lambaian. Jalur Remotion + Three.js + GitHub
+Actions terbukti (2 run sukses, masing-masing ~2,5 menit).
+Tidak di-upload ke mana pun.
 
 ## Biaya: $0
 
