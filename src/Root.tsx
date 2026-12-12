@@ -21,8 +21,11 @@ import { BedulTest2DV2 } from "./bedul-test2d/BedulTest2DV2";
 import { KainKafanBasah } from "./misteri-dalam-cerita/kain-kafan-basah/KainKafanBasah";
 import { PocongTrial } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrial";
 import { PocongTrialV2 } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrialV2";
+import { PocongTrialV3 } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrialV3";
 import { AnimeTest5s } from "./anime-test5s/AnimeTest5s";
 import { BedulStickmanV3 } from "./bedul-stickman/BedulStickmanV3";
+import { BedulStickmanV4 } from "./bedul-stickman/BedulStickmanV4";
+import { BedulStickmanV5 } from "./bedul-stickman/BedulStickmanV5";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -304,6 +307,14 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition
+      id="PocongTrialV3"
+      component={PocongTrialV3}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
       id="AnimeTest5s"
       component={AnimeTest5s}
       durationInFrames={150}
@@ -314,6 +325,22 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="BedulStickmanV3"
       component={BedulStickmanV3}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulStickmanV4"
+      component={BedulStickmanV4}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulStickmanV5"
+      component={BedulStickmanV5}
       durationInFrames={150}
       fps={30}
       width={1080}
