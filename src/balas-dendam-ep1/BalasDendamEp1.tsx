@@ -384,8 +384,15 @@ const AulaTableItems: React.FC = () => {
 
 /* ---------------- foreground over-shoulder ----------------
  * Siluet belakang kepala + bahu pendengar, blur + gelap, di luar transform
- * kamera (tetap di tepi frame). Hanya bentuk, tanpa wajah. */
-const OTSForeground: React.FC<{ who: BDWho; side: "left" | "right" }> = ({ who, side }) => {
+ * kamera (tetap di tepi frame). Hanya bentuk, tanpa wajah.
+ * `amount` (0..1) = seberapa kuat foreground muncul (fade 24 frame saat
+ * masuk/keluar shot OTS) — pendengar ASLI memudar bersamaan (lihat
+ * otsAmount di bawah), supaya tidak ada dua Rani di tepi frame. */
+const OTSForeground: React.FC<{ who: BDWho; side: "left" | "right"; amount?: number }> = ({
+  who,
+  side,
+  amount = 1,
+}) => {
   const top = { rani: "#D9A441", dimas: "#2B2B30", maya: "#7FC8A9", laras: "#8E2F3C" }[who];
   return (
     <div
@@ -396,7 +403,7 @@ const OTSForeground: React.FC<{ who: BDWho; side: "left" | "right" }> = ({ who, 
         width: 560,
         height: 900,
         filter: "blur(9px) brightness(0.5)",
-        opacity: 0.95,
+        opacity: 0.95 * amount,
         zIndex: 4,
         pointerEvents: "none",
       }}
@@ -490,6 +497,27 @@ const SpeechBubble: React.FC<{ line: Line; visibleUntil: number }> = ({ line, vi
   );
 };
 
+/* ---------------- OTS amount: fade foreground ↔ pendengar asli ----------------
+ * Mengembalikan { kind, amount }: kind = jenis OTS yang sedang aktif
+ * (shot saat ini atau shot sebelumnya saat transisi keluar), amount 0..1.
+ * Saat masuk OTS: foreground muncul (0→1), pendengar asli memudar (1→0).
+ * Saat keluar OTS: sebaliknya. Transisi 24 frame (smootherstep). */
+const otsState = (frame: number): { kind?: ShotKind; amount: number } => {
+  const isOTS = (k?: ShotKind) => k === "otsL" || k === "otsR";
+  let curIdx = -1;
+  for (let i = 0; i < SHOTS.length; i++) {
+    if (SHOTS[i].at <= frame) curIdx = i;
+    else break;
+  }
+  if (curIdx < 0) return { amount: 0 };
+  const cur = SHOTS[curIdx];
+  const prev = SHOTS[curIdx - 1];
+  const t = smootherstep((frame - cur.at) / 24);
+  if (isOTS(cur.kind)) return { kind: cur.kind, amount: t };
+  if (isOTS(prev?.kind)) return { kind: prev!.kind, amount: 1 - t };
+  return { amount: 0 };
+};
+
 /* ---------------- adegan aula (dengan swap Dimas ↔ Laras) ---------------- */
 const AulaScene: React.FC<{
   sceneStart: number;
@@ -519,10 +547,12 @@ const AulaScene: React.FC<{
   const larasExpr = exprState("laras", frame);
   const raniTear = raniExpr.expr === "sad";
   const cam = cameraAt(frame);
-  const shot = SHOTS.filter((s) => s.at <= frame).pop();
-  const isOTS = shot && (shot.kind === "otsL" || shot.kind === "otsR");
+  const ots = otsState(frame);
+  /* OTS: pendengar asli memudar (1→0) sementara siluet foreground muncul. */
+  const raniOpacity = ots.kind === "otsL" ? 1 - ots.amount : 1;
+  const rightOpacity = ots.kind === "otsR" ? 1 - ots.amount : 1;
   /* OTS: pendengar = lawan bicara yang sedang diam. otsL → pendengar kiri (Rani). */
-  const otsListener: BDWho = shot?.kind === "otsL" ? "rani" : "dimas";
+  const otsListener: BDWho = ots.kind === "otsL" ? "rani" : "dimas";
   const rightChar = (who: BDWho, expr: ExprState, opacity: number) => (
     <div style={{ position: "absolute", inset: 0, opacity }}>
       <BDCharOnStage
@@ -564,14 +594,17 @@ const AulaScene: React.FC<{
           scale={1.5}
           flip={false}
           dim={speaking !== null && speaking !== "rani"}
+          opacity={raniOpacity}
         />
-        {rightChar("dimas", dimasExpr, rightActive.who === "dimas" ? rightActive.mix : 1 - rightActive.mix)}
+        {rightChar("dimas", dimasExpr, (rightActive.who === "dimas" ? rightActive.mix : 1 - rightActive.mix) * rightOpacity)}
         {allowSwap &&
-          rightChar("laras", larasExpr, rightActive.who === "laras" ? rightActive.mix : 1 - rightActive.mix)}
+          rightChar("laras", larasExpr, (rightActive.who === "laras" ? rightActive.mix : 1 - rightActive.mix) * rightOpacity)}
         <AulaTableItems />
       </div>
       {/* foreground over-shoulder (di luar transform kamera) */}
-      {isOTS && <OTSForeground who={otsListener} side={shot?.kind === "otsL" ? "left" : "right"} />}
+      {ots.kind && ots.amount > 0.01 && (
+        <OTSForeground who={otsListener} side={ots.kind === "otsL" ? "left" : "right"} amount={ots.amount} />
+      )}
       <div
         style={{
           position: "absolute",
@@ -607,8 +640,10 @@ const CorridorScene: React.FC<{ sceneStart: number; sceneEnd: number }> = ({
   const mayaExpr = exprState("maya", frame);
   const raniTear = raniExpr.expr === "sad";
   const cam = cameraAt(frame);
-  const shot = SHOTS.filter((s) => s.at <= frame).pop();
-  const isOTS = shot && shot.kind === "otsR";
+  const ots = otsState(frame);
+  /* B5 otsL: Maya bicara (kanan, fokus), Rani pendengar (kiri) — Rani asli
+     memudar sementara siluet foreground muncul. */
+  const raniOpacity = ots.kind === "otsL" ? 1 - ots.amount : 1;
   return (
     <AbsoluteFill>
       <div
@@ -633,6 +668,7 @@ const CorridorScene: React.FC<{ sceneStart: number; sceneEnd: number }> = ({
           scale={1.5}
           flip={false}
           dim={speaking !== null && speaking !== "rani"}
+          opacity={raniOpacity}
         />
         <BDCharOnStage
           who="maya"
@@ -648,7 +684,9 @@ const CorridorScene: React.FC<{ sceneStart: number; sceneEnd: number }> = ({
           dim={speaking !== null && speaking !== "maya"}
         />
       </div>
-      {isOTS && <OTSForeground who="rani" side="right" />}
+      {ots.kind === "otsL" && ots.amount > 0.01 && (
+        <OTSForeground who="rani" side="left" amount={ots.amount} />
+      )}
       <div
         style={{
           position: "absolute",

@@ -345,8 +345,9 @@ const Torso: React.FC<{ who: BDWho; frame: number; slump: number }> = ({
           {/* kerah jas */}
           <path d="M140,305 L168,340 L152,308 Z" fill="#1E1E24" stroke={INK} strokeWidth={2} />
           <path d="M220,305 L192,340 L208,308 Z" fill="#1E1E24" stroke={INK} strokeWidth={2} />
-          {/* saku + saputangan */}
-          <rect x={222} y={380} width={34} height={22} fill="#F5F2EA" stroke={INK} strokeWidth={2} />
+          {/* saku + saputangan terlipat (bukan kotak putih polos) */}
+          <path d="M222,378 L256,378 L256,392 L222,392 Z" fill="#2B2B30" stroke={INK} strokeWidth={2} />
+          <path d="M228,378 L240,366 L252,378 Z" fill="#F5F2EA" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
         </>
       ) : who === "laras" ? (
         <>
@@ -520,9 +521,10 @@ export const BDCharOnStage: React.FC<{
   scale: number;
   flip?: boolean;
   dim?: boolean;
+  opacity?: number;
   exprFrom?: BDExpr;
   exprMix?: number;
-}> = ({ who, expr, speaking = false, frame, tear, x, y, scale, flip, dim, exprFrom, exprMix }) => {
+}> = ({ who, expr, speaking = false, frame, tear, x, y, scale, flip, dim, opacity = 1, exprFrom, exprMix }) => {
   const blinkPhase = who === "rani" ? 0 : who === "maya" ? 45 : who === "dimas" ? 80 : 60;
   return (
     <div
@@ -533,7 +535,7 @@ export const BDCharOnStage: React.FC<{
         width: 360 * scale,
         height: 640 * scale,
         transform: flip ? "scaleX(-1)" : undefined,
-        opacity: dim ? 0.82 : 1,
+        opacity: (dim ? 0.82 : 1) * opacity,
         transition: "none",
       }}
     >
