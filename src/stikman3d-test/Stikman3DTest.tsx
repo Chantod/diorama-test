@@ -320,10 +320,10 @@ const Litter: React.FC<{ seed?: number }> = ({ seed = 1 }) => {
       return s / 2147483647;
     };
     const cols = ["#8A6B3E", "#A8B86B", "#D8C890", "#7A5A3A", "#E8E4D8", "#B0492F"];
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 54; i++) {
       out.push({
-        x: -3.2 + rnd() * 6.4,
-        z: -2.6 + rnd() * 5.2,
+        x: -4 + rnd() * 8.5,
+        z: -2.6 + rnd() * 7.8,
         c: cols[i % cols.length],
         r: rnd() * Math.PI,
         s: 0.06 + rnd() * 0.09,
@@ -651,12 +651,12 @@ const Street: React.FC<{ f: number }> = ({ f }) => {
   const bedulArm: ArmPose = f >= 200 && f < 240 ? "wave" : f >= 240 ? "down" : "down";
   const bedulRotY = f < 120 ? -0.55 : f < 180 ? -0.35 : f < 240 ? 0.15 : -0.55;
 
-  /* Bapak: masuk f 120, dorong gerobak 2,6 -> 1,95 (f 120-179),
-     lalu jalan bareng 1,95 -> 1,55 (f 240-299). */
+  /* Bapak: masuk f 120, dorong gerobak 2,6 -> 1,7 (f 120-179),
+     lalu jalan bareng 1,7 -> 1,35 (f 240-299). */
   const bapakX =
-    f < 120 ? 2.6 : f < 180 ? lerp(2.6, 1.95, easeInOutCubic(clamp01((f - 120) / 60))) : f < 240 ? 1.95 : lerp(1.95, 1.55, easeInOutCubic(clamp01((f - 240) / 60)));
+    f < 120 ? 2.6 : f < 180 ? lerp(2.6, 1.7, easeInOutCubic(clamp01((f - 120) / 60))) : f < 240 ? 1.7 : lerp(1.7, 1.35, easeInOutCubic(clamp01((f - 240) / 60)));
   const bapakDist = 2.6 - bapakX;
-  const bapakWalk = f < 180 || f >= 240 ? walkPhaseFromDistance(bapakDist) : walkPhaseFromDistance(0.65);
+  const bapakWalk = f < 180 || f >= 240 ? walkPhaseFromDistance(bapakDist) : walkPhaseFromDistance(0.9);
   const bapakExpr: Expr = f < 240 ? "neutral" : "smile";
 
   return (
@@ -682,7 +682,6 @@ const Street: React.FC<{ f: number }> = ({ f }) => {
       <Barrel position={[-2.9, 0, 1.6]} />
       <Bench position={[3.4, 0, 1.7]} rotationY={-0.4} />
       <Bush position={[-1.8, 0, -1.0]} scale={0.9} />
-      <Crate position={[2.2, 0, 1.9]} rotationY={0.5} />
       <Sun position={[2.6, 4.8, -4.5]} scale={1.0} />
       <Skyline />
       <Litter seed={7} />
@@ -729,12 +728,13 @@ type V3 = [number, number, number];
 type CamKey = { f: number; pos: V3; look: V3; fg?: "crate" | "barrel" | "bush" | "pot" };
 
 const CAM_KEYS: CamKey[] = [
-  { f: 0, pos: [-1.0, 2.8, 11.5], look: [-1.4, 1.2, 0] },
-  { f: 60, pos: [0.2, 2.2, 7.5], look: [-0.6, 1.3, 0.9], fg: "crate" },
-  { f: 120, pos: [1.0, 2.3, 8.5], look: [1.0, 1.3, 0.6] },
+  { f: 0, pos: [-1.0, 2.8, 11.5], look: [-1.4, 1.5, 0] },
+  { f: 60, pos: [0.2, 2.2, 7.5], look: [-0.6, 1.4, 0.9], fg: "crate" },
+  { f: 120, pos: [1.2, 2.3, 9.0], look: [1.1, 1.4, 0.6] },
   { f: 180, pos: [0.5, 2.0, 5.5], look: [0.5, 1.6, 0.9] },
-  { f: 240, pos: [0.8, 2.6, 10.5], look: [0.8, 1.3, 0.6] },
-  { f: 299, pos: [0.8, 2.6, 10.5], look: [0.8, 1.3, 0.6] },
+  { f: 240, pos: [0.5, 2.0, 5.5], look: [0.5, 1.6, 0.9] },
+  { f: 252, pos: [0.8, 2.6, 10.5], look: [0.8, 1.5, 0.6] },
+  { f: 299, pos: [0.8, 2.6, 10.5], look: [0.8, 1.5, 0.6] },
 ];
 
 const camAt = (frame: number): { pos: V3; look: V3; key: CamKey } => {
