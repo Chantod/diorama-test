@@ -19,6 +19,7 @@ import { BedulCartoon3D } from "./bedul-cartoon3d/BedulCartoon3D";
 import { BedulTest2D } from "./bedul-test2d/BedulTest2D";
 import { BedulTest2DV2 } from "./bedul-test2d/BedulTest2DV2";
 import { KainKafanBasah } from "./misteri-dalam-cerita/kain-kafan-basah/KainKafanBasah";
+import { KainKafanBasahV2 } from "./misteri-dalam-cerita/kain-kafan-basah/KainKafanBasahV2";
 import { PocongTrial } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrial";
 import { PocongTrialV2 } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrialV2";
 import { PocongTrialV3 } from "./misteri-dalam-cerita/kain-kafan-basah/PocongTrialV3";
@@ -26,6 +27,9 @@ import { AnimeTest5s } from "./anime-test5s/AnimeTest5s";
 import { BedulStickmanV3 } from "./bedul-stickman/BedulStickmanV3";
 import { BedulStickmanV4 } from "./bedul-stickman/BedulStickmanV4";
 import { BedulStickmanV5 } from "./bedul-stickman/BedulStickmanV5";
+import { BedulStickmanV6 } from "./bedul-stickman/BedulStickmanV6";
+import { BedulStickmanV7 } from "./bedul-stickman/BedulStickmanV7";
+import { BedulStickmanV8Smile } from "./bedul-stickman/BedulStickmanV8Smile";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -291,6 +295,14 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition
+      id="KainKafanBasahV2"
+      component={KainKafanBasahV2}
+      durationInFrames={2084}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
       id="PocongTrial"
       component={PocongTrial}
       durationInFrames={150}
@@ -341,6 +353,30 @@ export const RemotionRoot: React.FC = () => (
     <Composition
       id="BedulStickmanV5"
       component={BedulStickmanV5}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulStickmanV6"
+      component={BedulStickmanV6}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulStickmanV7"
+      component={BedulStickmanV7}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulStickmanV8Smile"
+      component={BedulStickmanV8Smile}
       durationInFrames={150}
       fps={30}
       width={1080}
