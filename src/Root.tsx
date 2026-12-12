@@ -43,6 +43,8 @@ import { BedulLihatMantanV2 } from "./bedul-simple-3d/BedulLihatMantanV2";
 import { BalasDendamEp1 } from "./balas-dendam-ep1/BalasDendamEp1";
 import { BalasDendamEp1V3 } from "./balas-dendam-ep1-v3/BalasDendamEp1V3";
 import { DramaOtakShort, DRAMAOTAK_FRAMES } from "./drama-otak-antigravity/DramaOtak";
+import { BridgeShort as DramaOtakCartoon3DShort, } from "./videos/drama-otak-part1/Bridge";
+import { TOTAL as DRAMAOTAK_CARTOON3D_FRAMES } from "./videos/drama-otak-part1/story";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -512,6 +514,14 @@ export const RemotionRoot: React.FC = () => (
       id="DramaOtakAntigravity"
       component={DramaOtakShort}
       durationInFrames={DRAMAOTAK_FRAMES}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="DramaOtakCartoon3D"
+      component={DramaOtakCartoon3DShort}
+      durationInFrames={DRAMAOTAK_CARTOON3D_FRAMES}
       fps={30}
       width={1080}
       height={1920}
