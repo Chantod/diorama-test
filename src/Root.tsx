@@ -15,6 +15,7 @@ import { BedulPapercraft } from "./bedul-papercraft/BedulPapercraft";
 import { PeruggiaMonaLisa } from "./peruggia-mona-lisa/PeruggiaMonaLisa";
 import { PetaIndonesia } from "./peta-indonesia/PetaIndonesia";
 import { BedulStikman3D } from "./bedul-stikman3d/BedulStikman3D";
+import { Stikman3DTest } from "./stikman3d-test/Stikman3DTest";
 import { BedulCartoon3D } from "./bedul-cartoon3d/BedulCartoon3D";
 import { BedulTest2D } from "./bedul-test2d/BedulTest2D";
 import { BedulTest2DV2 } from "./bedul-test2d/BedulTest2DV2";
@@ -31,9 +32,14 @@ import { BedulStickmanV5 } from "./bedul-stickman/BedulStickmanV5";
 import { BedulStickmanV6 } from "./bedul-stickman/BedulStickmanV6";
 import { BedulStickmanV7 } from "./bedul-stickman/BedulStickmanV7";
 import { BedulStickmanV8Smile } from "./bedul-stickman/BedulStickmanV8Smile";
+import { BedulSimpleLocked } from "./bedul-stickman/BedulSimpleLocked";
 import { BedulStickmanV9 } from "./bedul-stickman/BedulStickmanV9";
 import { BedulArtline } from "./bedul-artline/BedulArtline";
+import { BedulArtlineV2 } from "./bedul-artline/BedulArtlineV2";
+import { BedulSimple3D } from "./bedul-simple-3d/BedulSimple3D";
 import { BedulKetemuPerempuan } from "./bedul-stickman/BedulKetemuPerempuan";
+import { BedulLihatMantan } from "./bedul-simple-3d/BedulLihatMantan";
+import { BedulLihatMantanV2 } from "./bedul-simple-3d/BedulLihatMantanV2";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -258,6 +264,14 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{ testShot: true }}
     />
     <Composition
+      id="Stikman3DTest10s"
+      component={Stikman3DTest}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
       id="BedulCartoon3D"
       component={BedulCartoon3D}
       durationInFrames={1800}
@@ -395,6 +409,14 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition
+      id="BedulSimpleLocked"
+      component={BedulSimpleLocked}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
       id="BedulStickmanV9"
       component={BedulStickmanV9}
       durationInFrames={150}
@@ -411,8 +433,40 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
     />
     <Composition
+      id="BedulArtlineV2"
+      component={BedulArtlineV2}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulSimple3D"
+      component={BedulSimple3D}
+      durationInFrames={150}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
       id="BedulKetemuPerempuan"
       component={BedulKetemuPerempuan}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulLihatMantan"
+      component={BedulLihatMantan}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="BedulLihatMantanV2"
+      component={BedulLihatMantanV2}
       durationInFrames={300}
       fps={30}
       width={1080}

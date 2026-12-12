@@ -190,6 +190,18 @@ Perbaikan v2 (di `BedulBapakPemulung.tsx`):
   1425–1799, 12,5 dtk) — frame per 0,5 dtk dicek: kaki Bapak
   bergantian, gerobak ikut bergerak, roda berputar, Bedul+Bapak
   terpisah di s5.
+- **Render GitHub v2 (run 48706933881, 11 Des 2026 10.45 WIB):**
+  https://github.com/Chantod/diorama-test/actions/runs/48706933881 —
+  SUCCESS, job render 5 mnt 5 dtk, MP4 **60,000 dtk, 1080x1920,
+  H.264+AAC, 9,5 MB, 0 frame hitam**, audio sehat (mean -20,4 dB).
+  File: `out-gh-bedul-pemulung/v2-smooth/out/BedulBapakPemulung.mp4`
+  (v1 tidak ditimpa). Frame QA detik 0/10/25/35/45/55/59 lolos:
+  teman ke-2 terlihat penuh di dtk 10, halaman "BUAT KULIAH BEDUL"
+  terbaca di dtk 35, Bedul+Bapak terpisah di s5. Rangkaian frame
+  5 fps dtk 2–4 dan 50–55: kaki bergantian, gerobak maju mulus,
+  tidak ada lompatan. Cacat tersisa: wajah Bedul di segmen jalan
+  pergi (dtk 50–55) hanya terlihat sepotong profil karena kamera
+  mengambil dari belakang/samping — framing "berjalan menjauh".
 
 ## Cacat yang masih tersisa (jujur)
 

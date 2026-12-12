@@ -33,6 +33,10 @@ export type BedulStickmanProps = {
   cap?: boolean;
   /** ARTLINE: 0..1 — tangan kanan terangkat melambai (0 = turun, 1 = ke atas) */
   wave?: number;
+  /** ARTLINE v2: fase langkah jalan (radian) — kaki bergantian maju */
+  walkPhase?: number;
+  /** ARTLINE v2: amplitudo ayun kaki (derajat) — 0 = tidak melangkah */
+  walkAmp?: number;
   /** v9: "plain" (default) = kaos polos biasa; "hoodie" = opsi lama v6/v7 */
   outfit?: "plain" | "hoodie";
 };
@@ -61,8 +65,15 @@ export const BedulStickman: React.FC<BedulStickmanProps> = ({
   cap = false,
   outfit = "plain",
   wave = 0,
+  walkPhase = 0,
+  walkAmp = 0,
 }) => {
   const a = Math.max(0, Math.min(1, anger));
+  /* ARTLINE v2 — WALK CYCLE: kaki bergantian maju/mundur (derajat, di
+     sekitar pinggul), lengan berayun berlawanan dengan kaki. Kalau
+     walkAmp = 0, semua 0 dan perilaku lama dipertahankan. */
+  const legSwing = walkAmp > 0 ? Math.sin(walkPhase) * walkAmp : 0;
+  const armWalk = walkAmp > 0 ? Math.sin(walkPhase) * 9 : 0;
   const eyeCx = [-88, 88];
   // v7: lookX/lookY tidak dipakai — mata stickman hitam polos tanpa pupil.
 
@@ -106,19 +117,28 @@ export const BedulStickman: React.FC<BedulStickmanProps> = ({
       {/* ===== v9: CELANA PANJANG biasa (dongker polos) + SEPATU biasa ===== */}
       {outfit === "plain" ? (
         <>
-          <line x1={-72} y1={250} x2={-72} y2={556} stroke={PANTS} strokeWidth={30} strokeLinecap="round" />
-          <line x1={72} y1={250} x2={72} y2={556} stroke={PANTS} strokeWidth={30} strokeLinecap="round" />
-          {/* sepatu biasa simpel: hitam polos, sol terang tipis, tanpa tali/aksen */}
-          <path d="M -112 540 Q -118 574 -84 578 L -28 578 Q -18 578 -22 552 Q -40 538 -112 540 Z" fill={SHOE} stroke={OUTLINE} strokeWidth={7} strokeLinejoin="round" />
-          <path d="M -112 572 Q -70 580 -22 574" stroke="#E8E8E8" strokeWidth={5} fill="none" strokeLinecap="round" />
-          <path d="M 28 540 Q 22 574 56 578 L 112 578 Q 118 578 112 552 Q 94 538 28 540 Z" fill={SHOE} stroke={OUTLINE} strokeWidth={7} strokeLinejoin="round" />
-          <path d="M 28 574 Q 70 580 112 572" stroke="#E8E8E8" strokeWidth={5} fill="none" strokeLinecap="round" />
+          {/* ARTLINE v2: kaki MELANGKAH — tiap kaki berputar di sekitar
+              pinggul (y=250), bergantian maju/mundur, sepatu ikut kaki. */}
+          <g transform={`rotate(${legSwing} -72 250)`}>
+            <line x1={-72} y1={250} x2={-72} y2={556} stroke={PANTS} strokeWidth={30} strokeLinecap="round" />
+            <path d="M -112 540 Q -118 574 -84 578 L -28 578 Q -18 578 -22 552 Q -40 538 -112 540 Z" fill={SHOE} stroke={OUTLINE} strokeWidth={7} strokeLinejoin="round" />
+            <path d="M -112 572 Q -70 580 -22 574" stroke="#E8E8E8" strokeWidth={5} fill="none" strokeLinecap="round" />
+          </g>
+          <g transform={`rotate(${-legSwing} 72 250)`}>
+            <line x1={72} y1={250} x2={72} y2={556} stroke={PANTS} strokeWidth={30} strokeLinecap="round" />
+            <path d="M 28 540 Q 22 574 56 578 L 112 578 Q 118 578 112 552 Q 94 538 28 540 Z" fill={SHOE} stroke={OUTLINE} strokeWidth={7} strokeLinejoin="round" />
+            <path d="M 28 574 Q 70 580 112 572" stroke="#E8E8E8" strokeWidth={5} fill="none" strokeLinecap="round" />
+          </g>
         </>
       ) : (
         <>
           {/* kaki (celana hitam) + sneakers putih aksen teal — opsi lama v6/v7 */}
-          <line x1={-72} y1={250} x2={-72} y2={560} stroke={OUTLINE} strokeWidth={15} strokeLinecap="round" />
-          <line x1={72} y1={250} x2={72} y2={560} stroke={OUTLINE} strokeWidth={15} strokeLinecap="round" />
+          <g transform={`rotate(${legSwing} -72 250)`}>
+            <line x1={-72} y1={250} x2={-72} y2={560} stroke={OUTLINE} strokeWidth={15} strokeLinecap="round" />
+          </g>
+          <g transform={`rotate(${-legSwing} 72 250)`}>
+            <line x1={72} y1={250} x2={72} y2={560} stroke={OUTLINE} strokeWidth={15} strokeLinecap="round" />
+          </g>
           <g>
             <path d="M -112 540 Q -118 574 -84 578 L -28 578 Q -18 578 -22 552 Q -40 538 -112 540 Z" fill="#FFFFFF" stroke={OUTLINE} strokeWidth={7} strokeLinejoin="round" />
             <path d="M -104 556 L -30 556" stroke={TEAL} strokeWidth={6} strokeLinecap="round" />
@@ -135,29 +155,34 @@ export const BedulStickman: React.FC<BedulStickmanProps> = ({
       {/* ===== LENGAN ===== */}
       {outfit === "plain" ? (
         <>
-          {/* kaos lengan pendek: lengan sewarna kaos, tangan titik hitam.
-              wave (ARTLINE): tangan kanan terangkat melambai. */}
-          <g transform={`rotate(${armSwing * 8} -140 -60)`}>
+          {/* kaos lengan pendek: lengan sewarna kaos.
+              ARTLINE v2 — TANGAN BIASA SAJA: lingkaran kecil r=12, sama
+              lebar dengan lengan (24), tepat di ujung lengan, tidak
+              membesar / menonjol seperti benjol. Lengan kiri berayun
+              berlawanan dengan kaki; tangan kanan melambai: terangkat
+              ~72° (bukan 128° lurus ke samping) + goyang dari wave. */}
+          <g transform={`rotate(${armSwing * 8 - armWalk} -140 -60)`}>
             <line x1={-138} y1={-70} x2={-196} y2={225} stroke={SHIRT} strokeWidth={24} strokeLinecap="round" />
-            <circle cx={-200} cy={232} r={19} fill={OUTLINE} />
+            <circle cx={-196} cy={225} r={12} fill={OUTLINE} />
           </g>
-          <g transform={`rotate(${(-armSwing * 8 - wave * 128)} 140 -60)`}>
+          <g transform={`rotate(${-armSwing * 8 + (wave > 0 ? -wave * 115 : armWalk)} 140 -60)`}>
             <line x1={138} y1={-70} x2={192} y2={215} stroke={SHIRT} strokeWidth={24} strokeLinecap="round" />
-            <circle cx={196} cy={222} r={19} fill={OUTLINE} />
+            <circle cx={192} cy={215} r={12} fill={OUTLINE} />
           </g>
         </>
       ) : (
         <>
-          {/* lengan hoodie hitam + manset teal — opsi lama v6/v7 */}
-          <g transform={`rotate(${armSwing * 8} -140 -60)`}>
+          {/* lengan hoodie hitam + manset teal — opsi lama v6/v7.
+              ARTLINE v2: tangan r=12, sama lebar dengan lengan. */}
+          <g transform={`rotate(${armSwing * 8 - armWalk} -140 -60)`}>
             <line x1={-138} y1={-70} x2={-196} y2={225} stroke={HOODIE} strokeWidth={26} strokeLinecap="round" />
             <line x1={-188} y1={200} x2={-196} y2={225} stroke={TEAL} strokeWidth={26} strokeLinecap="round" />
-            <circle cx={-200} cy={232} r={19} fill={OUTLINE} />
+            <circle cx={-196} cy={225} r={12} fill={OUTLINE} />
           </g>
-          <g transform={`rotate(${-armSwing * 8} 140 -60)`}>
+          <g transform={`rotate(${-armSwing * 8 + armWalk} 140 -60)`}>
             <line x1={138} y1={-70} x2={192} y2={215} stroke={HOODIE} strokeWidth={26} strokeLinecap="round" />
             <line x1={184} y1={192} x2={192} y2={215} stroke={TEAL} strokeWidth={26} strokeLinecap="round" />
-            <circle cx={196} cy={222} r={19} fill={OUTLINE} />
+            <circle cx={192} cy={215} r={12} fill={OUTLINE} />
           </g>
         </>
       )}
