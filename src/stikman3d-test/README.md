@@ -18,7 +18,7 @@ botol, berhenti, senyum, melambai, lalu pulang bareng.
 |---|---|---|---|---|---|
 | 1 | 0-59 | 0,0-2,0 | Wide jalan pagi | Bedul jalan di trotoar, x -2,6 ke -1,2 | BEDUL PULANG |
 | 2 | 60-119 | 2,0-4,0 | Medium Bedul | Bedul jalan, x -1,2 ke 0,0, crate dekat lensa | JALAN SANTAI |
-| 3 | 120-179 | 4,0-6,0 | Medium berdua | Bedul berhenti (x 0,35), Bapak dorong gerobak 2,6 ke 1,95 | KETEMU BAPAK |
+| 3 | 120-179 | 4,0-6,0 | Medium berdua | Bedul berhenti (x 0,35), Bapak dorong gerobak 2,6 ke 2,0, gerobak DI DEPAN Bapak | KETEMU BAPAK |
 | 4 | 180-239 | 6,0-8,0 | MCU Bedul | Ekspresi netral ke senyum (f 180), melambai (f 200-239) | SENYUM DULU |
 | 5 | 240-299 | 8,0-10,0 | Wide pulang bareng | Berdua jalan ke -x, Bapak senyum | GEROBAK BOTOL |
 
@@ -107,6 +107,35 @@ gh workflow run "Render Remotion" --ref main -f composition=Stikman3DTest10s
   bukan tangan di gerobak (gerobak justru di belakangnya) — staging
   bawaan pose push dari kit aslinya; atap rumah piramida merah datar
   (gaya kartun, masih konsisten).
+
+### v3 — revisi SEMUA cacat v2 (user: "semuanya dibenerin")
+
+Perbaikan (4 item, semua di `Stikman3DTest.tsx`):
+
+1. **Lengan push Bapak:** gerobak dipindah DI DEPAN Bapak searah dorong
+   (posisi `bapakX - 0,63`, z 1,0; rotasi `-0,9 - PI/2` supaya gagang
+   menghadap Bapak), bukan di belakangnya seperti v2. Pose push
+   dilunakkan (-1,35 ke -1,15 rad) supaya tangan mengarah ke bawah ke
+   gagang. Gerobak diberi palang gagang melintang supaya gagang yang
+   digenggam jelas. Bapak berhenti lebih jauh (x 2,0, bukan 1,7) dan
+   jalan bareng 2,0 ke 1,65 supaya ujung gerobak tidak menutupi Bedul;
+   kamera MCU shot 4 digeser (pos/look x 0,5 ke 0,9) supaya kepala
+   Bapak tetap utuh di frame.
+2. **Langit kosong:** komponen baru `SkyFill` — 8 awan tinggi (y 5,6-7,4,
+   variasi ukuran), 3 burung yang melayang pelan, 2 bukit jauh di balik
+   skyline.
+3. **Pita tanah kosong:** `Litter` diperluas (95 butir, x -7..7,5,
+   z -2,6..8,5) + komponen baru `GrassTufts` (26 rumpun rumput) dan
+   `Pebbles` (12 batu) di foreground dekat kamera (z 2,4-8,2, rendah).
+   Look y shot wide dinaikkan (1,5 ke 1,75; shot 3 ke 1,55) supaya
+   frame lebih condong ke langit yang kini terisi.
+4. **Atap datar:** `House` kini punya varian atap — piramida diberi
+   lis atap (fascia), 2 lajur genteng (cincin cone lebih gelap),
+   cerobong + tutup; rumah tengah jadi atap pelana (2 panel miring +
+   nok + segitiga gable + cerobong). Warna atap dibedakan per rumah
+   (#B0492F, #8A3A28, #A85638).
+
+Verifikasi v3: (diisi setelah render GitHub Actions)
 
 ## Kesimpulan
 

@@ -102,21 +102,95 @@ const MiniTree: React.FC<{ position: [number, number, number]; scale?: number }>
   </group>
 );
 
-const House: React.FC<{ position: [number, number, number]; scale?: number; color?: string }> = ({
-  position,
-  scale = 1,
-  color = "#F2E3C2",
-}) => (
-  <group position={position} scale={scale}>
-    <Blob position={[0, 0.06, 0]} scale={2.6} opacity={0.16} />
-    <mesh position={[0, 1.1, 0]}>
-      <boxGeometry args={[3.4, 2.2, 2.4]} />
-      <meshStandardMaterial color={color} roughness={0.9} />
-    </mesh>
-    <mesh position={[0, 2.75, 0]} rotation={[0, Math.PI / 4, 0]}>
-      <coneGeometry args={[2.75, 1.3, 4]} />
-      <meshStandardMaterial color="#B0492F" roughness={0.85} />
-    </mesh>
+const House: React.FC<{
+  position: [number, number, number];
+  scale?: number;
+  color?: string;
+  roofColor?: string;
+  roof?: "pyramid" | "gable";
+}> = ({ position, scale = 1, color = "#F2E3C2", roofColor = "#B0492F", roof = "pyramid" }) => {
+  const gableShape = useMemo(() => {
+    const s = new THREE.Shape();
+    s.moveTo(-1.25, 0);
+    s.lineTo(1.25, 0);
+    s.lineTo(0, 1.05);
+    s.closePath();
+    return s;
+  }, []);
+  return (
+    <group position={position} scale={scale}>
+      <Blob position={[0, 0.06, 0]} scale={2.6} opacity={0.16} />
+      <mesh position={[0, 1.1, 0]}>
+        <boxGeometry args={[3.4, 2.2, 2.4]} />
+        <meshStandardMaterial color={color} roughness={0.9} />
+      </mesh>
+      {roof === "pyramid" ? (
+        <>
+          <mesh position={[0, 2.14, 0]}>
+            <boxGeometry args={[3.9, 0.14, 2.9]} />
+            <meshStandardMaterial color="#6B3A20" roughness={0.9} />
+          </mesh>
+          <mesh position={[0, 2.75, 0]} rotation={[0, Math.PI / 4, 0]}>
+            <coneGeometry args={[2.75, 1.3, 4]} />
+            <meshStandardMaterial color={roofColor} roughness={0.85} />
+          </mesh>
+          <mesh position={[0, 2.52, 0]} rotation={[0, Math.PI / 4, 0]}>
+            <coneGeometry args={[2.02, 0.14, 4]} />
+            <meshStandardMaterial color="#7E3220" roughness={0.85} />
+          </mesh>
+          <mesh position={[0, 2.92, 0]} rotation={[0, Math.PI / 4, 0]}>
+            <coneGeometry args={[1.18, 0.14, 4]} />
+            <meshStandardMaterial color="#7E3220" roughness={0.85} />
+          </mesh>
+          <mesh position={[0.95, 2.95, -0.35]}>
+            <boxGeometry args={[0.34, 0.85, 0.34]} />
+            <meshStandardMaterial color="#7A4A3A" roughness={0.9} />
+          </mesh>
+          <mesh position={[0.95, 3.4, -0.35]}>
+            <boxGeometry args={[0.44, 0.1, 0.44]} />
+            <meshStandardMaterial color="#5A3226" roughness={0.9} />
+          </mesh>
+        </>
+      ) : (
+        <>
+          <mesh position={[0, 2.71, 0.71]} rotation={[0.62, 0, 0]}>
+            <boxGeometry args={[3.9, 0.08, 1.75]} />
+            <meshStandardMaterial color={roofColor} roughness={0.85} />
+          </mesh>
+          <mesh position={[0, 2.71, -0.71]} rotation={[-0.62, 0, 0]}>
+            <boxGeometry args={[3.9, 0.08, 1.75]} />
+            <meshStandardMaterial color={roofColor} roughness={0.85} />
+          </mesh>
+          <mesh position={[0, 3.24, 0]}>
+            <boxGeometry args={[3.95, 0.12, 0.2]} />
+            <meshStandardMaterial color="#5A3226" roughness={0.9} />
+          </mesh>
+          <mesh position={[0, 2.22, 1.44]}>
+            <boxGeometry args={[3.95, 0.1, 0.08]} />
+            <meshStandardMaterial color="#6B3A20" roughness={0.9} />
+          </mesh>
+          <mesh position={[0, 2.22, -1.44]}>
+            <boxGeometry args={[3.95, 0.1, 0.08]} />
+            <meshStandardMaterial color="#6B3A20" roughness={0.9} />
+          </mesh>
+          <mesh position={[-1.71, 2.2, 0]} rotation={[0, Math.PI / 2, 0]}>
+            <shapeGeometry args={[gableShape]} />
+            <meshStandardMaterial color={color} roughness={0.9} side={THREE.DoubleSide} />
+          </mesh>
+          <mesh position={[1.71, 2.2, 0]} rotation={[0, -Math.PI / 2, 0]}>
+            <shapeGeometry args={[gableShape]} />
+            <meshStandardMaterial color={color} roughness={0.9} side={THREE.DoubleSide} />
+          </mesh>
+          <mesh position={[1.1, 3.0, 0.35]}>
+            <boxGeometry args={[0.34, 0.8, 0.34]} />
+            <meshStandardMaterial color="#7A4A3A" roughness={0.9} />
+          </mesh>
+          <mesh position={[1.1, 3.42, 0.35]}>
+            <boxGeometry args={[0.44, 0.1, 0.44]} />
+            <meshStandardMaterial color="#5A3226" roughness={0.9} />
+          </mesh>
+        </>
+      )}
     <mesh position={[-0.7, 0.75, 1.21]}>
       <boxGeometry args={[0.85, 1.5, 0.06]} />
       <meshStandardMaterial color="#7A4A26" roughness={0.8} />
@@ -127,21 +201,23 @@ const House: React.FC<{ position: [number, number, number]; scale?: number; colo
     </mesh>
     <mesh position={[0.85, 1.5, 1.25]}>
       <boxGeometry args={[0.06, 0.9, 0.03]} />
-      <meshStandardMaterial color="#F2E3C2" roughness={0.8} />
+      <meshStandardMaterial color={color} roughness={0.8} />
     </mesh>
     <mesh position={[0.85, 1.5, 1.25]}>
       <boxGeometry args={[0.9, 0.06, 0.03]} />
-      <meshStandardMaterial color="#F2E3C2" roughness={0.8} />
+      <meshStandardMaterial color={color} roughness={0.8} />
     </mesh>
   </group>
-);
+  );
+};
 
-const Cart: React.FC<{ position: [number, number, number]; rotationY?: number; wheelAngle?: number }> = ({
+const Cart: React.FC<{ position: [number, number, number]; rotationY?: number; wheelAngle?: number; scale?: number }> = ({
   position,
   rotationY = 0,
   wheelAngle = 0,
+  scale = 1,
 }) => (
-  <group position={position} rotation={[0, rotationY, 0.015 * Math.sin(wheelAngle * 1.5)]}>
+  <group position={position} rotation={[0, rotationY, 0.015 * Math.sin(wheelAngle * 1.5)]} scale={scale}>
     <Blob position={[0, 0.06, 0]} scale={1.9} opacity={0.2} />
     {[-0.45, 0.45].map((z, i) => (
       <group key={i} position={[-0.55, 0.3, z]} rotation={[0, 0, wheelAngle]}>
@@ -195,6 +271,11 @@ const Cart: React.FC<{ position: [number, number, number]; rotationY?: number; w
         <meshStandardMaterial color="#3A3A3A" roughness={0.5} metalness={0.4} />
       </mesh>
     ))}
+    {/* v3: palang gagang melintang — tangan Bapak punya gagang yang jelas digenggam */}
+    <mesh position={[-0.95, 0.95, 0]} rotation={[Math.PI / 2, 0, 0]}>
+      <cylinderGeometry args={[0.035, 0.035, 0.66, 8]} />
+      <meshStandardMaterial color="#3A3A3A" roughness={0.5} metalness={0.4} />
+    </mesh>
   </group>
 );
 
@@ -320,10 +401,10 @@ const Litter: React.FC<{ seed?: number }> = ({ seed = 1 }) => {
       return s / 2147483647;
     };
     const cols = ["#8A6B3E", "#A8B86B", "#D8C890", "#7A5A3A", "#E8E4D8", "#B0492F"];
-    for (let i = 0; i < 54; i++) {
+    for (let i = 0; i < 95; i++) {
       out.push({
-        x: -4 + rnd() * 8.5,
-        z: -2.6 + rnd() * 7.8,
+        x: -7 + rnd() * 14.5,
+        z: -2.6 + rnd() * 11.1,
         c: cols[i % cols.length],
         r: rnd() * Math.PI,
         s: 0.06 + rnd() * 0.09,
@@ -337,6 +418,108 @@ const Litter: React.FC<{ seed?: number }> = ({ seed = 1 }) => {
         <mesh key={i} position={[it.x, 0.02, it.z]} rotation={[-Math.PI / 2, 0, it.r]}>
           <circleGeometry args={[it.s, 6]} />
           <meshBasicMaterial color={it.c} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/* v3: isi langit — awan tinggi + burung + bukit jauh (sebelumnya
+   sepertiga atas frame kosong, cuma matahari + 1-2 awan). */
+const SkyFill: React.FC<{ f: number }> = ({ f }) => (
+  <group>
+    <mesh position={[-6.5, 0.4, -13]} scale={[5, 1.1, 1]}>
+      <sphereGeometry args={[1, 20, 12]} />
+      <meshBasicMaterial color="#D8B078" />
+    </mesh>
+    <mesh position={[5.5, 0.2, -12.5]} scale={[4.2, 0.9, 1]}>
+      <sphereGeometry args={[1, 20, 12]} />
+      <meshBasicMaterial color="#CFA878" />
+    </mesh>
+    {[
+      [-7.5, 6.4, -8.5, 1.6],
+      [-4.5, 7.2, -9.5, 2.0],
+      [-1.5, 6.0, -7.5, 1.3],
+      [1.5, 7.0, -9.0, 1.8],
+      [4.5, 6.2, -8.0, 1.5],
+      [7.5, 7.4, -9.5, 1.9],
+      [-6.0, 5.6, -6.5, 1.1],
+      [6.0, 5.8, -6.0, 1.2],
+    ].map(([x, y, z, s], i) => (
+      <mesh key={i} position={[x, y, z]} scale={[s, s * 0.42, 1]}>
+        <sphereGeometry args={[0.8, 16, 12]} />
+        <meshBasicMaterial color="#FFF6E0" transparent opacity={0.92} />
+      </mesh>
+    ))}
+    {[
+      [-3.5, 6.6, -6.0, 0],
+      [-1.0, 7.1, -7.0, 2.1],
+      [3.2, 6.3, -5.5, 4.4],
+    ].map(([x, y, z, ph], i) => (
+      <group key={i} position={[x + Math.sin(f * 0.008 + ph) * 0.6, y + Math.sin(f * 0.011 + ph) * 0.15, z]}>
+        {[-1, 1].map((s) => (
+          <mesh key={s} position={[s * 0.09, 0, 0]} rotation={[0, 0, s * -0.5]}>
+            <boxGeometry args={[0.2, 0.03, 0.03]} />
+            <meshBasicMaterial color="#4A3A28" />
+          </mesh>
+        ))}
+      </group>
+    ))}
+  </group>
+);
+
+/* v3: isi pita tanah kosong di bawah caption — rumput + batu di
+   foreground dekat kamera (z 2,4-8,2), rendah supaya tidak menutupi
+   wajah atau caption. */
+const GrassTufts: React.FC<{ seed?: number }> = ({ seed = 3 }) => {
+  const tufts = useMemo(() => {
+    const out: { x: number; z: number; s: number; r: number }[] = [];
+    let s = seed * 104729 + 7;
+    const rnd = () => {
+      s = (s * 16807) % 2147483647;
+      return s / 2147483647;
+    };
+    for (let i = 0; i < 26; i++) {
+      out.push({ x: -7 + rnd() * 14, z: 2.4 + rnd() * 5.8, s: 0.7 + rnd() * 0.7, r: rnd() * Math.PI });
+    }
+    return out;
+  }, [seed]);
+  return (
+    <group>
+      {tufts.map((t, i) => (
+        <group key={i} position={[t.x, 0, t.z]} rotation={[0, t.r, 0]} scale={t.s}>
+          {[-0.09, 0, 0.09].map((dx, j) => (
+            <mesh key={j} position={[dx, 0.16, 0]} rotation={[0, 0, dx * 1.2]}>
+              <coneGeometry args={[0.05, 0.34, 5]} />
+              <meshStandardMaterial color={j % 2 ? "#6FA344" : "#5E8F3E"} roughness={0.9} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+    </group>
+  );
+};
+
+const Pebbles: React.FC<{ seed?: number }> = ({ seed = 5 }) => {
+  const items = useMemo(() => {
+    const out: { x: number; z: number; s: number; c: string }[] = [];
+    let s = seed * 99991 + 3;
+    const rnd = () => {
+      s = (s * 16807) % 2147483647;
+      return s / 2147483647;
+    };
+    const cols = ["#9A8A76", "#7A6A58", "#B0A080"];
+    for (let i = 0; i < 12; i++) {
+      out.push({ x: -6.5 + rnd() * 13, z: 3 + rnd() * 5, s: 0.08 + rnd() * 0.12, c: cols[i % cols.length] });
+    }
+    return out;
+  }, [seed]);
+  return (
+    <group>
+      {items.map((it, i) => (
+        <mesh key={i} position={[it.x, 0.04, it.z]} scale={[it.s, it.s * 0.5, it.s]}>
+          <sphereGeometry args={[1, 10, 8]} />
+          <meshStandardMaterial color={it.c} roughness={0.95} />
         </mesh>
       ))}
     </group>
@@ -533,7 +716,7 @@ const FlatPerson: React.FC<{
       case "forward":
         return [-1.1, 0, side * 0.15];
       case "push":
-        return [-1.35, 0, side * 0.1];
+        return [-1.15, 0, side * 0.1];
       case "point":
         return side === 1 ? [-1.5, 0, 0] : [-0.1, 0, 0.3];
       case "hold":
@@ -651,10 +834,11 @@ const Street: React.FC<{ f: number }> = ({ f }) => {
   const bedulArm: ArmPose = f >= 200 && f < 240 ? "wave" : f >= 240 ? "down" : "down";
   const bedulRotY = f < 120 ? -0.55 : f < 180 ? -0.35 : f < 240 ? 0.15 : -0.55;
 
-  /* Bapak: masuk f 120, dorong gerobak 2,6 -> 1,7 (f 120-179),
-     lalu jalan bareng 1,7 -> 1,35 (f 240-299). */
+  /* Bapak: masuk f 120, dorong gerobak 2,6 -> 2,0 (f 120-179),
+     lalu jalan bareng 2,0 -> 1,65 (f 240-299). v3: berhenti lebih
+     jauh dari Bedul supaya gerobak di depannya tidak menutupi Bedul. */
   const bapakX =
-    f < 120 ? 2.6 : f < 180 ? lerp(2.6, 1.7, easeInOutCubic(clamp01((f - 120) / 60))) : f < 240 ? 1.7 : lerp(1.7, 1.35, easeInOutCubic(clamp01((f - 240) / 60)));
+    f < 120 ? 2.6 : f < 180 ? lerp(2.6, 2.0, easeInOutCubic(clamp01((f - 120) / 60))) : f < 240 ? 2.0 : lerp(2.0, 1.65, easeInOutCubic(clamp01((f - 240) / 60)));
   const bapakDist = 2.6 - bapakX;
   const bapakWalk = f < 180 || f >= 240 ? walkPhaseFromDistance(bapakDist) : walkPhaseFromDistance(0.9);
   const bapakExpr: Expr = f < 240 ? "neutral" : "smile";
@@ -670,9 +854,9 @@ const Street: React.FC<{ f: number }> = ({ f }) => {
         <planeGeometry args={[16, 3.2]} />
         <meshStandardMaterial color="#8A7A68" roughness={0.95} />
       </mesh>
-      <House position={[-3.2, 0, -3.4]} scale={1.5} />
-      <House position={[1.4, 0, -3.8]} scale={1.5} color="#E8D9B8" />
-      <House position={[5.2, 0, -3.4]} scale={1.3} color="#EFD9A8" />
+      <House position={[-3.2, 0, -3.4]} scale={1.5} roofColor="#B0492F" />
+      <House position={[1.4, 0, -3.8]} scale={1.5} color="#E8D9B8" roofColor="#8A3A28" roof="gable" />
+      <House position={[5.2, 0, -3.4]} scale={1.3} color="#EFD9A8" roofColor="#A85638" />
       <MiniTree position={[-4.6, 0, -2.6]} scale={1.2} />
       <MiniTree position={[3.8, 0, -2.9]} scale={1.1} />
       <Fence position={[-2.6, 0, -1.5]} length={3.2} rotationY={0.1} />
@@ -684,7 +868,10 @@ const Street: React.FC<{ f: number }> = ({ f }) => {
       <Bush position={[-1.8, 0, -1.0]} scale={0.9} />
       <Sun position={[2.6, 4.8, -4.5]} scale={1.0} />
       <Skyline />
+      <SkyFill f={f} />
       <Litter seed={7} />
+      <GrassTufts />
+      <Pebbles />
       <FlatPerson
         position={[bedulX, 0, 0.9]}
         rotationY={bedulRotY}
@@ -700,7 +887,15 @@ const Street: React.FC<{ f: number }> = ({ f }) => {
       <Blob position={[bedulX, 0.06, 0.9]} scale={1} />
       {f >= 120 && (
         <>
-          <Cart position={[bapakX + 0.9, 0, 0.5]} rotationY={-Math.PI / 2} wheelAngle={bapakDist / 0.26} />
+          {/* v3: gerobak DI DEPAN Bapak searah dorong (facing -0,9 rad),
+              gagang menghadap Bapak — tangan push menunjuk ke gerobak,
+              bukan ke Bedul. Di v2 gerobak ada di belakang Bapak. */}
+          <Cart
+            position={[bapakX - 0.63, 0, 1.0]}
+            rotationY={-0.9 - Math.PI / 2}
+            wheelAngle={bapakDist / 0.26}
+            scale={0.9}
+          />
           <FlatPerson
             position={[bapakX, 0, 0.5]}
             rotationY={-0.9}
@@ -728,13 +923,13 @@ type V3 = [number, number, number];
 type CamKey = { f: number; pos: V3; look: V3; fg?: "crate" | "barrel" | "bush" | "pot" };
 
 const CAM_KEYS: CamKey[] = [
-  { f: 0, pos: [-1.0, 2.8, 11.5], look: [-1.4, 1.5, 0] },
+  { f: 0, pos: [-1.0, 2.8, 11.5], look: [-1.4, 1.75, 0] },
   { f: 60, pos: [0.2, 2.2, 7.5], look: [-0.6, 1.4, 0.9], fg: "crate" },
-  { f: 120, pos: [1.2, 2.3, 9.0], look: [1.1, 1.4, 0.6] },
-  { f: 180, pos: [0.5, 2.0, 5.5], look: [0.5, 1.6, 0.9] },
-  { f: 240, pos: [0.5, 2.0, 5.5], look: [0.5, 1.6, 0.9] },
-  { f: 252, pos: [0.8, 2.6, 10.5], look: [0.8, 1.5, 0.6] },
-  { f: 299, pos: [0.8, 2.6, 10.5], look: [0.8, 1.5, 0.6] },
+  { f: 120, pos: [1.2, 2.3, 9.0], look: [1.1, 1.55, 0.6] },
+  { f: 180, pos: [0.9, 2.0, 5.5], look: [0.9, 1.6, 0.9] },
+  { f: 240, pos: [0.9, 2.0, 5.5], look: [0.9, 1.6, 0.9] },
+  { f: 252, pos: [0.8, 2.6, 10.5], look: [0.8, 1.75, 0.6] },
+  { f: 299, pos: [0.8, 2.6, 10.5], look: [0.8, 1.75, 0.6] },
 ];
 
 const camAt = (frame: number): { pos: V3; look: V3; key: CamKey } => {
