@@ -42,6 +42,7 @@ import { BedulLihatMantan } from "./bedul-simple-3d/BedulLihatMantan";
 import { BedulLihatMantanV2 } from "./bedul-simple-3d/BedulLihatMantanV2";
 import { BalasDendamEp1 } from "./balas-dendam-ep1/BalasDendamEp1";
 import { BalasDendamEp1V3 } from "./balas-dendam-ep1-v3/BalasDendamEp1V3";
+import { DramaOtakShort, DRAMAOTAK_FRAMES } from "./drama-otak-antigravity/DramaOtak";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -503,6 +504,14 @@ export const RemotionRoot: React.FC = () => (
       id="BalasDendamEp1V3"
       component={BalasDendamEp1V3}
       durationInFrames={2662}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="DramaOtakAntigravity"
+      component={DramaOtakShort}
+      durationInFrames={DRAMAOTAK_FRAMES}
       fps={30}
       width={1080}
       height={1920}
