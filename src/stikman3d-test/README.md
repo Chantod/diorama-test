@@ -135,7 +135,53 @@ Perbaikan (4 item, semua di `Stikman3DTest.tsx`):
    nok + segitiga gable + cerobong). Warna atap dibedakan per rumah
    (#B0492F, #8A3A28, #A85638).
 
-Verifikasi v3: (diisi setelah render GitHub Actions)
+Verifikasi v3 — run GitHub Actions 48989429322 (ronde 1) + 48989985332
+(ronde 2, FINAL). MP4 final:
+`out-gh-stikman3d-test/v3/rendered-Stikman3DTest10s/out/Stikman3DTest10s.mp4`
+(2,5 MB, 10,000 dtk, 1080x1920, 30 fps, H.264), **0 black frame**.
+File ronde 1 disimpan di `out-gh-stikman3d-test/v3-run1/` (2,3 MB).
+
+Penilaian 4 perbaikan (frame QA dilihat sendiri, detik 0 / 2,5 / 5 / 7,5 / 9,5):
+
+1. **Lengan push Bapak — BERHASIL.** Gerobak kini DI DEPAN Bapak
+   searah dorong di semua shot (dtk 5, 7,5, 9,5): lengan abu-abu
+   menjangkau ke bawah ke arah gagang/botol gerobak, bukan lagi
+   menunjuk ke Bedul. Bedul tidak tertutupi gerobak (dtk 5: Bedul
+   utuh di kiri, gerobak di kanan). Catatan jujur: tangan tidak
+   benar-benar menempel di palang gagang (palang tertutup badan
+   gerobak/botol dari sudut kamera ini) — yang terbaca adalah
+   "mendorong gerobak di depan", bukan "menunjuk".
+2. **Langit kosong — BERHASIL.** Awan tinggi (8), burung (3), bukit
+   jauh, dan matahari kini mengisi sepertiga atas di semua shot wide
+   (dtk 0, 2,5, 9,5). Tidak ada lagi bidang langit polos yang lebar.
+3. **Pita tanah kosong — SEBAGIAN BESAR BERHASIL.** Ronde 1: shot 1
+   (dtk 0) jauh lebih baik (rumput + batu + litter di seluruh pita),
+   tapi shot 3/4/5 masih sepi. Ronde 2 (42 rumpun, 20 batu, 7 bercak
+   tanah): dtk 0 dan 9,5 kini terisi jelas — rumpun rumput di
+   kiri/tengah/kanan, batu, litter, dan bercak tanah elips besar
+   memecah bidang tan. Sisa: shot 3 (dtk 5) masih yang paling sepi —
+   cuma 1 rumpun besar + 1 batu di pita bawah caption (~70% masih
+   tan polos), karena FOV horizontal shot ini sempit sehingga sedikit
+   item yang masuk frame. Shot 4 (MCU, dtk 7,5) juga masih sepi di
+   bawah caption, tapi frame-nya sudah penuh wajah + gerobak.
+4. **Atap datar — BERHASIL.** Piramida kini punya lis atap, 2 lajur
+   genteng (garis horizontal jelas terlihat di dtk 2,5 dan 0), dan
+   cerobong. Rumah tengah atap pelana dengan nok + 4 lajur genteng
+   (garis horizontal jelas di dtk 9,5 dan 0) + cerobong. Warna atap
+   dibedakan (terakota, coklat gelap, oranye-coklat).
+
+Cacat yang TERSISA (jujur, setelah 2 run render revisi):
+
+- Pita tanah di bawah caption pada shot 3 (dtk 5) masih ~70% tan
+  polos — FOV sempit shot ini membuat item tersebar jarang masuk
+  frame. Perlu penempatan item yang diikat ke kamera/shot, bukan
+  tersebar acak, kalau mau benar-benar penuh.
+- Di MCU shot 4 (dtk 7,5) gerobak tampil BESAR di tengah-kanan frame
+  dan bersaing dengan momen senyum Bedul — staging dorongnya benar,
+  tapi komposisi MCU jadi lebih ramai dari v2.
+- Tangan Bapak tidak benar-benar menggenggam palang gagang (palang
+  tertutup badan gerobak dari sudut kamera) — terbaca "mendorong",
+  bukan "menggenggam".
 
 ## Kesimpulan
 
