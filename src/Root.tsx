@@ -40,6 +40,7 @@ import { BedulSimple3D } from "./bedul-simple-3d/BedulSimple3D";
 import { BedulKetemuPerempuan } from "./bedul-stickman/BedulKetemuPerempuan";
 import { BedulLihatMantan } from "./bedul-simple-3d/BedulLihatMantan";
 import { BedulLihatMantanV2 } from "./bedul-simple-3d/BedulLihatMantanV2";
+import { BalasDendamEp1 } from "./balas-dendam-ep1/BalasDendamEp1";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -488,6 +489,14 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={{ testShot: true }}
+    />
+    <Composition
+      id="BalasDendamEp1"
+      component={BalasDendamEp1}
+      durationInFrames={2662}
+      fps={30}
+      width={1080}
+      height={1920}
     />
   </>
 );

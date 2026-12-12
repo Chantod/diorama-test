@@ -1,0 +1,1058 @@
+{
+ "audio": "audio/balas-dendam-ep1/narasi-balas-dendam-ep1.mp3",
+ "audioDurationSeconds": 88.716,
+ "durationInFrames": 2662,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "lines": [
+  {
+   "id": "A1",
+   "scene": "A",
+   "speaker": "N",
+   "text": "Tiga tahun Rani menunggu malam ini. Tapi di depan semua orang... Dimas membatalkan pertunangan mereka.",
+   "startFrame": 0,
+   "endFrame": 207,
+   "words": [
+    {
+     "t": "Tiga",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "t": "tahun",
+     "start": 12,
+     "end": 23
+    },
+    {
+     "t": "rani",
+     "start": 23,
+     "end": 38
+    },
+    {
+     "t": "menunggu",
+     "start": 38,
+     "end": 56
+    },
+    {
+     "t": "malam",
+     "start": 56,
+     "end": 68
+    },
+    {
+     "t": "ini,",
+     "start": 68,
+     "end": 76
+    },
+    {
+     "t": "tapi",
+     "start": 82,
+     "end": 92
+    },
+    {
+     "t": "di",
+     "start": 92,
+     "end": 98
+    },
+    {
+     "t": "depan",
+     "start": 98,
+     "end": 107
+    },
+    {
+     "t": "semua",
+     "start": 107,
+     "end": 114
+    },
+    {
+     "t": "orang,",
+     "start": 114,
+     "end": 128
+    },
+    {
+     "t": "Dimas",
+     "start": 140,
+     "end": 154
+    },
+    {
+     "t": "membatalkan",
+     "start": 154,
+     "end": 178
+    },
+    {
+     "t": "pertunangan",
+     "start": 178,
+     "end": 194
+    },
+    {
+     "t": "mereka.",
+     "start": 194,
+     "end": 207
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "scene": "A",
+   "speaker": "Dimas",
+   "text": "Maaf, Ran. Aku nggak bisa lanjut. Aku memilih Laras.",
+   "startFrame": 227,
+   "endFrame": 387,
+   "words": [
+    {
+     "t": "Maaf,",
+     "start": 227,
+     "end": 246
+    },
+    {
+     "t": "Ran.",
+     "start": 256,
+     "end": 260
+    },
+    {
+     "t": "Aku",
+     "start": 275,
+     "end": 284
+    },
+    {
+     "t": "nggak",
+     "start": 284,
+     "end": 304
+    },
+    {
+     "t": "bisa",
+     "start": 304,
+     "end": 311
+    },
+    {
+     "t": "lanjut.",
+     "start": 311,
+     "end": 324
+    },
+    {
+     "t": "Aku",
+     "start": 332,
+     "end": 344
+    },
+    {
+     "t": "memilih",
+     "start": 344,
+     "end": 370
+    },
+    {
+     "t": "laras.",
+     "start": 370,
+     "end": 387
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "scene": "A",
+   "speaker": "Rani",
+   "text": "Apa? Mas... ini bercanda, kan?",
+   "startFrame": 401,
+   "endFrame": 496,
+   "words": [
+    {
+     "t": "Apa,",
+     "start": 401,
+     "end": 413
+    },
+    {
+     "t": "Mas?",
+     "start": 424,
+     "end": 433
+    },
+    {
+     "t": "Ini",
+     "start": 460,
+     "end": 466
+    },
+    {
+     "t": "bercanda",
+     "start": 466,
+     "end": 484
+    },
+    {
+     "t": "kan?",
+     "start": 484,
+     "end": 496
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "scene": "A",
+   "speaker": "Laras",
+   "text": "Bukan bercanda. Dimas sudah memilih aku.",
+   "startFrame": 515,
+   "endFrame": 619,
+   "words": [
+    {
+     "t": "Bukan",
+     "start": 515,
+     "end": 524
+    },
+    {
+     "t": "bercanda,",
+     "start": 524,
+     "end": 542
+    },
+    {
+     "t": "Dimas",
+     "start": 558,
+     "end": 578
+    },
+    {
+     "t": "sudah",
+     "start": 578,
+     "end": 590
+    },
+    {
+     "t": "memilih",
+     "start": 590,
+     "end": 608
+    },
+    {
+     "t": "aku.",
+     "start": 608,
+     "end": 619
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "scene": "A",
+   "speaker": "Dimas",
+   "text": "Kamu baik, Ran. Tapi ayahnya Laras pemilik perusahaan. Aku butuh ini.",
+   "startFrame": 648,
+   "endFrame": 826,
+   "words": [
+    {
+     "t": "Kamu",
+     "start": 648,
+     "end": 659
+    },
+    {
+     "t": "baik,",
+     "start": 659,
+     "end": 667
+    },
+    {
+     "t": "Ran.",
+     "start": 671,
+     "end": 675
+    },
+    {
+     "t": "Tapi",
+     "start": 686,
+     "end": 696
+    },
+    {
+     "t": "ayahnya",
+     "start": 696,
+     "end": 718
+    },
+    {
+     "t": "laras,",
+     "start": 718,
+     "end": 734
+    },
+    {
+     "t": "pemilik",
+     "start": 742,
+     "end": 754
+    },
+    {
+     "t": "perusahaan.",
+     "start": 754,
+     "end": 780
+    },
+    {
+     "t": "Aku",
+     "start": 786,
+     "end": 796
+    },
+    {
+     "t": "butuh",
+     "start": 796,
+     "end": 815
+    },
+    {
+     "t": "ini.",
+     "start": 815,
+     "end": 826
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "scene": "A",
+   "speaker": "N",
+   "text": "Semua mata tertuju pada Rani. Malam itu... jadi panggung penghinaan.",
+   "startFrame": 840,
+   "endFrame": 1006,
+   "words": [
+    {
+     "t": "Semua",
+     "start": 840,
+     "end": 858
+    },
+    {
+     "t": "mata",
+     "start": 858,
+     "end": 869
+    },
+    {
+     "t": "tertuju",
+     "start": 869,
+     "end": 893
+    },
+    {
+     "t": "pada",
+     "start": 893,
+     "end": 904
+    },
+    {
+     "t": "Rani.",
+     "start": 904,
+     "end": 919
+    },
+    {
+     "t": "Malam",
+     "start": 928,
+     "end": 940
+    },
+    {
+     "t": "itu,",
+     "start": 940,
+     "end": 948
+    },
+    {
+     "t": "jadi",
+     "start": 955,
+     "end": 962
+    },
+    {
+     "t": "panggung",
+     "start": 962,
+     "end": 981
+    },
+    {
+     "t": "penghinaan.",
+     "start": 981,
+     "end": 1006
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "scene": "B",
+   "speaker": "Maya",
+   "text": "Ran, ayo keluar dulu. Jangan di sini.",
+   "startFrame": 1016,
+   "endFrame": 1100,
+   "words": [
+    {
+     "t": "Ran,",
+     "start": 1016,
+     "end": 1025
+    },
+    {
+     "t": "ayo",
+     "start": 1040,
+     "end": 1048
+    },
+    {
+     "t": "keluar",
+     "start": 1048,
+     "end": 1058
+    },
+    {
+     "t": "dulu.",
+     "start": 1058,
+     "end": 1068
+    },
+    {
+     "t": "Jangan",
+     "start": 1079,
+     "end": 1087
+    },
+    {
+     "t": "di",
+     "start": 1087,
+     "end": 1092
+    },
+    {
+     "t": "sini.",
+     "start": 1092,
+     "end": 1100
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "scene": "B",
+   "speaker": "Rani",
+   "text": "May... kenapa dia tega? Di depan mama, papa... semua orang lihat.",
+   "startFrame": 1117,
+   "endFrame": 1301,
+   "words": [
+    {
+     "t": "May,",
+     "start": 1117,
+     "end": 1129
+    },
+    {
+     "t": "kenapa",
+     "start": 1150,
+     "end": 1163
+    },
+    {
+     "t": "dia",
+     "start": 1163,
+     "end": 1169
+    },
+    {
+     "t": "tega?",
+     "start": 1169,
+     "end": 1189
+    },
+    {
+     "t": "Di",
+     "start": 1201,
+     "end": 1207
+    },
+    {
+     "t": "depan",
+     "start": 1207,
+     "end": 1215
+    },
+    {
+     "t": "mama,",
+     "start": 1215,
+     "end": 1228
+    },
+    {
+     "t": "papa,",
+     "start": 1240,
+     "end": 1251
+    },
+    {
+     "t": "semua",
+     "start": 1270,
+     "end": 1278
+    },
+    {
+     "t": "orang",
+     "start": 1278,
+     "end": 1288
+    },
+    {
+     "t": "lihat.",
+     "start": 1288,
+     "end": 1301
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "scene": "B",
+   "speaker": "Maya",
+   "text": "Dia yang rugi, Ran. Bukan kamu.",
+   "startFrame": 1319,
+   "endFrame": 1384,
+   "words": [
+    {
+     "t": "Dia",
+     "start": 1319,
+     "end": 1330
+    },
+    {
+     "t": "yang",
+     "start": 1330,
+     "end": 1337
+    },
+    {
+     "t": "rugi,",
+     "start": 1337,
+     "end": 1346
+    },
+    {
+     "t": "Ran.",
+     "start": 1346,
+     "end": 1354
+    },
+    {
+     "t": "Bukan",
+     "start": 1366,
+     "end": 1373
+    },
+    {
+     "t": "kamu.",
+     "start": 1373,
+     "end": 1384
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "scene": "B",
+   "speaker": "Rani",
+   "text": "Proposal besar itu... klien-klien itu... semua itu kerjaan gue, May. Dimas cuma tanda tangan.",
+   "startFrame": 1400,
+   "endFrame": 1627,
+   "words": [
+    {
+     "t": "Proposal",
+     "start": 1400,
+     "end": 1414
+    },
+    {
+     "t": "besar",
+     "start": 1414,
+     "end": 1421
+    },
+    {
+     "t": "itu,",
+     "start": 1421,
+     "end": 1439
+    },
+    {
+     "t": "klien-klien",
+     "start": 1452,
+     "end": 1468
+    },
+    {
+     "t": "itu.",
+     "start": 1468,
+     "end": 1483
+    },
+    {
+     "t": "Semua",
+     "start": 1503,
+     "end": 1511
+    },
+    {
+     "t": "itu",
+     "start": 1511,
+     "end": 1516
+    },
+    {
+     "t": "kerjaan",
+     "start": 1516,
+     "end": 1532
+    },
+    {
+     "t": "gue,",
+     "start": 1532,
+     "end": 1539
+    },
+    {
+     "t": "May.",
+     "start": 1546,
+     "end": 1550
+    },
+    {
+     "t": "Dimas",
+     "start": 1562,
+     "end": 1580
+    },
+    {
+     "t": "cuma",
+     "start": 1580,
+     "end": 1592
+    },
+    {
+     "t": "tanda",
+     "start": 1592,
+     "end": 1610
+    },
+    {
+     "t": "tangan.",
+     "start": 1610,
+     "end": 1627
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "scene": "B",
+   "speaker": "Maya",
+   "text": "Nah. Itu. Dia pikir dia hebat. Padahal otaknya... kamu.",
+   "startFrame": 1643,
+   "endFrame": 1825,
+   "words": [
+    {
+     "t": "Nah,",
+     "start": 1643,
+     "end": 1653
+    },
+    {
+     "t": "itu",
+     "start": 1669,
+     "end": 1682
+    },
+    {
+     "t": "dia",
+     "start": 1682,
+     "end": 1700
+    },
+    {
+     "t": "pikir",
+     "start": 1700,
+     "end": 1721
+    },
+    {
+     "t": "dia",
+     "start": 1721,
+     "end": 1734
+    },
+    {
+     "t": "hebat.",
+     "start": 1734,
+     "end": 1760
+    },
+    {
+     "t": "Padahal",
+     "start": 1769,
+     "end": 1782
+    },
+    {
+     "t": "otaknya,",
+     "start": 1782,
+     "end": 1798
+    },
+    {
+     "t": "kamu?",
+     "start": 1811,
+     "end": 1825
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "scene": "B",
+   "speaker": "Rani",
+   "text": "May, bantuin gue satu hal.",
+   "startFrame": 1840,
+   "endFrame": 1927,
+   "words": [
+    {
+     "t": "May,",
+     "start": 1840,
+     "end": 1851
+    },
+    {
+     "t": "bantuin",
+     "start": 1867,
+     "end": 1883
+    },
+    {
+     "t": "gue",
+     "start": 1883,
+     "end": 1894
+    },
+    {
+     "t": "satu",
+     "start": 1894,
+     "end": 1914
+    },
+    {
+     "t": "hal.",
+     "start": 1914,
+     "end": 1927
+    }
+   ]
+  },
+  {
+   "id": "B7",
+   "scene": "B",
+   "speaker": "Maya",
+   "text": "Apa?",
+   "startFrame": 1942,
+   "endFrame": 1949,
+   "words": [
+    {
+     "t": "Apa?",
+     "start": 1942,
+     "end": 1949
+    }
+   ]
+  },
+  {
+   "id": "B8",
+   "scene": "B",
+   "speaker": "Rani",
+   "text": "Mulai besok... semua file itu gue tarik. Biar dia lihat siapa yang dia buang.",
+   "startFrame": 1966,
+   "endFrame": 2174,
+   "words": [
+    {
+     "t": "Mulai",
+     "start": 1966,
+     "end": 1976
+    },
+    {
+     "t": "besok?",
+     "start": 1976,
+     "end": 1990
+    },
+    {
+     "t": "Semua",
+     "start": 2007,
+     "end": 2023
+    },
+    {
+     "t": "file",
+     "start": 2023,
+     "end": 2033
+    },
+    {
+     "t": "itu",
+     "start": 2033,
+     "end": 2044
+    },
+    {
+     "t": "gue",
+     "start": 2044,
+     "end": 2057
+    },
+    {
+     "t": "tarik.",
+     "start": 2057,
+     "end": 2075
+    },
+    {
+     "t": "Biar",
+     "start": 2082,
+     "end": 2095
+    },
+    {
+     "t": "dia",
+     "start": 2095,
+     "end": 2102
+    },
+    {
+     "t": "lihat",
+     "start": 2102,
+     "end": 2120
+    },
+    {
+     "t": "siapa",
+     "start": 2120,
+     "end": 2143
+    },
+    {
+     "t": "yang",
+     "start": 2143,
+     "end": 2152
+    },
+    {
+     "t": "dia",
+     "start": 2152,
+     "end": 2158
+    },
+    {
+     "t": "buang.",
+     "start": 2158,
+     "end": 2174
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "scene": "C",
+   "speaker": "N",
+   "text": "Rani kembali ke aula. Bukan untuk memohon.",
+   "startFrame": 2189,
+   "endFrame": 2302,
+   "words": [
+    {
+     "t": "Rani",
+     "start": 2189,
+     "end": 2202
+    },
+    {
+     "t": "kembali",
+     "start": 2202,
+     "end": 2219
+    },
+    {
+     "t": "ke",
+     "start": 2219,
+     "end": 2228
+    },
+    {
+     "t": "Aula.",
+     "start": 2228,
+     "end": 2243
+    },
+    {
+     "t": "Bukan",
+     "start": 2252,
+     "end": 2267
+    },
+    {
+     "t": "untuk",
+     "start": 2267,
+     "end": 2279
+    },
+    {
+     "t": "memohon.",
+     "start": 2279,
+     "end": 2302
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "scene": "C",
+   "speaker": "Rani",
+   "text": "Terima kasih, Mas. Kamu baru saja membebaskan saya.",
+   "startFrame": 2339,
+   "endFrame": 2466,
+   "words": [
+    {
+     "t": "Terima",
+     "start": 2339,
+     "end": 2350
+    },
+    {
+     "t": "kasih,",
+     "start": 2350,
+     "end": 2361
+    },
+    {
+     "t": "Mas.",
+     "start": 2366,
+     "end": 2371
+    },
+    {
+     "t": "Kamu",
+     "start": 2389,
+     "end": 2401
+    },
+    {
+     "t": "baru",
+     "start": 2401,
+     "end": 2416
+    },
+    {
+     "t": "saja",
+     "start": 2416,
+     "end": 2429
+    },
+    {
+     "t": "membebaskan",
+     "start": 2429,
+     "end": 2455
+    },
+    {
+     "t": "saya.",
+     "start": 2455,
+     "end": 2466
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "scene": "C",
+   "speaker": "N",
+   "text": "Dimas pikir dia membuang Rani. Padahal dia membuang satu-satunya alasan dia sukses.",
+   "startFrame": 2484,
+   "endFrame": 2654,
+   "words": [
+    {
+     "t": "Dimas",
+     "start": 2484,
+     "end": 2498
+    },
+    {
+     "t": "pikir",
+     "start": 2498,
+     "end": 2514
+    },
+    {
+     "t": "dia",
+     "start": 2514,
+     "end": 2522
+    },
+    {
+     "t": "membuang",
+     "start": 2522,
+     "end": 2538
+    },
+    {
+     "t": "Rani.",
+     "start": 2538,
+     "end": 2551
+    },
+    {
+     "t": "Padahal",
+     "start": 2557,
+     "end": 2572
+    },
+    {
+     "t": "dia",
+     "start": 2572,
+     "end": 2576
+    },
+    {
+     "t": "membuang",
+     "start": 2576,
+     "end": 2591
+    },
+    {
+     "t": "satu-satunya",
+     "start": 2591,
+     "end": 2617
+    },
+    {
+     "t": "alasan",
+     "start": 2617,
+     "end": 2630
+    },
+    {
+     "t": "dia",
+     "start": 2630,
+     "end": 2636
+    },
+    {
+     "t": "sukses.",
+     "start": 2636,
+     "end": 2654
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "kind": "two"
+  },
+  {
+   "at": 227,
+   "kind": "otsL"
+  },
+  {
+   "at": 401,
+   "kind": "eyeL"
+  },
+  {
+   "at": 515,
+   "kind": "right"
+  },
+  {
+   "at": 648,
+   "kind": "right"
+  },
+  {
+   "at": 840,
+   "kind": "two"
+  },
+  {
+   "at": 1016,
+   "kind": "right"
+  },
+  {
+   "at": 1117,
+   "kind": "eyeL"
+  },
+  {
+   "at": 1319,
+   "kind": "right"
+  },
+  {
+   "at": 1400,
+   "kind": "left"
+  },
+  {
+   "at": 1643,
+   "kind": "otsR"
+  },
+  {
+   "at": 1840,
+   "kind": "left"
+  },
+  {
+   "at": 1942,
+   "kind": "left"
+  },
+  {
+   "at": 1966,
+   "kind": "eyeL"
+  },
+  {
+   "at": 2189,
+   "kind": "two"
+  },
+  {
+   "at": 2339,
+   "kind": "eyeL"
+  }
+ ],
+ "exprEvents": [
+  {
+   "at": 0,
+   "who": "rani",
+   "expr": "neutral"
+  },
+  {
+   "at": 0,
+   "who": "dimas",
+   "expr": "neutral"
+  },
+  {
+   "at": 227,
+   "who": "dimas",
+   "expr": "cold"
+  },
+  {
+   "at": 401,
+   "who": "rani",
+   "expr": "shock"
+  },
+  {
+   "at": 515,
+   "who": "laras",
+   "expr": "smug"
+  },
+  {
+   "at": 648,
+   "who": "dimas",
+   "expr": "smug"
+  },
+  {
+   "at": 840,
+   "who": "rani",
+   "expr": "sad"
+  },
+  {
+   "at": 1016,
+   "who": "maya",
+   "expr": "concern"
+  },
+  {
+   "at": 1400,
+   "who": "rani",
+   "expr": "firm"
+  },
+  {
+   "at": 1643,
+   "who": "maya",
+   "expr": "firm"
+  },
+  {
+   "at": 1840,
+   "who": "rani",
+   "expr": "cold"
+  },
+  {
+   "at": 2339,
+   "who": "dimas",
+   "expr": "shock"
+  }
+ ]
+}
